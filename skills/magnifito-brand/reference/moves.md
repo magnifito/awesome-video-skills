@@ -61,6 +61,18 @@ new beats, shots and sound cues for this episode's topic. Use approved assets an
 render alongside the reference at the intended delivery size. The subject, claims and footage
 come from the new episode's brief and asset register.
 
+### Example brief for a recurring product tip
+
+Fictional reference episode, “Export overdue invoices.” The next episode covers saving a monthly
+report view for teammates.
+
+| Decision | What the reference does | How the next episode uses it |
+|---|---|---|
+| Opening and ending | At 00:00 the finished CSV is already on screen. At 00:13 the episode returns to it. | Open and close on the saved report view, with its name legible on both holds. |
+| Pacing | From 00:02 to 00:12, each action gets about 3 seconds. The final result holds for 2 seconds. | Show filter, save and reopen. Hold on the reopened view for 2 seconds. |
+| Graphics | At 00:05 one short label sits beside a tight crop of the active control, using the approved brand accent. | Apply the same type and accent to “Save view.” Frame the real control with enough context to find it again. |
+| Sound | At 00:08 the music drops under the instruction. A click marks the action. | Duck the existing music bed under “Save this view.” Place the click on the actual save action. |
+
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/verbs/typeset.md` and `skills/raea/craft/verbs/extract.md`, method credited to
 Impeccable (pbakaus/impeccable, Apache-2.0).

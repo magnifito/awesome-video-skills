@@ -61,6 +61,16 @@ matters.
   adjusting motion again. Use [blind review](../../magnifito-deliver/reference/blind-review.md)
   to compare the revised cut.
 
+### Example review of a CSV export walkthrough
+
+In this fictional demo, the viewer learns to export only the overdue invoices.
+
+| Time in rough cut | What the viewer sees | Verdict and edit |
+|---|---|---|
+| 00:03 | The cursor selects Overdue. The list shrinks from 28 invoices to 6, with the filter still visible. | **Keep.** The viewer can see which invoices will be exported. |
+| 00:07 | The cursor clicks Export, then the cut jumps away before the download appears. | **Clarify.** Hold until the filename appears, then show the CSV with six invoice rows. |
+| 00:11 | A title card repeats “Your export is ready” after the CSV has opened. | **Cut.** End on the CSV and give the viewer time to see that it matches the filtered list. |
+
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/modes/explain.md`, method credited to Impeccable (pbakaus/impeccable, Apache-2.0).
 The per-beat review and still-frame critique adapt Noam Dorr's SaaS Product Demo Video (MIT)
