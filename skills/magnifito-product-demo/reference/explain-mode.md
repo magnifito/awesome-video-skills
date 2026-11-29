@@ -48,6 +48,13 @@ matters.
 - Hold each step until its result lands, then move on.
 - Narration: calm and quick. Faster usually reads better, as long as every word stays clear.
 - Watch it as a newcomer. Where do they lose the thread?
+- If two polish passes leave the same scene weak, review three stills at delivery size: the
+  setup, the action and the payoff. Ask a fresh reviewer to identify the focal point and
+  explain the state change from those frames. Fix framing, hierarchy or legibility before
+  adjusting motion again. Use [blind review](../../magnifito-deliver/reference/blind-review.md)
+  to compare the revised cut.
 
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/modes/explain.md`, method credited to Impeccable (pbakaus/impeccable, Apache-2.0).
+The still-frame critique adapts Noam Dorr's SaaS Product Demo Video (MIT),
+`skills/saas-product-demo-video/references/taste-review.md` at `c93c00ff44a65eea25ac1bb773a4565c68893ff9`.

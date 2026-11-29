@@ -1,7 +1,7 @@
 # Word-timed graphics
 
 Distilled from the `talking-head-b-roll` skill by iart.ai (MIT), vendored at
-`vendor/vxi-motion-tools/2fae287134109449676d9afbfd38318985d75121/skills/talking-head-b-roll/`.
+`vendor/vxi-motion-tools/ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4/skills/talking-head-b-roll/`.
 Rules are restated for `mgvideo broll`; nothing from the vendored scripts is used.
 
 ## Three treatments, mapped to plan.json

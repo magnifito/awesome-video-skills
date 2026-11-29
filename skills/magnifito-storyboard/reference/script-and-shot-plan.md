@@ -2,7 +2,7 @@
 
 Method distilled from the `evidence-story-script`, `video-shot-planner` and `explainer-motion`
 skills in `video-production-skills` (Video Production Skills contributors, MIT), vendored at
-`vendor/vxi-motion-tools/2fae287134109449676d9afbfd38318985d75121/skills/video-production-skills/`.
+`vendor/vxi-motion-tools/ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4/skills/video-production-skills/`.
 Rewritten onto our contracts: `brief.json`, `claims.json`, `assets.json`, `scene-plan.json`.
 
 ## The rule
@@ -69,6 +69,13 @@ speculation, the client's own analysis. Only established facts with an `evidence
   (about ±0.2 s).
 
 ## 4. Turn sentences into scenes
+
+For a story-led piece, write what the audience knows after each beat and why the next beat follows.
+If two adjacent beats can swap without changing what the viewer understands, look for a missing
+cause, choice or payoff. For a launch, show the customer encountering the problem, using the
+product and reaching an observable result. Place proof next to the claim it supports.
+This review adapts the story and launch guides in raea-skills (Apache-2.0),
+`skills/raea/craft/story/` at `8efd329239582e4e4aa0bdaff1d631ad65a44ee1`.
 
 One scene per idea, one attention target per scene. Name what the visual does in
 `factual_purpose` as initial state, event, result ("empty calendar fills with booked slots").

@@ -28,7 +28,7 @@ Surveyed 2026-11-09:
 | Repository | Commit | Licence | Use |
 |---|---|---|---|
 | `shinyobjectz/raea` | `d6f41c605ab71275162050cd08632cb56bd00e8a` | FSL-1.1-ALv2 | Ideas only. No code or text copied, nothing vendored |
-| `shinyobjectz/raea-skills` | `c507860150995eb7c22ef9db23dee636c832428a` | Apache-2.0 | Selected files vendored as data |
+| `shinyobjectz/raea-skills` | `8efd329239582e4e4aa0bdaff1d631ad65a44ee1` | Apache-2.0 | Selected files vendored as data |
 
 - FSL-1.1-ALv2 allows any use except a product that competes with raea, and becomes Apache-2.0
   two years after each release. Magnifito is a video toolkit, so the safe reading is that it may
@@ -50,7 +50,7 @@ Surveyed 2026-11-09:
    "quality checks and craft reference, ideas only", not vendored. `sync_issues.ts` then opens an
    `upstream-update` issue when it moves.
 2. Add `raea-skills` at `c507860…` and vendor, following `docs/engineering/upstream-sync.md`, into
-   `vendor/raea-skills/c507860150995eb7c22ef9db23dee636c832428a/` with an `included_paths` list:
+   `vendor/raea-skills/8efd329239582e4e4aa0bdaff1d631ad65a44ee1/` with an `included_paths` list:
    - `LICENSE`, `README.md`
    - `skills/raea/craft/` (floor, rubric, ROUTER, modes, verbs, NOTICE)
    - renderer-neutral motion guides: `skills/raea/motion/{timing,animating,words,sound,music,footage,placement,layout,delivery}.md`
