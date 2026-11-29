@@ -108,6 +108,15 @@ rules: `motion-timing.md`.
 | source in / out, speed | EDL cuts (`EditDecisionListSchema`) for talking-head edits (`source_start_us`, `speed_factor`) |
 | gaps, alternatives | no field: keep a gap list in the hand-off notes |
 
+For an intentional match cut, record the outgoing and incoming shot IDs, the cut time and the
+feature that carries across. Describe where it lands on both frames and, for motion, which way
+it travels. For example, a cursor moving right toward a control can cut to the resulting panel
+opening in the same direction. In the delivered cut, use the
+[transition strip](../../magnifito-deliver/reference/render-qa.md#2-review-material-sheets-strips-stills)
+to compare the last outgoing frame, the first incoming frame and their neighbors. Check that
+the match leads the eye to the result. Keep the note with the shot table. This planning step
+draws on the raea-skills match-cut material (Apache-2.0) at `8efd329239582e4e4aa0bdaff1d631ad65a44ee1`.
+
 ## 6. Keep three clocks apart
 
 - **Global**: position in the final film. Compute boundaries as absolute times, convert each to

@@ -43,6 +43,26 @@ finished work the person supplies.
 - **Goes wrong when** a colour sampled from footage (a skin tone, a lamp) became a brand colour, a
   font was matched by eye with no licence, or a guess was written down as fact.
 
+## Recurring series
+
+When the brief calls for another episode in an established series, pick one approved episode and
+write a short series style brief in the project notes. Record the episode and timecodes that show
+each decision.
+
+| Decision | What to capture |
+|---|---|
+| Opening and ending | How the opening earns attention, when the topic becomes clear, and how the episode closes |
+| Pacing | Typical shot length, where the edit speeds up, and which moments get a hold |
+| Graphics | The roles of type, color, framing, and recurring transitions |
+| Sound | The jobs of voice, music, and effects, including where the mix leaves space |
+
+Carry confirmed fonts, colors and motion preferences into `brand.json`. Use the notes to plan
+new beats, shots and sound cues for this episode's topic. Use approved assets and review the first
+render alongside the reference at the intended delivery size. The subject, claims and footage
+come from the new episode's brief and asset register.
+
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/verbs/typeset.md` and `skills/raea/craft/verbs/extract.md`, method credited to
 Impeccable (pbakaus/impeccable, Apache-2.0).
+The series brief draws on HyperFrames style sampling (Apache-2.0) at
+`02c5a3376e89c93a0bb856cb1f649c6fdaba0ee4`.

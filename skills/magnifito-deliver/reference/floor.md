@@ -28,9 +28,10 @@ slides in from outside the frame is fine; text that rests outside it is not. Tex
 size the renderer was given, in output pixels. "Scene copy" is text taken from the scene's
 `copy_text`; anything else (badges, recipe tags, decoration) is a label.
 
-In manual playback, count reading time only while the words are visible and legible. A passing
-hold at a single frame can hide a fade, passing foreground object or background change that
-cuts the readable window short. Check the duration on the delivered video.
+The reading-time check uses the longest continuous span of manifest samples at or above 50%
+opacity. In the delivered video, check that the copy stays legible for that full span. Watch
+for foreground objects and changes in the background that interrupt reading while the text's
+recorded opacity stays high.
 
 ### UI zones
 
