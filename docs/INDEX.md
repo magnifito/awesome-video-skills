@@ -2,7 +2,7 @@
 
 # Documentation index
 
-13 documents. Agents should read `docs/index.json` instead of this file.
+14 documents. Agents should read `docs/index.json` instead of this file.
 
 ## engineering (1)
 
@@ -10,11 +10,12 @@
 |---|---|---|---|
 | [Upstream sync](engineering/upstream-sync.md) | `draft` | 2026-11-04 | Nightly upstream detection opens one upstream-update issue per source; a maintainer asks a local Claude Code session to turn an issue into a pull request |
 
-## plan (3)
+## plan (4)
 
 | Document | Status | Updated | Summary |
 |---|---|---|---|
 | [Motion engine (Barty-Bart motion-graphics integration)](plans/motion-engine.md) | `draft` | 2026-11-04 | Vendor Barty-Bart/motion-graphics at 3d83d98 and add a motion renderer, recipes, transparent B-roll, sound effects and object separation |
+| [Motion studio: five Magnifito motion films and the capabilities they need](plans/motion-studio.md) | `draft` | 2026-11-06 | Five long-form motion prompts (brand reel, glossy 3D showreel, infinite zoom, broadcast parody, product launch) rewritten as Magnifito briefs; each brief drives new toolkit capabilities: a shared film timeline, a synthesized score, global layers, transitions, 2D, character and WebGL 3D recipes, all rendered at 60 fps and shown in the showcase |
 | [raea adoption: quality floor, checks and craft guides](plans/raea-adoption.md) | `active` | 2026-11-12 | What Magnifito takes from shinyobjectz/raea (FSL engine, ideas only) and raea-skills (Apache-2.0, vendored as data): a P0-P3 validate report, ffmpeg and DOM-measured checks, a reconciled quality floor, craft modes and verbs, a blind judge loop, HyperFrames determinism and skill lint |
 | [Showcase videos and GitHub Pages site](plans/showcase-videos.md) | `draft` | 2026-11-04 | Definition of the Magnifito showcase: every video type, visual recipe, format, finishing command and variation the toolkit makes, as reproducible example videos checked by a test suite and shown on a GitHub Pages site |
 

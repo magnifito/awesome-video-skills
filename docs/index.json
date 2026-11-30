@@ -1,6 +1,6 @@
 {
   "generated": "scripts/gen-docs-index.mjs",
-  "count": 13,
+  "count": 14,
   "docs": [
     {
       "path": "docs/engineering/upstream-sync.md",
@@ -17,6 +17,14 @@
       "kind": "plan",
       "status": "draft",
       "updated": "2026-11-04"
+    },
+    {
+      "path": "docs/plans/motion-studio.md",
+      "title": "Motion studio: five Magnifito motion films and the capabilities they need",
+      "summary": "Five long-form motion prompts (brand reel, glossy 3D showreel, infinite zoom, broadcast parody, product launch) rewritten as Magnifito briefs; each brief drives new toolkit capabilities: a shared film timeline, a synthesized score, global layers, transitions, 2D, character and WebGL 3D recipes, all rendered at 60 fps and shown in the showcase",
+      "kind": "plan",
+      "status": "draft",
+      "updated": "2026-11-06"
     },
     {
       "path": "docs/plans/raea-adoption.md",
