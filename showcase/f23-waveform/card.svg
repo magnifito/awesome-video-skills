@@ -8,9 +8,9 @@
   <g font-family="Geist">
     <rect x="140" y="150" width="128" height="10" rx="5" fill="#8acf31"/>
     <text x="140" y="240" font-size="64" font-weight="700" fill="#2b1c17">The cleaned take</text>
-    <text x="140" y="296" font-size="30" fill="#7a584c">Clean dialogue from the cleanup pass, as a waveform picture</text>
+    <text x="140" y="296" font-size="30" fill="#7a584c">“Lift the fern. Rinse the sheet. A white fern remains in a field of blue.”</text>
     <rect x="140" y="370" width="1640" height="400" rx="28" fill="#fbf8f3" stroke="#d8c6b4" stroke-width="3"/>
     <text x="140" y="900" font-size="26" fill="#573a30">Magnifito  ·  audio preview</text>
-    <text x="1780" y="900" font-size="26" fill="#7a584c" text-anchor="end">Synthetic voice-like tone track, no real speech</text>
+    <text x="1780" y="900" font-size="26" fill="#7a584c" text-anchor="end">Agency Afterimage  ·  cyanotype narration</text>
   </g>
 </svg>
