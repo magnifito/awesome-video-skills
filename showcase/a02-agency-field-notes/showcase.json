@@ -1,0 +1,23 @@
+{
+  "id": "a02-agency-field-notes",
+  "title": "A button with a job",
+  "type": "Design teardown",
+  "skill": "magnifito-product-demo",
+  "engine": "motion",
+  "caption": "One fictional handout button gets a live copy edit. The control stays pinned so the viewer can compare the promise before and after.",
+  "prompt": "Make a square Design Notes episode. Hold the fictional workshop handout interface in place. Replace Continue with Download the PDF and underline the specific action.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 3.8,
+  "expect": {
+    "width": 720,
+    "height": 720,
+    "duration_seconds": 6,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1). Original Magnifito artwork."
+  ]
+}

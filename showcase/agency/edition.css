@@ -1,0 +1,10 @@
+@font-face {
+  font-family: Geist;
+  src: url('../s17-brand-title/fonts/Geist-Variable.ttf');
+  font-weight: 100 900;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: #2b1c17; font-family: Geist, sans-serif }
+#stage { position: relative; overflow: hidden }
+svg { display: block; font-family: Geist, sans-serif }
+.imprint { font-size: 19px; font-weight: 650; letter-spacing: 2px }

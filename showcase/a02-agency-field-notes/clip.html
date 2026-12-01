@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>A button with a job</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:720px;height:720px;background:#2b1c17">
+<svg viewBox="0 0 720 720" fill="#f0eadf">
+  <text x="44" y="57" class="imprint">MAGNIFITO   /   DESIGN NOTES</text>
+  <text x="42" y="166" font-size="78" font-weight="720" letter-spacing="-5">A button</text>
+  <text x="42" y="244" font-size="78" font-weight="720" letter-spacing="-5">with a job.</text>
+  <rect x="42" y="305" width="636" height="226" rx="8" fill="#f0eadf"/>
+  <text x="75" y="365" fill="#2b1c17" font-size="26">Workshop handout</text>
+  <rect x="75" y="397" width="402" height="82" rx="6" fill="#2b1c17"/>
+  <text id="action" x="105" y="450" font-weight="680" font-size="31"></text>
+  <path id="underline" d="M105 462h263" stroke="#8acf31" stroke-width="4" pathLength="1" stroke-dasharray="1"/>
+  <text id="note" x="44" y="610" fill="#8acf31" font-size="32" font-weight="600"></text>
+  <path d="M44 652H676" stroke="#ae8c72"/>
+  <text x="44" y="692" font-size="18">Interface copy study</text>
+</svg></main><script>
+window.DURATION = 6;
+window.seek = t => {
+  const revised = t >= 2.25;
+  document.querySelector('#action').textContent = revised ? 'Download the PDF' : 'Continue';
+  document.querySelector('#note').textContent = revised ? 'Name what the click delivers.' : 'What happens after the click?';
+  document.querySelector('#underline').setAttribute('stroke-dashoffset', 1 - Math.min(1, Math.max(0, (t - 2.25) / .8)));
+};
+</script><script src="../agency/ready.js"></script></html>

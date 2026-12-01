@@ -1,0 +1,30 @@
+{
+  "id": "v04-agency-overprint",
+  "title": "The ink test",
+  "type": "Colour separation study",
+  "skill": "magnifito-brand",
+  "engine": "FFmpeg",
+  "caption": "The same print pull plays in colour on the left and grayscale on the right. Watch the offset edge to see how much separation survives a monochrome placement.",
+  "prompt": "Compare the studio poster in full colour and grayscale. Keep the six-second cut and registration timing identical.",
+  "commands": [
+    "ffmpeg -i ../videos/a01-agency-overprint.mp4 -vf hue=s=0 -c:v libx264 -crf 18 -movflags +faststart -an work/monochrome.mp4",
+    "ffmpeg -i ../videos/a01-agency-overprint.mp4 -i work/monochrome.mp4 -filter_complex \"[0:v][1:v]hstack=inputs=2\" -an work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.1,
+  "expect": {
+    "width": 1080,
+    "height": 960,
+    "duration_seconds": 6,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1). Original Magnifito artwork."
+  ],
+  "artifacts": [
+    {
+      "label": "Monochrome portrait master",
+      "path": "work/monochrome.mp4"
+    }
+  ]
+}

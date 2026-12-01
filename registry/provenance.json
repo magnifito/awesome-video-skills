@@ -70,9 +70,9 @@
     {
       "source_id": "raea-skills",
       "origin_url": "https://github.com/shinyobjectz/raea-skills",
-      "commit": "8efd329239582e4e4aa0bdaff1d631ad65a44ee1",
+      "commit": "de0767b1f8cd57497944c48eb3de581a7449abc8",
       "license": "Apache-2.0",
-      "modifications": "Vendored selected craft, story and motion guides unchanged as data at vendor/raea-skills/8efd329239582e4e4aa0bdaff1d631ad65a44ee1. Adapted narrative and reading-time review guidance in Magnifito skill references.",
+      "modifications": "Vendored selected craft, story and motion guides unchanged as data at vendor/raea-skills/de0767b1f8cd57497944c48eb3de581a7449abc8. Adapted montage, narrative and reading-time review guidance in Magnifito skill references.",
       "attribution": "Copyright Shane Murphy (raea); craft method after Impeccable, Copyright Paul Bakaus and contributors, Apache-2.0"
     },
     {

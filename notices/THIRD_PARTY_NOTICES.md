@@ -75,10 +75,10 @@ As established in the Magnifito Super Video Blueprint (2 November 2026), all ups
 
 ### 13. raea Skills
 - **Repository**: `shinyobjectz/raea-skills`
-- **Audited Commit**: `8efd329239582e4e4aa0bdaff1d631ad65a44ee1`
+- **Audited Commit**: `de0767b1f8cd57497944c48eb3de581a7449abc8`
 - **License**: Apache-2.0, Copyright Shane Murphy.
 - **Use**: craft and motion guides vendored unchanged as data at
-  `vendor/raea-skills/8efd329239582e4e4aa0bdaff1d631ad65a44ee1/`; rules restated in our own words
+  `vendor/raea-skills/de0767b1f8cd57497944c48eb3de581a7449abc8/`; rules restated in our own words
   in `skills/magnifito-*/reference/`. Its `skills/raea/craft/NOTICE` credits the method to
   Impeccable (`pbakaus/impeccable`, Copyright Paul Bakaus and contributors, Apache-2.0).
 

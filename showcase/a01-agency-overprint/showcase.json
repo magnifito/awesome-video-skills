@@ -1,0 +1,23 @@
+{
+  "id": "a01-agency-overprint",
+  "title": "Pull an impression",
+  "type": "Moving studio poster",
+  "skill": "magnifito-brand",
+  "engine": "motion",
+  "caption": "Two halftone plates slip into register. A silent portrait insert for a studio feed or a print-room screen.",
+  "prompt": "Build a portrait moving poster for Magnifito. Draw one halftone rosette twice in lime and umber. Slide the second ink into register, then hold the pulled proof.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.1,
+  "expect": {
+    "width": 540,
+    "height": 960,
+    "duration_seconds": 6,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1). Original Magnifito artwork."
+  ]
+}

@@ -4,7 +4,7 @@ The floor lists what breaks a video, with one number per rule. A rule belongs he
 editors would not argue about it; taste (pacing, palette, which move to use) lives in the craft
 guides, not here. Other references point to this file instead of repeating the numbers.
 
-The numbers follow the raea skills floor (`vendor/raea-skills/8efd329239582e4e4aa0bdaff1d631ad65a44ee1/skills/raea/craft/floor.md`,
+The numbers follow the raea skills floor (`vendor/raea-skills/de0767b1f8cd57497944c48eb3de581a7449abc8/skills/raea/craft/floor.md`,
 Apache-2.0), with the changes decided in `docs/plans/raea-adoption.md` (Phase 1). `mgvideo validate`
 measures every rule marked [validate]; the rule id is what `validate.json` overrides use.
 
