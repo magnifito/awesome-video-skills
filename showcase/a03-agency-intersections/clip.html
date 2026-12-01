@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Common ground</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:960px;height:540px;background:#f0eadf">
+<svg viewBox="0 0 960 540" fill="#2b1c17">
+  <text x="38" y="49" class="imprint">MAGNIFITO   /   WORKSHOP</text>
+  <path d="M38 69H922 M38 457H922" stroke="currentColor"/>
+  <text x="34" y="241" font-size="85" letter-spacing="-6" font-weight="730">Common</text>
+  <text x="34" y="324" font-size="85" letter-spacing="-6" font-weight="730">ground.</text>
+  <defs><g id="rings" fill="none" stroke-width="4"></g></defs>
+  <g transform="translate(691 264)">
+    <use id="left" href="#rings" stroke="#7a584c"/>
+    <use id="right" href="#rings" stroke="#4c7022"/>
+  </g>
+  <text id="question" x="38" y="506" font-size="28" font-weight="550"></text>
+</svg></main><script>
+window.DURATION = 6;
+for (let radius = 16; radius <= 128; radius += 8) {
+  const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  ring.setAttribute('r', radius);
+  document.querySelector('#rings').append(ring);
+}
+window.seek = t => {
+  const u = Math.min(1, Math.max(0, (t - .5) / 3));
+  const offset = 102 - 65 * (1 - Math.cos(u * Math.PI)) / 2;
+  document.querySelector('#left').setAttribute('x', -offset);
+  document.querySelector('#right').setAttribute('x', offset);
+  document.querySelector('#question').textContent = t < 2 ? 'What does the audience need?' : t < 3.5 ? 'What can we offer?' : 'Start where the two overlap.';
+};
+</script><script src="../agency/ready.js"></script></html>

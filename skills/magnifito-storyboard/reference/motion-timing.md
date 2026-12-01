@@ -2,7 +2,7 @@
 
 Rules distilled from `motion-design-principles` (LottieFiles, MIT) and the taste numbers in
 `claude-motion-motion-design` (whaleyxbt, MIT), vendored at
-`vendor/vxi-motion-tools/2fae287134109449676d9afbfd38318985d75121/skills/`. Rewritten for this
+`vendor/vxi-motion-tools/ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4/skills/`. Rewritten for this
 toolkit. Numbers marked "recipe code" come from `packages/motion/src/recipes/`, not upstream.
 
 ## What a storyboard author actually controls

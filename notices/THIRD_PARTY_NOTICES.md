@@ -37,7 +37,7 @@ As established in the Magnifito Super Video Blueprint (2 November 2026), all ups
 
 ### 6. Noam SaaS Product Demo
 - **Repository**: `noamdorr/saas-product-demo-video`
-- **Audited Commit**: `74f4f7150810b1bb5bf9160c4a2742c5dce69b62`
+- **Audited Commit**: `c93c00ff44a65eea25ac1bb773a4565c68893ff9`
 - **License**: MIT
 - **Copyright**: (c) 2025-2026 Noam Dorr
 
@@ -75,10 +75,10 @@ As established in the Magnifito Super Video Blueprint (2 November 2026), all ups
 
 ### 13. raea Skills
 - **Repository**: `shinyobjectz/raea-skills`
-- **Audited Commit**: `c507860150995eb7c22ef9db23dee636c832428a`
+- **Audited Commit**: `de0767b1f8cd57497944c48eb3de581a7449abc8`
 - **License**: Apache-2.0, Copyright Shane Murphy.
 - **Use**: craft and motion guides vendored unchanged as data at
-  `vendor/raea-skills/c507860150995eb7c22ef9db23dee636c832428a/`; rules restated in our own words
+  `vendor/raea-skills/de0767b1f8cd57497944c48eb3de581a7449abc8/`; rules restated in our own words
   in `skills/magnifito-*/reference/`. Its `skills/raea/craft/NOTICE` credits the method to
   Impeccable (`pbakaus/impeccable`, Copyright Paul Bakaus and contributors, Apache-2.0).
 

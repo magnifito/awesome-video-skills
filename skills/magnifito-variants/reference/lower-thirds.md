@@ -1,7 +1,7 @@
 # Lower thirds
 
 Distilled from the `lower-thirds` skill by iart.ai (MIT), vendored at
-`vendor/vxi-motion-tools/2fae287134109449676d9afbfd38318985d75121/skills/lower-thirds/`.
+`vendor/vxi-motion-tools/ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4/skills/lower-thirds/`.
 Rules are restated for `mgvideo lower-third`; nothing from the vendored scripts is used.
 
 ## What our command does

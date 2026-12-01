@@ -2,7 +2,7 @@
 
 Rules distilled from motion-designer (kaventro), claude-motion (whaleyxbt) and the
 voice-subtitle-sync skill of video-production-skills (Video Production Skills contributors), all
-MIT, vendored at `vendor/vxi-motion-tools/2fae287134109449676d9afbfd38318985d75121/skills/`.
+MIT, vendored at `vendor/vxi-motion-tools/ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4/skills/`.
 Rewritten for mgvideo; no upstream code is run or imported. Commands below exist in
 `packages/cli/src/bin/mgvideo.ts`; anything else is plain ffmpeg/ffprobe.
 

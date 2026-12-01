@@ -62,20 +62,20 @@
       "repo": "hyperframes",
       "github_repo_id": 874512963,
       "tracking_branch": "main",
-      "observed_commit": "5c5794287bd0dc2c94f238ca89f4752ecaa045a2",
+      "observed_commit": "54cdf397dfc8193637815e9e8e959d30bdc572e3",
       "approved_commit": "5c5794287bd0dc2c94f238ca89f4752ecaa045a2",
       "license": "Apache-2.0",
       "component_licenses": {
         "audio/historical": "Separate-Attribution-Required"
       },
-      "skills_count": 7,
+      "skills_count": 9,
       "main_contribution": "HTML video engine and authoring skills",
       "magnifito_decision": "Primary renderer candidate; curate skills and service policy",
       "source_paths": [
         "packages/cli",
-        "packages/renderer",
-        "skills/render",
-        "skills/composition"
+        "packages/producer",
+        "skills/hyperframes",
+        "skills/hyperframes-cli"
       ],
       "review_status": "observed"
     },
@@ -86,7 +86,7 @@
       "repo": "video-shotcraft",
       "github_repo_id": 913405781,
       "tracking_branch": "main",
-      "observed_commit": "1266a3ec4831289c4d893d42dd5102723658039a",
+      "observed_commit": "28c4648da7ad101cfdce7dd0576d646dca8dc439",
       "approved_commit": null,
       "license": "MIT",
       "component_licenses": {},
@@ -129,7 +129,7 @@
       "repo": "saas-product-demo-video",
       "github_repo_id": 851940321,
       "tracking_branch": "main",
-      "observed_commit": "74f4f7150810b1bb5bf9160c4a2742c5dce69b62",
+      "observed_commit": "c93c00ff44a65eea25ac1bb773a4565c68893ff9",
       "approved_commit": null,
       "license": "MIT",
       "component_licenses": {},
@@ -137,8 +137,7 @@
       "main_contribution": "Music led software demos and revisions",
       "magnifito_decision": "Adopt production discipline; isolate optional Remotion scaffold",
       "source_paths": [
-        "skills/saas-demo",
-        "templates/remotion-saas"
+        "skills/saas-product-demo-video"
       ],
       "review_status": "observed"
     },
@@ -149,19 +148,19 @@
       "repo": "skills",
       "github_repo_id": 789234510,
       "tracking_branch": "main",
-      "observed_commit": "30d4553ecd46fbc5212fd0ff006ae43af522158b",
+      "observed_commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "approved_commit": null,
       "license": "Remotion-Company-License",
       "component_licenses": {
         "engine": "Remotion-Commercial-License-Terms"
       },
-      "skills_count": 12,
+      "skills_count": 14,
       "main_contribution": "Official React video guidance",
       "magnifito_decision": "Reference and documented installation; resolve copying rights",
       "source_paths": [
-        "skills/best-practices",
-        "skills/compositions",
-        "skills/audio-sync"
+        "skills/remotion-best-practices",
+        "skills/remotion-render",
+        "skills/remotion-license"
       ],
       "review_status": "observed"
     },
@@ -172,7 +171,7 @@
       "repo": "b-roll-skills",
       "github_repo_id": 932014782,
       "tracking_branch": "main",
-      "observed_commit": "a51e34b0a8def533759373733bde1869c21075fb",
+      "observed_commit": "bcd56742a8a99edaa699a6f7bc5a45922a8ec567",
       "approved_commit": null,
       "license": "MIT",
       "component_licenses": {},
@@ -192,7 +191,7 @@
       "repo": "ecommerce-video-skills",
       "github_repo_id": 938491023,
       "tracking_branch": "main",
-      "observed_commit": "2bd0dd19c9b2df5230f5d8f7453861b9681e49b4",
+      "observed_commit": "a430fbbb7660783c421ad0a145bcc1c98d6f0b7b",
       "approved_commit": null,
       "license": "MIT",
       "component_licenses": {},
@@ -280,8 +279,8 @@
       "repo": "motion-tools-and-skills",
       "github_repo_id": 1406867986,
       "tracking_branch": "main",
-      "observed_commit": "2fae287134109449676d9afbfd38318985d75121",
-      "approved_commit": "2fae287134109449676d9afbfd38318985d75121",
+      "observed_commit": "ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4",
+      "approved_commit": "ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4",
       "license": "MIT",
       "component_licenses": {
         "skills/motion-design-principles": "MIT",
@@ -317,7 +316,7 @@
       "repo": "raea",
       "github_repo_id": 1424671157,
       "tracking_branch": "main",
-      "observed_commit": "d6f41c605ab71275162050cd08632cb56bd00e8a",
+      "observed_commit": "c72717a635538f95c1c53c3b47d4c32a8b8bfa7c",
       "approved_commit": null,
       "license": "FSL-1.1-ALv2",
       "component_licenses": {
@@ -340,8 +339,8 @@
       "repo": "raea-skills",
       "github_repo_id": 1450507816,
       "tracking_branch": "main",
-      "observed_commit": "c507860150995eb7c22ef9db23dee636c832428a",
-      "approved_commit": "c507860150995eb7c22ef9db23dee636c832428a",
+      "observed_commit": "de0767b1f8cd57497944c48eb3de581a7449abc8",
+      "approved_commit": "de0767b1f8cd57497944c48eb3de581a7449abc8",
       "license": "Apache-2.0",
       "component_licenses": {
         "skills/raea/craft": "Apache-2.0 (method after Impeccable, Apache-2.0; see craft/NOTICE)"

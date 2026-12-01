@@ -43,6 +43,42 @@ finished work the person supplies.
 - **Goes wrong when** a colour sampled from footage (a skin tone, a lamp) became a brand colour, a
   font was matched by eye with no licence, or a guess was written down as fact.
 
+## Recurring series
+
+For a studio edition, choose the job and placement together. A feed poster can spend most of its time on a single print gesture. A design teardown needs a fixed reference point across the edit. A workshop screen needs an ending the facilitator can pause on. The gallery's **Pull an impression**, **A button with a job** and **Common ground** share Geist and the agency palette across those three placements.
+
+For an alternate treatment, change one production decision and play both cuts together. The gallery's **The ink test** keeps the registration animation, scale and timing locked while removing hue from the second print. Inspect the offset edge midway through the pull and the final aligned impression before selecting the monochrome asset.
+
+When the brief calls for another episode in an established series, pick one approved episode and
+write a short series style brief in the project notes. Record the episode and timecodes that show
+each decision.
+
+| Decision | What to capture |
+|---|---|
+| Opening and ending | How the opening earns attention, when the topic becomes clear, and how the episode closes |
+| Pacing | Typical shot length, where the edit speeds up, and which moments get a hold |
+| Graphics | The roles of type, color, framing, and recurring transitions |
+| Sound | The jobs of voice, music, and effects, including where the mix leaves space |
+
+Carry confirmed fonts, colors and motion preferences into `brand.json`. Use the notes to plan
+new beats, shots and sound cues for this episode's topic. Use approved assets and review the first
+render alongside the reference at the intended delivery size. The subject, claims and footage
+come from the new episode's brief and asset register.
+
+### Example brief for a recurring product tip
+
+Fictional reference episode, “Export overdue invoices.” The next episode covers saving a monthly
+report view for teammates.
+
+| Decision | What the reference does | How the next episode uses it |
+|---|---|---|
+| Opening and ending | At 00:00 the finished CSV is already on screen. At 00:13 the episode returns to it. | Open and close on the saved report view, with its name legible on both holds. |
+| Pacing | From 00:02 to 00:12, each action gets about 3 seconds. The final result holds for 2 seconds. | Show filter, save and reopen. Hold on the reopened view for 2 seconds. |
+| Graphics | At 00:05 one short label sits beside a tight crop of the active control, using the approved brand accent. | Apply the same type and accent to “Save view.” Frame the real control with enough context to find it again. |
+| Sound | At 00:08 the music drops under the instruction. A click marks the action. | Duck the existing music bed under “Save this view.” Place the click on the actual save action. |
+
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/verbs/typeset.md` and `skills/raea/craft/verbs/extract.md`, method credited to
 Impeccable (pbakaus/impeccable, Apache-2.0).
+The series brief draws on HyperFrames style sampling (Apache-2.0) at
+`02c5a3376e89c93a0bb856cb1f649c6fdaba0ee4`.

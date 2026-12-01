@@ -2,7 +2,7 @@
 
 Method distilled from the `evidence-story-script`, `video-shot-planner` and `explainer-motion`
 skills in `video-production-skills` (Video Production Skills contributors, MIT), vendored at
-`vendor/vxi-motion-tools/2fae287134109449676d9afbfd38318985d75121/skills/video-production-skills/`.
+`vendor/vxi-motion-tools/ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4/skills/video-production-skills/`.
 Rewritten onto our contracts: `brief.json`, `claims.json`, `assets.json`, `scene-plan.json`.
 
 ## The rule
@@ -70,6 +70,13 @@ speculation, the client's own analysis. Only established facts with an `evidence
 
 ## 4. Turn sentences into scenes
 
+For a story-led piece, write what the audience knows after each beat and why the next beat follows.
+If two adjacent beats can swap without changing what the viewer understands, look for a missing
+cause, choice or payoff. For a launch, show the customer encountering the problem, using the
+product and reaching an observable result. Place proof next to the claim it supports.
+This review adapts the story and launch guides in raea-skills (Apache-2.0),
+`skills/raea/craft/story/` at `de0767b1f8cd57497944c48eb3de581a7449abc8`.
+
 One scene per idea, one attention target per scene. Name what the visual does in
 `factual_purpose` as initial state, event, result ("empty calendar fills with booked slots").
 A visual that only repeats the narration is a wasted scene.
@@ -101,6 +108,15 @@ rules: `motion-timing.md`.
 | source in / out, speed | EDL cuts (`EditDecisionListSchema`) for talking-head edits (`source_start_us`, `speed_factor`) |
 | gaps, alternatives | no field: keep a gap list in the hand-off notes |
 
+For an intentional match cut, record the outgoing and incoming shot IDs, the cut time and the
+feature that carries across. Describe where it lands on both frames and, for motion, which way
+it travels. For example, a cursor moving right toward a control can cut to the resulting panel
+opening in the same direction. In the delivered cut, use the
+[transition strip](../../magnifito-deliver/reference/render-qa.md#2-review-material-sheets-strips-stills)
+to compare the last outgoing frame, the first incoming frame and their neighbors. Check that
+the match leads the eye to the result. Keep the note with the shot table. This planning step
+draws on the raea-skills match-cut material (Apache-2.0) at `de0767b1f8cd57497944c48eb3de581a7449abc8`.
+
 ## 6. Keep three clocks apart
 
 - **Global**: position in the final film. Compute boundaries as absolute times, convert each to
@@ -120,6 +136,14 @@ rules: `motion-timing.md`.
   no "schematic" label, so avoid them or say so in the copy.
 - Editing must not suggest people were together, reacted or spoke when they did not.
 - The opening scene's assets must be available and cleared before the plan is approved.
+
+## Cut a short agency edition
+
+Write the question the viewer brings to the first image and the answer they should have by the last hold. For each cut, mark where the eye is looking before and after it. Play the pair in sequence at delivery size with sound off.
+
+In the gallery's **A button with a job**, the handout card and button stay fixed. “Continue” poses the question. At 2.25 seconds “Download the PDF” answers it in the same position. The underline arrives after the new wording. A camera move at the cut would make the viewer find the control twice.
+
+For a workshop opener, try a slower release. **Common ground** introduces the audience's need, brings the studio's offer into the same space, then holds their overlap for discussion. Put this timing in the shot notes and keep the final prompt readable when the facilitator pauses the film.
 
 ## Deliverables
 

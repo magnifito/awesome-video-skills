@@ -2,7 +2,7 @@
  * Shared contract for the showcase projects.
  *
  * Each folder `showcase/<prefix>NN-<slug>/` is self-contained and reproducible. The prefix
- * picks the section: none = the main video types, `s` = style gallery (one clip per visual
+ * picks the section: none = the main video types, `a` = agency editions, `s` = style gallery (one clip per visual
  * recipe), `f` = format and finishing variants, `v` = variations (one input changed, shown
  * side by side).
  *   - `showcase.json`  the recipe: the prompt an agent is given, the exact shell commands that
@@ -32,9 +32,10 @@ export const MGVIDEO_BIN = path.join(REPO_ROOT, 'dist/packages/cli/src/bin/mgvid
 export const ALLOWED_PROGRAMS = ['mgvideo', 'ffmpeg', 'node'] as const;
 
 /** Folder names that are showcase projects. */
-export const PROJECT_ID = /^[sfv]?\d{2}-[a-z0-9-]+$/;
+export const PROJECT_ID = /^[asfv]?\d{2}-[a-z0-9-]+$/;
 
 export const SECTIONS = {
+  agency: { title: 'Agency editions', blurb: 'Motion assets for the studio feed, design reviews and the workshop screen.' },
   main: { title: 'Video types', blurb: 'One example of each kind of video the skills make.' },
   styles: { title: 'Style gallery', blurb: 'One short clip per visual recipe, rendered by the recipe itself.' },
   formats: { title: 'Formats and finishing', blurb: 'The same films reframed for social formats and run through the finishing commands.' },
@@ -43,6 +44,7 @@ export const SECTIONS = {
 export type Section = keyof typeof SECTIONS;
 
 export function sectionOf(id: string): Section {
+  if (id.startsWith('a')) return 'agency';
   return id.startsWith('s') ? 'styles' : id.startsWith('f') ? 'formats' : id.startsWith('v') ? 'variations' : 'main';
 }
 

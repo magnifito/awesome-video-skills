@@ -65,7 +65,7 @@ ${items.map(card).join('\n')}
 function page(metas: ShowcaseMeta[]): string {
   const count = (key: Section) => metas.filter(m => sectionOf(m.id) === key).length;
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-lavish-annotate="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -126,7 +126,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   <div class="wrap">
     <p class="kicker">Claude Code plugin · open source</p>
     <h1>Magnifito <em>Video</em> Skills</h1>
-    <p class="lede">${count('main')} video types${count('styles') ? `, ${count('styles')} visual styles` : ''}${count('formats') ? `, ${count('formats')} formats and finishes` : ''}${count('variations') ? `, ${count('variations')} variations` : ''}, one toolkit. Every example below was rendered by the skills from a prompt and a few config files, and each one shows exactly how to recreate it.</p>
+    <p class="lede">${count('agency')} agency editions, ${count('main')} video types${count('styles') ? `, ${count('styles')} visual styles` : ''}${count('formats') ? `, ${count('formats')} formats and finishes` : ''}${count('variations') ? `, ${count('variations')} variations` : ''}, one toolkit. Every example below was rendered by the skills from a prompt and a few config files, and each one shows exactly how to recreate it.</p>
     <div class="install">
       <pre><code>/plugin install magnifito-video-skills --marketplace magnifito/awesome-video-skills</code></pre>
       <a class="btn" href="${REPO_URL}">View on GitHub</a>

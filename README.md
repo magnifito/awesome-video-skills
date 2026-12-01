@@ -30,25 +30,26 @@ External open-source motion graphics and video repositories are tracked by immut
 
 ## Repository Portfolio & Tracked Upstreams
 
-All 15 audited repositories are tracked by immutable commit hash in `registry/upstreams.json`:
+All 15 repositories are tracked by immutable commit hash in `registry/upstreams.json`.
+Approved baselines are recorded separately in `registry/approved.lock.json`.
 
-| Repository | Audited Observed Commit | License | Magnifito Production Role |
+| Repository | Observed Commit | License | Magnifito Production Role |
 | :--- | :--- | :--- | :--- |
 | **Barty Bart Motion Graphics** | `3d83d987d658601d8a1269eb691622bdcd427335` | MIT | B-roll engine & sound utilities |
 | **Charlie Motion Graphics Skills**| `229022ebca76972e119e36ada23a1648d51665ab` | MIT | Creative direction & brand intake recipes |
-| **HyperFrames** | `5c5794287bd0dc2c94f238ca89f4752ecaa045a2` | Apache-2.0 | **Primary Default Renderer** |
-| **Video Shotcraft** | `1266a3ec4831289c4d893d42dd5102723658039a` | MIT | Shot recipes & visual rhythm |
+| **HyperFrames** | `54cdf397dfc8193637815e9e8e959d30bdc572e3` | Apache-2.0 | **Primary Default Renderer**, approved at `5c5794287bd0dc2c94f238ca89f4752ecaa045a2` |
+| **Video Shotcraft** | `28c4648da7ad101cfdce7dd0576d646dca8dc439` | MIT | Shot recipes & visual rhythm |
 | **Herk Edit Kit** | `10511e5af86fc47756ea89803b397422e2d89284` | MIT | Footage editing & transcript retiming |
-| **Noam SaaS Product Demo** | `74f4f7150810b1bb5bf9160c4a2742c5dce69b62` | MIT | Music-led software demonstrations |
-| **Official Remotion Skills** | `30d4553ecd46fbc5212fd0ff006ae43af522158b` | Remotion Co. | Isolated alternative profile (tracked) |
-| **Iart B-Roll Skills** | `a51e34b0a8def533759373733bde1869c21075fb` | MIT | Speech-timed canvas overlays |
-| **Iart Ecommerce Video Skills** | `2bd0dd19c9b2df5230f5d8f7453861b9681e49b4` | MIT | Retail offers & batch commerce |
+| **Noam SaaS Product Demo** | `c93c00ff44a65eea25ac1bb773a4565c68893ff9` | MIT | Music-led software demonstrations |
+| **Official Remotion Skills** | `10b5cd071dbddba63e0cf14f651a0dea529eae53` | Remotion Co. | Isolated alternative profile (tracked) |
+| **Iart B-Roll Skills** | `bcd56742a8a99edaa699a6f7bc5a45922a8ec567` | MIT | Speech-timed canvas overlays |
+| **Iart Ecommerce Video Skills** | `a430fbbb7660783c421ad0a145bcc1c98d6f0b7b` | MIT | Retail offers & batch commerce |
 | **Noam HTML Product Video** | `dfbe716495abfad263b2b8c783c21b3940b8e225` | MIT | Lightweight HTML video experimental reference |
 | **Revideo** | `b5de67a009a55aa2768a1e178b0446b2479a0b4e` | MIT | Headless TypeScript framework (watchlist) |
 | **Motion Canvas** | `7b91435c301d530351dcf5ebb91dd139c002e405` | MIT / GPLv3 | Vector animation framework (watchlist) |
-| **VisualxIntelligence Motion Tools** | `2fae287134109449676d9afbfd38318985d75121` | MIT | Nine motion skills vendored as data: timing, render QA, beat reels, lower thirds, word-timed b-roll |
-| **raea Skills** | `c507860150995eb7c22ef9db23dee636c832428a` | Apache-2.0 | Craft guides vendored as data: quality floor, P0-P3 rubric, modes, revision verbs, motion and sound numbers |
-| **raea** | `d6f41c605ab71275162050cd08632cb56bd00e8a` | FSL-1.1-ALv2 | GPU engine (watchlist, ideas only): quality-check and cut-by-transcript designs, nothing copied |
+| **VisualxIntelligence Motion Tools** | `ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4` | MIT | Nine motion skills vendored as data: timing, render QA, beat reels, lower thirds, word-timed b-roll |
+| **raea Skills** | `de0767b1f8cd57497944c48eb3de581a7449abc8` | Apache-2.0 | Craft guides vendored as data: quality floor, P0-P3 rubric, modes, revision verbs, motion and sound numbers |
+| **raea** | `c72717a635538f95c1c53c3b47d4c32a8b8bfa7c` | FSL-1.1-ALv2 | GPU engine watchlist for quality checks and transcript-based cutting |
 
 ---
 
@@ -103,8 +104,10 @@ back to Claude. It stays silent when the text is clean or `mgvideo` is not insta
 Eleven example videos, one per video type, made with these skills for Magnifito as the demo
 client. The [showcase site](https://magnifito.github.io/awesome-video-skills/) also has a style
 gallery (17 clips, one per visual recipe, `showcase/s*`), 24 format and finishing clips (one
-finishing command each, `showcase/f*`) and 3 variations that render one film twice with one
-setting changed (`showcase/v*`). Some cards also link the review files their run produced: a
+finishing command each, `showcase/f*`) and 4 side-by-side variations (`showcase/v*`), including
+a [monochrome print proof](showcase/v04-agency-overprint/). The agency editions add a [moving print poster](showcase/a01-agency-overprint/),
+a [one-control design teardown](showcase/a02-agency-field-notes/), and a [workshop opener](showcase/a03-agency-intersections/).
+Some cards also link the review files their run produced: a
 storyboard sheet, brand checks, the `validate` and `chapters` output. The full definition is
 [docs/plans/showcase-videos.md](docs/plans/showcase-videos.md).
 

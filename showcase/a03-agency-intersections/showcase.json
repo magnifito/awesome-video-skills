@@ -1,0 +1,30 @@
+{
+  "id": "a03-agency-intersections",
+  "title": "Common ground",
+  "type": "Workshop opener",
+  "skill": "magnifito-storyboard",
+  "engine": "motion",
+  "caption": "Two sets of contour rings converge while the facilitator moves from audience need to shared opportunity. The last frame doubles as the discussion slide.",
+  "prompt": "Make a silent widescreen opener for a discovery workshop. Give audience need and studio offer separate ring systems. Move them together and hold the final discussion prompt.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4",
+    "ffmpeg -ss 5 -i work/edition.mp4 -frames:v 1 work/discussion-slide.png"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 4.4,
+  "expect": {
+    "width": 960,
+    "height": 540,
+    "duration_seconds": 6,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1). Original Magnifito artwork."
+  ],
+  "artifacts": [
+    {
+      "label": "Workshop discussion slide",
+      "path": "work/discussion-slide.png"
+    }
+  ]
+}

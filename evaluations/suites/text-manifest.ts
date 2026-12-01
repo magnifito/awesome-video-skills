@@ -57,6 +57,15 @@ export async function run(t: SuiteContext): Promise<void> {
   const spoken = await textChecks(manifest([entry('a', centre, { words: 10, narrated: true }, 2)]), { platform: 'generic' });
   t.assert(spoken.find(i => i.rule === 'text-reading-time')?.passed === true, 'narrated copy has no reading-time rule');
 
+  const hold = entry('hold', centre, { words: 10 }, 4);
+  const continuous = await textChecks(manifest([hold]), { platform: 'generic' });
+  t.assert(continuous.find(i => i.rule === 'text-reading-time')?.passed === true, 'ten words pass with a continuous four-second hold');
+  for (const sample of hold.samples.slice(18, 22)) sample.opacity = 0.4;
+  const interrupted = await textChecks(manifest([hold]), { platform: 'generic' });
+  const reading = interrupted.find(i => i.rule === 'text-reading-time');
+  t.assert(reading?.passed === false && reading.severity === 'P2' && reading.actual === '1.8 s',
+    'a mid-hold fade splits the readable window even though the two visible spans total 3.6 seconds');
+
   const overlap = await textChecks(manifest([entry('a', centre), entry('b', { x: 300, y: 910, w: 600, h: 80 })]), { platform: 'generic' });
   t.assert(overlap.some(i => i.rule === 'text-overlap' && !i.passed), 'two texts overlapping most of a box are P2 text-overlap');
   const otherScene = await textChecks(manifest([entry('a', centre), entry('b', centre, { scene_id: 's2' })]), { platform: 'generic' });

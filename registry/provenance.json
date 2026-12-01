@@ -46,9 +46,9 @@
     {
       "source_id": "noam-saas-product-demo",
       "origin_url": "https://github.com/noamdorr/saas-product-demo-video",
-      "commit": "74f4f7150810b1bb5bf9160c4a2742c5dce69b62",
+      "commit": "c93c00ff44a65eea25ac1bb773a4565c68893ff9",
       "license": "MIT",
-      "modifications": "Adopted SaaS UI state demonstration guidelines in magnifito-product-demo",
+      "modifications": "Adapted SaaS UI state demonstration and still-frame critique guidance in magnifito-product-demo.",
       "attribution": "Copyright (c) 2025-2026 Noam Dorr"
     },
     {
@@ -62,17 +62,17 @@
     {
       "source_id": "vxi-motion-tools",
       "origin_url": "https://github.com/VisualxIntelligence/motion-tools-and-skills",
-      "commit": "2fae287134109449676d9afbfd38318985d75121",
+      "commit": "ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4",
       "license": "MIT",
-      "modifications": "Vendored unchanged at vendor/vxi-motion-tools/2fae287134109449676d9afbfd38318985d75121 (nine skills plus LICENSE, README.md, SOURCES.md, docs/techniques.md). Rules are restated in our own words in skills/magnifito-*/reference/ files; no upstream code is copied into the toolkit.",
+      "modifications": "Vendored the same nine skill selections unchanged as data at vendor/vxi-motion-tools/ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4. Adapted local export review guidance in magnifito-deliver.",
       "attribution": "Copyright (c) 2026 Ahmed Albadri (collection); per-skill copyright holders in each vendored LICENSE: LottieFiles, whaleyxbt, Sunwood AI Labs, iart.ai, Yuri Queiroz Lobo, kaventro, Video Production Skills contributors, tuzhechen2005"
     },
     {
       "source_id": "raea-skills",
       "origin_url": "https://github.com/shinyobjectz/raea-skills",
-      "commit": "c507860150995eb7c22ef9db23dee636c832428a",
+      "commit": "de0767b1f8cd57497944c48eb3de581a7449abc8",
       "license": "Apache-2.0",
-      "modifications": "Vendored unchanged at vendor/raea-skills/c507860150995eb7c22ef9db23dee636c832428a (craft guides, nine motion guides, platforms reference, 3d/prompts.md, docs/RULES.md and docs/TREE.md, plus LICENSE and README.md). Rules are restated in our own words in skills/magnifito-*/reference/ files; no upstream code is copied into the toolkit.",
+      "modifications": "Vendored selected craft, story and motion guides unchanged as data at vendor/raea-skills/de0767b1f8cd57497944c48eb3de581a7449abc8. Adapted montage, narrative and reading-time review guidance in Magnifito skill references.",
       "attribution": "Copyright Shane Murphy (raea); craft method after Impeccable, Copyright Paul Bakaus and contributors, Apache-2.0"
     },
     {
