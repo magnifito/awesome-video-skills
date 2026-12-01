@@ -1,0 +1,24 @@
+{
+  "id": "a14-agency-menu",
+  "title": "Plum / Слива",
+  "type": "Bilingual hospitality menu",
+  "skill": "magnifito-variants",
+  "engine": "motion",
+  "caption": "A plum opens into two offset colour blocks. English and Bulgarian share the same menu lettering and product illustration.",
+  "prompt": "Make a portrait menu for a fictional gelato counter. Give the English and Bulgarian flavour names equal time and keep the price area free of invented offers.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 540,
+    "height": 720,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

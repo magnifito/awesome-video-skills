@@ -1,0 +1,24 @@
+{
+  "id": "a04-agency-peel",
+  "title": "Peel / Press",
+  "type": "Packaging film",
+  "skill": "magnifito-promo",
+  "engine": "motion",
+  "caption": "An orange disc becomes a sliced fruit and then the seal on a marmalade jar. A pocket-sized launch film for a fictional preserve.",
+  "prompt": "Match the cut face of an orange to a jar label. End on the complete Orchard No. 8 pack.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 540,
+    "height": 720,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

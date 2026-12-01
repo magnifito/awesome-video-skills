@@ -1,0 +1,24 @@
+{
+  "id": "a05-agency-nightbus",
+  "title": "Last stop, Lantern Hall",
+  "type": "Festival wayfinding",
+  "skill": "magnifito-storyboard",
+  "engine": "motion",
+  "caption": "A night-bus route lights up through an invented neighbourhood. The moving dot becomes the venue pin.",
+  "prompt": "Draw a fictional festival shuttle map. Trace a single route through the street grid and leave the destination readable.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Doors at dusk</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:800px;height:480px"><svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="480" fill="#162621"/><text x="34" y="58" fill="#ffb772" font-size="21" letter-spacing="3">BAY CINEMA   /   TONIGHT</text><text x="32" y="147" fill="#ece7cf" font-size="71" font-weight="570">Doors at dusk.</text><g id="board"></g><text x="35" y="435" fill="#d0cdbb" font-size="23">Evening double feature</text>
+</svg></main>
+<script>
+window.DURATION = 5;
+const rows=['18.30  LOW TIDE','20.15  AFTERGLOW'];
+const board=document.querySelector('#board');
+const cells=[];
+rows.forEach((row,r)=>[...row].forEach((letter,col)=>{
+  const x=34+46*col,y=199+76*r;
+  board.insertAdjacentHTML('beforeend','<g><rect x="'+x+'" y="'+y+'" width="42" height="63" rx="4" fill="#38483e"/><text x="'+(x+21)+'" y="'+(y+45)+'" text-anchor="middle" fill="#ffedce" font-size="33"></text><path d="M'+x+' '+(y+32)+'h42" stroke="#1b2b24"/></g>');
+  cells.push({node:board.lastElementChild.querySelector('text'),letter,at:.35+col*.11+r*.24,col});
+}));
+window.seek=t=>{ for(const {node,letter,at,col} of cells) node.textContent=t>=at?letter:String.fromCharCode(65+(Math.floor(t*13)+col*7)%26); };
+</script><script src="../agency/ready.js"></script></html>

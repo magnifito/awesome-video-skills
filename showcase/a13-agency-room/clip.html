@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>A room at noon</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:800px;height:480px"><svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="480" fill="#dbb99b"/><path d="M0 0h248v312L0 480z" fill="#bc7f60"/><path d="M248 312H800v168H0z" fill="#ce9574"/>
+<defs><clipPath id="floor"><path d="M248 312H800v168H0z"/></clipPath></defs>
+<g clip-path="url(#floor)"><g id="sun" fill="#ffe5ae"><path d="M240 312h76l-125 169H72z M333 312h76L306 481h-95z M426 312h76l-83 169h-93z"/></g></g>
+<path d="M408 312V175a71 71 0 0 1 142 0v137z" fill="#835847"/><path d="M426 312V179a54 54 0 0 1 108 0v133z" fill="#60453c"/>
+<path d="M598 282l72-13 57 17-70 18z" fill="#f3d9b6"/><path d="M598 282l59 22v63l-59-22z" fill="#a96c52"/><path d="M657 304l70-18v61l-70 20z" fill="#95604d"/>
+<text x="27" y="46" fill="#382b25" font-size="21">ROOM STUDIES  /  04</text><text x="29" y="443" fill="#342920" font-size="31" font-weight="570">Illustrative daylight study</text>
+</svg></main>
+<script>
+window.DURATION = 5;
+window.seek=t=>{
+ const position=-67+144*(1-Math.cos(t*Math.PI/window.DURATION))/2;
+ document.querySelector('#sun').setAttribute('transform','translate('+position+' 0)');
+};
+</script><script src="../agency/ready.js"></script></html>

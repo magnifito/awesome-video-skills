@@ -1,0 +1,32 @@
+{
+  "id": "a07-agency-sonic",
+  "title": "Three notes for a door",
+  "type": "Sonic identity",
+  "skill": "magnifito-audio",
+  "engine": "motion",
+  "caption": "Three rising glass tones answer three struck bars. A short signature for an app opening or an event sting.",
+  "prompt": "Create an original three-note mnemonic. Match each strike to a visible bar and leave room for its decay.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/picture.mp4",
+    "ffmpeg -i work/picture.mp4 -f lavfi -i \"aevalsrc=0.17*sin(2*PI*440*t)*exp(-4*max(0\\,t-0.65))*gte(t\\,0.65)+0.15*sin(2*PI*554.365*t)*exp(-4*max(0\\,t-1.35))*gte(t\\,1.35)+0.14*sin(2*PI*659.255*t)*exp(-3*max(0\\,t-2.05))*gte(t\\,2.05):s=48000:d=5\" -c:v copy -c:a aac -shortest work/edition.mp4",
+    "ffmpeg -i work/edition.mp4 -vn -acodec pcm_s16le work/hinge.wav"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.35,
+  "expect": {
+    "width": 640,
+    "height": 640,
+    "duration_seconds": 5,
+    "audio": true
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ],
+  "artifacts": [
+    {
+      "label": "Standalone sonic signature (WAV)",
+      "path": "work/hinge.wav"
+    }
+  ]
+}

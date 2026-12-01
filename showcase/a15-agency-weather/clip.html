@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Twelve months of light</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:640px;height:640px"><svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+<rect width="640" height="640" fill="#0d2943"/><g fill="#e4f0e9"><text x="26" y="45" font-size="18" letter-spacing="2">SOFIA   /   42.7° N</text><text x="24" y="105" font-size="46" font-weight="600">A year of daylight</text></g>
+<g id="months"></g><text text-anchor="middle" x="320" y="342" fill="white" font-size="21">DAYLIGHT</text><text text-anchor="middle" id="reading" x="320" y="377" fill="#ffe382" font-size="27"></text>
+<text x="25" y="585" fill="#e4f0e9" font-size="21">Mid-month hours · equal radial scale</text><text x="25" y="616" fill="#c6d9db" font-size="17">Solar declination estimate, excluding refraction.</text>
+</svg></main>
+<script>
+window.DURATION = 5;
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const bars=[];
+for(let i=0;i<12;i++){
+ const day=1+(Date.UTC(2026,i,15)-Date.UTC(2026,0,1))/86400000;
+ const rad=Math.PI/180, dec=23.44*rad*Math.sin(2*Math.PI*(day-81)/365);
+ const hours=24/Math.PI*Math.acos(-Math.tan(42.7*rad)*Math.tan(dec));
+ const angle=i*Math.PI/6, dx=Math.sin(angle), dy=-Math.cos(angle);
+ const x=320+dx*102, y=346+dy*102;
+ document.querySelector('#months').insertAdjacentHTML('beforeend','<g><line x1="'+x+'" y1="'+y+'" stroke="#ffc65d" stroke-width="14" stroke-linecap="round"/><text x="'+(320+dx*204)+'" y="'+(352+dy*204)+'" fill="white" text-anchor="middle" font-size="17">'+months[i]+'</text></g>');
+ bars.push({line:document.querySelector('#months').lastElementChild.firstElementChild,x,y,dx,dy,hours});
+}
+window.seek=t=>{
+ bars.forEach(({line,x,y,dx,dy,hours},i)=>{
+   const u=Math.min(1,Math.max(0,(t-i*.18)/.5));
+   line.setAttribute('x2',x+dx*hours*5*u); line.setAttribute('y2',y+dy*hours*5*u);
+ });
+ const i=Math.min(11,Math.floor(t/.28));
+ document.querySelector('#reading').textContent=months[i]+' '+bars[i].hours.toFixed(1)+' h';
+};
+</script><script src="../agency/ready.js"></script></html>

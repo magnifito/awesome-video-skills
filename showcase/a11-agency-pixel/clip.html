@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>One more seed</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:640px;height:480px"><svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg">
+<rect width="640" height="480" fill="#cadca4"/><text x="30" y="58" fill="#213d38" font-weight="800" font-size="37">ONE MORE SEED</text>
+<svg x="0" y="87" width="640" height="305" viewBox="0 0 128 61" shape-rendering="crispEdges">
+<rect width="128" height="61" fill="#a5ce8a"/><path d="M0 19h12v-6h10v6h12v-9h13v9h15v-5h12v5h15v-9h13v9h26v8H0Z" fill="#76a883"/>
+<rect y="33" width="128" height="28" fill="#94794d"/><path d="M0 33h128v3H0zM0 49h128v2H0z" fill="#586947"/><g id="plants"></g>
+<g id="gardener" fill="#304e47"><path d="M1 0h5v2h3v2H0V2h1z"/><path d="M2 4h5v5H2z" fill="#d9a577"/><path d="M2 9h6v7H2zM1 16h3v3H0v-2h1zM6 16h2v3H6z"/></g></svg>
+<text x="31" y="441" fill="#213d38" font-size="24">Pocket garden / gameplay concept</text>
+</svg></main>
+<script>
+window.DURATION = 5;
+const beds=[29,59,89];
+beds.forEach(x=>document.querySelector('#plants').insertAdjacentHTML('beforeend','<g transform="translate('+x+' 37)"><path d="M0 0v-9h2v9zM2 -4v-3h4v3z" fill="#365b3d"/><path d="M-2 -12h6v5h-6z" fill="#c85a45"/><rect x="0" y="-11" width="2" height="2" fill="#fff3a6"/></g>'));
+window.seek=t=>{
+ const x=Math.min(111,4+Math.floor(t*26));
+ document.querySelector('#gardener').setAttribute('transform','translate('+x+' '+(17-Math.floor(t*7)%2)+')');
+ [...document.querySelector('#plants').children].forEach((g,i)=>g.setAttribute('opacity',x>beds[i]?1:0));
+};
+</script><script src="../agency/ready.js"></script></html>

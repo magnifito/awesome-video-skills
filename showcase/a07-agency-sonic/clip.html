@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Three notes for a door</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:640px;height:640px"><svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+<rect width="640" height="640" fill="#22203e"/><g fill="#f3dde5"><text x="34" y="58" font-size="24">HINGE   /   SONIC SIGNATURE</text><text x="31" y="558" font-size="60" font-weight="650">Open on three.</text></g>
+<g id="bars"></g>
+</svg></main>
+<script>
+window.DURATION = 5;
+const times=[.65,1.35,2.05], colors=['#ff846b','#ffca74','#d8b8ff'];
+const bars=document.querySelector('#bars');
+times.forEach((time,i)=>bars.insertAdjacentHTML('beforeend','<g><circle fill="none" stroke="'+colors[i]+'" stroke-width="3"/><rect x="-23" y="-75" width="46" height="150" rx="23" fill="'+colors[i]+'"/></g>'));
+window.seek=t=>{
+  [...bars.children].forEach((bar,i)=>{
+    const age=t-times[i], amp=age<0?0:Math.exp(-age*3);
+    bar.setAttribute('transform','translate('+(145+i*174)+' '+(332-i*37)+') rotate('+(amp*Math.sin(age*20)*12)+')');
+    const ring=bar.firstElementChild;
+    ring.setAttribute('r',Math.max(1,28+age*95));
+    ring.setAttribute('opacity',amp);
+  });
+};
+</script><script src="../agency/ready.js"></script></html>

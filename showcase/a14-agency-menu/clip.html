@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Plum / Слива</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:540px;height:720px"><svg viewBox="0 0 540 720" xmlns="http://www.w3.org/2000/svg">
+<rect width="540" height="720" fill="#f1dddb"/><text x="33" y="52" font-size="22" fill="#511639" letter-spacing="2">SLOW SCOOP   /   GELATO</text><path d="M34 79H506" stroke="#71214a"/>
+<g id="plum"><path d="M260 306c-74-80-179-7-153 93 23 90 132 124 169 73 43-59 46-113-16-166z" fill="#64274d"/><path d="M251 295c4-62 54-91 98-78-11 38-42 67-98 78z" fill="#54704c"/></g><g id="half"><ellipse cx="314" cy="391" rx="96" ry="113" transform="rotate(18 314 391)" fill="#884569"/><ellipse cx="314" cy="391" rx="82" ry="99" transform="rotate(18 314 391)" fill="#e9a458"/><ellipse cx="313" cy="395" rx="24" ry="43" transform="rotate(18 313 395)" fill="#894931"/></g>
+<text id="name" x="31" y="607" fill="#511639" font-size="90" font-weight="720" letter-spacing="-5"></text><text x="35" y="668" font-size="22" fill="#511639">Seasonal flavour  /  Сезонен вкус</text>
+</svg></main>
+<script>
+window.DURATION = 5;
+window.seek=t=>{
+ const u=(1-Math.cos(Math.min(1,t/2.5)*Math.PI))/2;
+ document.querySelector('#half').setAttribute('transform','translate('+(-34+58*u)+' '+(-12*u)+')');
+ document.querySelector('#name').textContent=t<2.5?'Plum':'Слива';
+};
+</script><script src="../agency/ready.js"></script></html>

@@ -1,0 +1,25 @@
+{
+  "id": "a06-agency-lunar",
+  "title": "Contact sheet / Apollo 11",
+  "type": "Archive exhibition trailer",
+  "skill": "magnifito-broll",
+  "engine": "motion",
+  "caption": "One NASA photograph moves from a bootprint detail to its full photographic frame. The archive ID stays visible for attribution.",
+  "prompt": "Use the real Apollo 11 bootprint photograph as both detail and evidence. Pull back to the full frame and hold the accession label.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 720,
+    "height": 540,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "NASA, Apollo 11 photograph AS11-40-5877. Source: https://images.nasa.gov/details/as11-40-5877",
+    "Original exhibition layout."
+  ]
+}

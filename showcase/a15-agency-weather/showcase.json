@@ -1,0 +1,24 @@
+{
+  "id": "a15-agency-weather",
+  "title": "Twelve months of light",
+  "type": "Editorial data wheel",
+  "skill": "magnifito-broll",
+  "engine": "motion",
+  "caption": "Twelve radial strokes encode approximate mid-month daylight in Sofia. The chart builds around the seasonal cycle and names the calculation.",
+  "prompt": "Calculate illustrative daylight duration for Sofia at latitude 42.7 degrees north. Use the same linear hours-to-length scale for every month and explain the approximation.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 640,
+    "height": 640,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

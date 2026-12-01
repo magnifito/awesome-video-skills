@@ -96,7 +96,13 @@ h1 em { font-style: normal; color: var(--accent); }
 .install { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .install pre { margin: 0; padding: 12px 16px; background: var(--code-bg); border-radius: 10px; overflow-x: auto; max-width: 100%; }
 .install a.btn { display: inline-block; padding: 12px 18px; border-radius: 10px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; }
+.browse { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; padding-top: 24px; }
+.browse a { font-weight: 600; }
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 20px; }
+.search input { width: min(100%, 24rem); padding: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+[hidden] { display: none !important; }
 .group { padding-top: 48px; }
+#agency main { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .group-title { font-family: Fraunces, Georgia, serif; font-size: 36px; margin: 0 0 6px; }
 .group-title span { font-size: 18px; color: var(--muted); font-family: Inter, sans-serif; vertical-align: middle; }
 .group-blurb { color: var(--muted); margin: 0 0 20px; }
@@ -134,6 +140,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   </div>
 </header>
 <div class="wrap">
+<nav class="browse" aria-label="Gallery sections">
+${(Object.keys(SECTIONS) as Section[]).map(key => `<a href="#${key}">${esc(SECTIONS[key].title)}</a>`).join('')}
+</nav>
+<div class="search" hidden><label for="gallery-query">Find examples</label><input id="gallery-query" type="search" placeholder="Try packaging, sound or a skill"><span id="matches" role="status"></span></div>
 ${(Object.keys(SECTIONS) as Section[]).map(key => section(key, metas.filter(m => sectionOf(m.id) === key))).join('\n')}
 </div>
 <footer>
@@ -142,6 +152,34 @@ ${(Object.keys(SECTIONS) as Section[]).map(key => section(key, metas.filter(m =>
     Third-party fonts, icons and sounds are credited in each example's README. Source: <a href="${REPO_URL}">${REPO_URL.replace('https://', '')}</a>.
   </div>
 </footer>
+<script>
+const search = document.querySelector('.search');
+const query = search.querySelector('input');
+const groups = [...document.querySelectorAll('section.group')];
+const entries = groups.map(group => [...group.querySelectorAll('article')].map(card => {
+  const fields = ['h3', '.eyebrow', '.caption', '.facts', 'blockquote'];
+  return { card, text: fields.map(selector => card.querySelector(selector).textContent).join(' ').toLowerCase() };
+}));
+function filterGallery() {
+  const words = query.value.toLowerCase().trim().split(/\\s+/);
+  let total = 0;
+  groups.forEach((group, i) => {
+    let visible = 0;
+    entries[i].forEach(({ card, text }) => {
+      card.hidden = !words.every(word => text.includes(word));
+      if (card.hidden) card.querySelector('video').pause();
+      else visible++;
+    });
+    total += visible;
+    group.hidden = visible === 0;
+    group.querySelector('.group-title span').textContent = visible;
+    document.querySelector('.browse a[href="#' + group.id + '"]').hidden = group.hidden;
+  });
+  document.querySelector('#matches').textContent = query.value.trim() ? total + (total === 1 ? ' example' : ' examples') : '';
+}
+search.hidden = false;
+query.addEventListener('input', filterGallery);
+</script>
 </body>
 </html>
 `;

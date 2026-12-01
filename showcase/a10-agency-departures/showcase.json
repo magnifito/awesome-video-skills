@@ -1,0 +1,24 @@
+{
+  "id": "a10-agency-departures",
+  "title": "Doors at dusk",
+  "type": "Event timetable",
+  "skill": "magnifito-promo",
+  "engine": "motion",
+  "caption": "A mechanical departure board resolves into a two-slot evening programme for a fictional cinema.",
+  "prompt": "Create a cinema schedule as a split-flap board. Settle the time and film names independently, then leave the full programme on screen.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

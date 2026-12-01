@@ -35,7 +35,7 @@ export const ALLOWED_PROGRAMS = ['mgvideo', 'ffmpeg', 'node'] as const;
 export const PROJECT_ID = /^[asfv]?\d{2}-[a-z0-9-]+$/;
 
 export const SECTIONS = {
-  agency: { title: 'Agency editions', blurb: 'Motion assets for the studio feed, design reviews and the workshop screen.' },
+  agency: { title: 'Agency editions', blurb: 'Playable briefs for packaging, product, publishing, exhibitions, hospitality, sound and public screens.' },
   main: { title: 'Video types', blurb: 'One example of each kind of video the skills make.' },
   styles: { title: 'Style gallery', blurb: 'One short clip per visual recipe, rendered by the recipe itself.' },
   formats: { title: 'Formats and finishing', blurb: 'The same films reframed for social formats and run through the finishing commands.' },
