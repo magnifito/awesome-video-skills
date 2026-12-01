@@ -1,1 +1,22 @@
-{"schema_version": "1.0.0", "project_id": "showcase-s09-isometric-feature-grid", "client_id": "magnifito", "workflow": "branded-promo", "objective": "A 7 second isometric grid of the six building blocks of a Magnifito engagement", "audience": "Small and mid-sized businesses looking for one marketing partner", "language": "en", "duration_seconds": 7.0, "formats": ["16:9"], "engine": "hyperframes", "timing_authority": "template", "campaign_reference_time": "2026-11-04T09:00:00Z", "budgets": {"agent_budget_usd": 3, "compute_budget_usd": 1, "media_budget_usd": 0, "max_retries": 2}}
+{
+  "schema_version": "1.0.0",
+  "project_id": "showcase-s09-isometric-feature-grid",
+  "client_id": "pelagic",
+  "workflow": "branded-promo",
+  "objective": "Six isometric tiles map a fictional seafloor observatory. A jellyfish insignia and hydrographic rulers turn the grid into a station directory.",
+  "audience": "Museum visitors exploring a fictional deep-water research station",
+  "language": "en",
+  "duration_seconds": 7.0,
+  "formats": [
+    "16:9"
+  ],
+  "engine": "hyperframes",
+  "timing_authority": "template",
+  "campaign_reference_time": "2026-11-04T09:00:00Z",
+  "budgets": {
+    "agent_budget_usd": 3,
+    "compute_budget_usd": 1,
+    "media_budget_usd": 0,
+    "max_retries": 2
+  }
+}

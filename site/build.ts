@@ -54,8 +54,8 @@ function card(meta: ShowcaseMeta): string {
 function section(key: Section, items: ShowcaseMeta[]): string {
   if (!items.length) return '';
   return `<section class="group" id="${key}">
-  <h2 class="group-title">${esc(SECTIONS[key].title)} <span>${items.length}</span></h2>
-  <p class="group-blurb">${esc(SECTIONS[key].blurb)}</p>
+  <h2 class="group-title">${esc(publicSections[key].title)} <span>${items.length}</span></h2>
+  <p class="group-blurb">${esc(publicSections[key].blurb)}</p>
   <div class="film-grid">
 ${items.map(card).join('\n')}
   </div>
@@ -70,11 +70,20 @@ interface Programme {
 
 // Curated sequences group films by a decision the viewer can try in another brief.
 const programmes: Programme[] = [
+  { title: 'Client commissions', description: 'Independent visual identities for editorial, product and cultural briefs.', projects: ['s03', 's01', 's06', 's08', 's13', 's17'] },
+  { title: 'Material studies', description: 'Paper, light and dye become the subjects of the film.', projects: ['a25', 'a18', 'a06', 'a08', 'a14'] },
   { title: 'Optical play', description: 'Watch surfaces fold, change and slip into register.', projects: ['a17', 'a16', 'a18', 'a01', 'a08', 'a13'] },
   { title: 'Sound in motion', description: 'Compare how attacks, space and silence shape the picture.', projects: ['a19', 'a20', 'a21', 'a07', '08'] },
   { title: 'Invented worlds', description: 'Follow a clue, a gesture or a choice through a constructed scene.', projects: ['a22', 'a23', 'a24', 'a05', 'a11', 'a12'] },
   { title: 'Moth studies', description: 'One motif takes three jobs: museum specimen, radio signal and literary clue.', projects: ['a16', 'a21', 'a22'] },
 ];
+
+const sectionOrder: Section[] = ['styles', 'agency', 'formats', 'variations', 'main'];
+const publicSections = {
+  ...SECTIONS,
+  styles: { title: 'Client identities', blurb: 'Fourteen fictional clients, each with its own lettering, palette, artwork and motion brief.' },
+  main: { title: 'Toolkit demonstrations', blurb: 'Production workflows shown with the Magnifito demo account.' },
+};
 
 function page(metas: ShowcaseMeta[]): string {
   const screenings = programmes.map(programme => ({
@@ -86,6 +95,11 @@ function page(metas: ShowcaseMeta[]): string {
     }),
   }));
   const feature = screenings[0].films[0];
+  const companionFilms = ['a25-agency-afterimage', 'a19-agency-pulp-kit'].map(id => {
+    const film = metas.find(meta => meta.id === id);
+    if (!film) throw new Error(`Missing cover selection: ${id}`);
+    return film;
+  });
   const featuredProgrammes = screenings.map(({ title, description, films }) => ({
     title, description, slug: title.toLowerCase().replaceAll(' ', '-'), ids: films.map(f => f.id),
     feature: { id: films[0].id, title: films[0].title, type: films[0].type, duration: films[0].expect.duration_seconds },
@@ -96,35 +110,33 @@ function page(metas: ShowcaseMeta[]): string {
 <html lang="en" data-lavish-annotate="off">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motion index · Magnifito Video Skills</title>
+<title>Motion Almanac · Magnifito Video Skills</title>
 <meta name="description" content="Explore ${metas.length} playable motion studies, with prompts, recipes and downloadable agency assets.">
 <style>${stylesheet}</style>
 </head>
 <body>
 <a class="skip" href="#catalogue">Skip to films</a>
-<div class="masthead wrap"><a class="wordmark" href="#top">magnifito<span>.</span></a><span>Video skills</span><a class="repo" href="${REPO_URL}">Source code ↗</a></div>
+<div class="masthead wrap"><a class="wordmark" href="#top">Magnifito</a><span>Film collection</span><a class="repo" href="${REPO_URL}">Source &amp; toolkit ↗</a></div>
 <header id="top" class="wrap">
-  <div class="title-row"><h1>Motion index<span>.</span></h1><a href="#catalogue" class="count-link">Browse ${metas.length} films ↓</a></div>
+  <div class="title-row"><h1>Motion <i>Almanac</i></h1><a href="#catalogue" class="count-link">Index of ${metas.length} films ↓</a></div>
   <div class="screening">
-    <div class="screen">
+    <div class="lead">
       <video id="screen-film" controls playsinline preload="metadata" poster="videos/${esc(feature.id)}.jpg" aria-label="${esc(feature.title)}" src="videos/${esc(feature.id)}.mp4"></video>
+      <div class="lead-copy"><div><p id="screen-facts" class="label">${esc(feature.type)} · ${feature.expect.duration_seconds} s</p><h2 id="screen-title">${esc(feature.title)}</h2></div><a id="feature-link" href="#${esc(feature.id)}">Film recipe ↗</a></div>
     </div>
-    <div class="programme">
-      <div class="program-head"><p class="label">Screening room</p><p id="screen-facts" class="label">${esc(feature.type)} · ${feature.expect.duration_seconds} s</p></div>
-      <h2 id="screen-title">${esc(feature.title)}</h2>
-      <p id="screen-note">${esc(screenings[0].description)}</p>
-      <div class="screen-links"><a id="feature-link" href="#${esc(feature.id)}">Film recipe ↗</a><a hidden id="programme-link" href="#catalogue">Explore ${screenings[0].films.length} films ↓</a></div>
-      <div class="lineup" hidden aria-label="Screening programmes">
-        ${screenings.map((p, i) => `<button type="button" aria-pressed="${i===0}" data-programme="${i}"><span>${esc(p.title)}</span><span aria-hidden="true">↗</span></button>`).join('')}
-      </div>
+    <div class="cover-pair">
+      ${companionFilms.map(film => `<a href="#${film.id}" class="cover-link"><img alt="" src="videos/${esc(film.id)}.jpg"><span>${esc(film.title)}</span><small>${esc(film.type)} ↘</small></a>`).join('')}
     </div>
+    <aside class="edit"><h2>Programmes</h2><div class="lineup">
+      ${screenings.map((p,i) => `<a href="?programme=${featuredProgrammes[i].slug}#catalogue" data-programme="${i}" aria-current="${i === 0}"><img width="80" height="50" alt="" src="videos/${esc(p.films[0].id)}.jpg"><span>${esc(p.title)}</span><small>${p.films.length} films</small></a>`).join('')}
+    </div><p id="screen-note">${esc(screenings[0].description)}</p><a id="programme-link" href="#catalogue" hidden>Explore ${screenings[0].films.length} films ↓</a></aside>
   </div>
 </header>
 <main id="catalogue" class="wrap">
-  <div class="catalogue-head"><h2>Film catalogue</h2><div class="search" hidden><label for="gallery-query">Find examples</label><input id="gallery-query" type="search" placeholder="Search title, subject or skill"></div></div>
-  <nav class="browse" aria-label="Gallery sections">${(Object.keys(SECTIONS) as Section[]).map(key => `<a href="#${key}">${esc(SECTIONS[key].title)}</a>`).join('')}</nav>
+  <div class="catalogue-head"><h2>The film index</h2><div class="search" hidden><label for="gallery-query">Find examples</label><input id="gallery-query" type="search" placeholder="Search title, subject or skill"></div></div>
+  <nav class="browse" aria-label="Gallery sections">${sectionOrder.map(key => `<a href="#${key}">${esc(publicSections[key].title)}</a>`).join('')}</nav>
   <div class="tools" hidden><label for="programme-filter">Programme</label><select id="programme-filter"><option value="">All films</option>${screenings.map((p,i)=>`<option value="${i}">${esc(p.title)}</option>`).join('')}</select><span id="matches" role="status"></span><button hidden id="reset" type="button">Clear filters</button></div>
-  ${(Object.keys(SECTIONS) as Section[]).map(key => section(key, metas.filter(m => sectionOf(m.id) === key))).join('\n')}
+  ${sectionOrder.map(key => section(key, metas.filter(m => sectionOf(m.id) === key))).join('\n')}
 </main>
 <footer class="wrap"><div><strong>Magnifito Video Skills</strong><p>Each recipe includes its prompt, render commands and credits.</p></div><div><h2>Install the toolkit</h2><pre><code>/plugin install magnifito-video-skills --marketplace magnifito/awesome-video-skills</code></pre></div></footer>
 <script type="application/json" id="programmes">${JSON.stringify(featuredProgrammes).replace(/</g, '\\u003c')}</script>
@@ -132,7 +144,20 @@ function page(metas: ShowcaseMeta[]): string {
 </body></html>`;
 }
 
-const metas = listProjects().map(loadMeta);
+// Presenter examples are retained as reproducible toolkit fixtures and excluded from the public exhibition.
+const archiveOnly = new Set([
+  '03-talking-head-edit', '07-broll', '11-ai-presenter',
+  's10-interview-speaker-card', 's11-broll-lower-third', 's12-broll-stat-callout',
+]);
+const metas = listProjects().filter(id => !archiveOnly.has(id)).map(loadMeta);
+const publishedIds = new Set(metas.map(meta => meta.id));
+for (const meta of metas) {
+  for (const match of meta.commands.join(' ').matchAll(/\.\.\/videos\/([\w-]+)\.mp4\b/g)) {
+    if (!publishedIds.has(match[1])) {
+      throw new Error(`Public film ${meta.id} uses unpublished footage from ${match[1]}`);
+    }
+  }
+}
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(outDir, 'videos'), { recursive: true });
 for (const meta of metas) {

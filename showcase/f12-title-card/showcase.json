@@ -1,26 +1,26 @@
 {
   "id": "f12-title-card",
-  "title": "Title card burned into the talking-head edit",
+  "title": "Field recording / coast",
   "type": "Title card",
   "skill": "magnifito-edit",
   "engine": "title",
-  "caption": "A title card burned into the top of the talking-head edit with mgvideo title, in Magnifito's brand: the name and a one-line subtitle in Geist on a cream card with a green accent stripe, sized for the 1080p frame and on screen for the whole clip.",
-  "prompt": "Burn a title card into 7 seconds of ../videos/03-talking-head-edit.mp4 (from 2.5 s to 9.5 s): \"Meet Mira from Magnifito\" with the subtitle \"Digital marketing agency, Sofia\", placed at the top so it does not cover her face or the captions. Use the Magnifito brand: cream card (#f0eadf), dark brown title (#2b1c17), brown subtitle (#7a584c), a green accent (#8acf31) and Geist from fonts/. Keep the audio and save it as work/titled.mp4.",
+  "caption": "Introduce the maritime listening study with a blue-black title strip. Keep the stereo beacon and the answering cliff audible.",
+  "prompt": "Create a title card study. Introduce the maritime listening study with a blue-black title strip. Keep the stereo beacon and the answering cliff audible.",
   "commands": [
-    "ffmpeg -ss 2.5 -t 7 -i ../videos/03-talking-head-edit.mp4 -c:v libx264 -crf 16 -preset medium -c:a aac -b:a 160k work/source.mp4",
-    "mgvideo title work/source.mp4 --title \"Meet Mira from Magnifito\" --subtitle \"Digital marketing agency, Sofia\" --position top --bg '#f0eadf' --color '#2b1c17' --subtitle-color '#7a584c' --accent '#8acf31' --font-file fonts/Geist-Variable.ttf --title-size 44 --subtitle-size 24 --out work/titled.mp4"
+    "mgvideo title ../videos/a20-agency-echo-atlas.mp4 --title 'Field recording' --subtitle 'Coastal signal study' --position bottom --bg '#092636' --color '#fff1cb' --subtitle-color '#c4e7e6' --accent '#fe7542' --font-file fonts/Geist-Variable.ttf --title-size 34 --subtitle-size 18 --out work/final.mp4"
   ],
-  "output": "work/titled.mp4",
-  "poster_at": 3,
+  "output": "work/final.mp4",
+  "poster_at": 2.3,
   "expect": {
-    "width": 1920,
-    "height": 1080,
-    "duration_seconds": 7,
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 6,
     "audio": true
   },
-  "synthetic_footage": true,
+  "synthetic_footage": false,
   "credits": [
-    "Video and audio: 03-talking-head-edit from this showcase (synthetic presenter; voice AI-generated with the Apache-2.0 Qwen3-TTS VoiceDesign model, a designed voice not based on a real person; Geist typeface by Vercel, SIL OFL 1.1)",
-    "Magnifito logo: owned by Magnifito, the demo client; used with permission"
-  ]
+    "Original illustration, sound synthesis and score for a fictional agency brief.",
+    "Geist by Vercel (SIL OFL 1.1)."
+  ],
+  "artifacts": []
 }

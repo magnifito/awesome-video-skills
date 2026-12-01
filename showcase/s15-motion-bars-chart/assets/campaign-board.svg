@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#182d31"/>
+  <text x="72" y="113" font-family="Geist" font-size="91" fill="#eef4dd" font-weight="760" letter-spacing="-5">STRATA</text>
+  <text x="74" y="163" font-family="Geist" font-size="29" fill="#bfd4c2" font-weight="500">BUREAU OF FIELD STUDIES</text>
+  <g transform="translate(1290 0)">
+    <defs>
+      <pattern id="silt" width="22" height="17" patternUnits="userSpaceOnUse">
+        <rect width="22" height="17" fill="#9db0aa"/>
+        <circle cx="7" cy="5" r="2" fill="#374b44"/>
+      </pattern>
+      <pattern id="sand" width="20" height="18" patternUnits="userSpaceOnUse">
+        <rect width="20" height="18" fill="#e8b972"/>
+        <path d="M0 15L14 0M12 18L20 9" stroke="#9d764b" stroke-width="2"/>
+      </pattern>
+      <pattern id="clay" width="42" height="22" patternUnits="userSpaceOnUse">
+        <rect width="42" height="22" fill="#d47652"/>
+        <path d="M0 10Q11 4 22 10T42 10" fill="none" stroke="#884e3a" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect x="175" y="270" width="230" height="90" fill="url(#silt)"/>
+    <rect x="175" y="360" width="230" height="210" fill="url(#sand)"/>
+    <rect x="175" y="570" width="230" height="300" fill="url(#clay)"/>
+    <path d="M106 270H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 300H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 330H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 360H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 390H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 420H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 450H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 480H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 510H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 540H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 570H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 600H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 630H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 660H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 690H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 720H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 750H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 780H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 810H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M129 840H157" stroke="#ced5c7" stroke-width="3"/>
+    <path d="M106 870H157" stroke="#ced5c7" stroke-width="3"/>
+    <text x="83" y="235" font-family="Geist" font-size="30" fill="#eef4dd" font-weight="600">0 cm</text>
+    <text x="68" y="927" font-family="Geist" font-size="30" fill="#eef4dd" font-weight="600">100 cm</text>
+  </g>
+  <text x="73" y="1010" font-family="Geist" font-size="34" fill="#fa7a45" font-weight="550">Core study  /  illustrative sample</text>
+  <text x="1450" y="112" font-family="Geist" font-size="44" fill="#eef4dd" font-weight="600">SECTION  /  01</text>
+</svg>

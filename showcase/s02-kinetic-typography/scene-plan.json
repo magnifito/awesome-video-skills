@@ -1,29 +1,27 @@
 {
   "schema_version": "1.0.0",
-  "plan_revision": "rev-showcase-s02-1",
+  "plan_revision": "rev-s02-cone-ten-1",
   "renderer": "hyperframes",
   "timing_authority": "template",
   "scenes": [
     {
-      "scene_id": "scene-01-hook",
-      "factual_purpose": "Hook: the brand promise in bold type",
+      "scene_id": "scene-01-firing",
+      "factual_purpose": "Name the first firing.",
       "duration_seconds": 3,
       "duration_frames": 90,
-      "copy_text": "Digital marketing | with heart and value",
+      "copy_text": "Biscuit | firing.",
       "claims_refs": [],
       "asset_refs": [],
       "visual_recipe": "kinetic-typography",
       "audio_events": []
     },
     {
-      "scene_id": "scene-02-team",
-      "factual_purpose": "State the one-team engagement model",
+      "scene_id": "scene-02-firing",
+      "factual_purpose": "Cue a second firing after glazing.",
       "duration_seconds": 3,
       "duration_frames": 90,
-      "copy_text": "Meet Magnifito. | One team from first idea to launch",
-      "claims_refs": [
-        "claim-one-team"
-      ],
+      "copy_text": "Glaze on. | Fire again.",
+      "claims_refs": [],
       "asset_refs": [],
       "visual_recipe": "kinetic-typography",
       "audio_events": []

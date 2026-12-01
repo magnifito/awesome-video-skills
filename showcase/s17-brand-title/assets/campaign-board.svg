@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#210e24"/>
+  <rect x="48" y="48" width="1824" height="984" fill="none" stroke="#9e667c" stroke-width="2"/>
+  <text x="99" y="180" font-family="serif" font-size="112" fill="#ffeacd" font-weight="400">Interval</text>
+  <text x="99" y="253" font-family="Geist" font-size="33" fill="#ffeacd" font-weight="600" letter-spacing="4">CHAMBER PLAYERS</text>
+  <path d="M104 365C213 365 205 315 305 370S403 471 462 402" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 382C213 382 205 323 305 378S403 482 462 417" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 399C213 399 205 331 305 386S403 493 462 432" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 416C213 416 205 339 305 394S403 504 462 447" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 433C213 433 205 347 305 402S403 515 462 462" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 450C213 450 205 355 305 410S403 526 462 477" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 467C213 467 205 363 305 418S403 537 462 492" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 484C213 484 205 371 305 426S403 548 462 507" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 501C213 501 205 379 305 434S403 559 462 522" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 518C213 518 205 387 305 442S403 570 462 537" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 535C213 535 205 395 305 450S403 581 462 552" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 552C213 552 205 403 305 458S403 592 462 567" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 569C213 569 205 411 305 466S403 603 462 582" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 586C213 586 205 419 305 474S403 614 462 597" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 603C213 603 205 427 305 482S403 625 462 612" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 620C213 620 205 435 305 490S403 636 462 627" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 637C213 637 205 443 305 498S403 647 462 642" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 654C213 654 205 451 305 506S403 658 462 657" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 671C213 671 205 459 305 514S403 669 462 672" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 688C213 688 205 467 305 522S403 680 462 687" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 705C213 705 205 475 305 530S403 691 462 702" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 722C213 722 205 483 305 538S403 702 462 717" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 739C213 739 205 491 305 546S403 713 462 732" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 756C213 756 205 499 305 554S403 724 462 747" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 773C213 773 205 507 305 562S403 735 462 762" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <path d="M104 790C213 790 205 515 305 570S403 746 462 777" fill="none" stroke="#d19b87" stroke-width="2.7"/>
+  <text x="102" y="934" font-family="serif" font-size="53" fill="#ffeacd" font-weight="400">Evening recital</text>
+  <text x="102" y="982" font-family="Geist" font-size="26" fill="#dca187" font-weight="500" letter-spacing="5">FOR STRINGS</text>
+  <text x="1775" y="978" font-family="serif" font-size="42" fill="#ffeacd" font-weight="500">&#x2160;</text>
+</svg>

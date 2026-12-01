@@ -1,1 +1,21 @@
-{"schema_version":"1.0.0","plan_revision":"rev-showcase-s17-1","renderer":"hyperframes","timing_authority":"template","scenes":[{"scene_id":"scene-01-title","factual_purpose":"Show the Magnifito logo over the agency tagline on the brand gradient","duration_seconds":5,"duration_frames":150,"copy_text":"Digital marketing with heart and value","claims_refs":[],"asset_refs":["magnifito-logo"],"visual_recipe":"brand-title","audio_events":[]}]}
+{
+  "schema_version": "1.0.0",
+  "plan_revision": "rev-showcase-s17-2",
+  "renderer": "hyperframes",
+  "timing_authority": "template",
+  "scenes": [
+    {
+      "scene_id": "scene-01-title",
+      "factual_purpose": "Make a silent concert announcement for the fictional Interval Chamber Players.",
+      "duration_seconds": 5,
+      "duration_frames": 150,
+      "copy_text": "The space between notes",
+      "claims_refs": [],
+      "asset_refs": [
+        "client-mark"
+      ],
+      "visual_recipe": "brand-title",
+      "audio_events": []
+    }
+  ]
+}

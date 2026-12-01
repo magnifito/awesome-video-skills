@@ -1,24 +1,31 @@
 {
   "schema_version": "1.0.0",
-  "brand_id": "magnifito",
-  "name": "Magnifito",
+  "brand_id": "mudlark",
+  "name": "Mudlark Editions",
   "logos": {
-    "primary": "assets/magnifito-logo.svg"
+    "primary": "assets/mark.svg"
   },
   "colors": {
-    "primary": "#7a584c",
-    "secondary": "#ae8c72",
-    "background": "#f0eadf",
-    "text_primary": "#2b1c17",
-    "accent": "#8acf31"
+    "primary": "#174c40",
+    "secondary": "#75a281",
+    "background": "#ebead1",
+    "text_primary": "#142c27",
+    "accent": "#ce773c"
   },
   "fonts": [
     {
-      "family": "Geist",
-      "weight": "700",
-      "file_path": "fonts/Geist-Variable.ttf",
-      "rights_evidence": "OFL-1.1 (Geist by Vercel, TTF of the vendored Geist-Variable.woff2; fonts/OFL-Geist.txt)",
-      "supports_cyrillic": true
+      "family": "Newsreader",
+      "weight": "600",
+      "file_path": "fonts/Newsreader.ttf",
+      "rights_evidence": "SIL Open Font License 1.1; see fonts/OFL.txt",
+      "supports_cyrillic": false
+    },
+    {
+      "family": "Newsreader",
+      "weight": "400",
+      "file_path": "fonts/Newsreader.ttf",
+      "rights_evidence": "SIL Open Font License 1.1; see fonts/OFL.txt",
+      "supports_cyrillic": false
     }
   ],
   "type_scale": {
@@ -34,8 +41,6 @@
     "glassmorphism": false
   },
   "prohibited_treatments": [
-    "guaranteed results or ranking promises",
-    "invented client logos or testimonials",
-    "flashing neon effects"
+    "Unlicensed third-party imagery"
   ]
 }

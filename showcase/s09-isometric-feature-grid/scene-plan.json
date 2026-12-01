@@ -1,21 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "plan_revision": "rev-showcase-s09-1",
+  "plan_revision": "rev-s09-pelagic-1",
   "renderer": "hyperframes",
   "timing_authority": "template",
   "scenes": [
     {
-      "scene_id": "scene-01-grid",
-      "factual_purpose": "Show the services as six isometric tiles",
+      "scene_id": "scene-01-pelagic",
+      "factual_purpose": "Six isometric tiles map a fictional seafloor observatory. A jellyfish insignia and hydrographic rulers turn the grid into a station directory.",
       "duration_seconds": 7.0,
       "duration_frames": 210,
-      "copy_text": "Websites, social media, email, ads and automation | Strategy | Websites | Social media | Email | Ads | Automation",
-      "claims_refs": [
-        "claim-services",
-        "claim-strategy"
-      ],
+      "copy_text": "Six decks down | Air lock | Dive bay | Wet lab | Sonar | Galley | Bunks",
+      "claims_refs": [],
       "asset_refs": [
-        "magnifito-logo"
+        "studio-mark"
       ],
       "visual_recipe": "isometric-feature-grid",
       "audio_events": []

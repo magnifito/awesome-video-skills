@@ -1,21 +1,19 @@
 {
   "schema_version": "1.0.0",
-  "plan_revision": "rev-showcase-s03-1",
+  "plan_revision": "rev-s03-voltfenn-1",
   "renderer": "hyperframes",
   "timing_authority": "template",
   "scenes": [
     {
-      "scene_id": "scene-01-reveal",
-      "factual_purpose": "Reveal the Website Starter package as the hero product",
+      "scene_id": "scene-01-voltfenn",
+      "factual_purpose": "A violet pocket synthesizer floats above a lavender stage. Four rotary controls, a tiny oscilloscope and a playable keybed make the instrument readable in silhouette.",
       "duration_seconds": 6,
       "duration_frames": 180,
-      "copy_text": "Website Starter | Website package | Five pages, built so you can edit them yourself",
-      "claims_refs": [
-        "claim-starter-scope"
-      ],
+      "copy_text": "Pocket Oscillator | Volt Fenn instruments | Shape the wave. Play the keys.",
+      "claims_refs": [],
       "asset_refs": [
-        "website-starter",
-        "magnifito-logo"
+        "synth",
+        "studio-mark"
       ],
       "visual_recipe": "product-reveal",
       "audio_events": []

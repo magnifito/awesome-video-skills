@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "project_id": "showcase-s02-kinetic-typography",
-  "client_id": "magnifito",
+  "client_id": "cone-ten",
   "workflow": "branded-promo",
-  "objective": "Two bold kinetic-typography lines for Magnifito, shown as a sample of the kinetic-typography recipe",
-  "audience": "Small and mid-sized businesses looking for a digital marketing partner",
+  "objective": "Introduce two ceramic firing stages as a kinetic workshop invite.",
+  "audience": "Ceramics students entering an open kiln workshop.",
   "language": "en",
   "duration_seconds": 6,
   "formats": [

@@ -1,25 +1,25 @@
 {
   "id": "f09-letterbox",
-  "title": "2.39:1 letterbox on the motion promo",
+  "title": "Coast in scope",
   "type": "Letterbox matte",
   "skill": "magnifito-edit",
   "engine": "matte",
-  "caption": "The motion-graphics promo with a 2.39:1 cinema matte: black bars top and bottom turn the 16:9 frame into a widescreen look without re-rendering or cropping the picture underneath.",
-  "prompt": "Give the Magnifito motion promo (../videos/06-motion-graphics.mp4) a cinematic widescreen feel: add black 2.39:1 letterbox bars over the full 12 seconds, keep the 1920x1080 frame, and save it as work/letterbox.mp4.",
+  "caption": "Matte the maritime listening study for an ultrawide screen and preserve its stereo signal.",
+  "prompt": "Create a letterbox matte study. Matte the maritime listening study for an ultrawide screen and preserve its stereo signal.",
   "commands": [
-    "mgvideo matte ../videos/06-motion-graphics.mp4 --preset 2.39:1 --color black --out work/letterbox.mp4"
+    "mgvideo matte ../videos/a20-agency-echo-atlas.mp4 --preset 2.39:1 --color black --out work/final.mp4"
   ],
-  "output": "work/letterbox.mp4",
-  "poster_at": 9,
+  "output": "work/final.mp4",
+  "poster_at": 2.4,
   "expect": {
-    "width": 1920,
-    "height": 1080,
-    "duration_seconds": 12,
-    "audio": false
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 6,
+    "audio": true
   },
   "synthetic_footage": false,
   "credits": [
-    "Video: 06-motion-graphics from this showcase (Geist and Geist Mono fonts by Vercel, SIL OFL 1.1; motion engine adapted from Barty-Bart/motion-graphics, MIT)",
-    "Magnifito logo: owned by Magnifito, the demo client; used with permission"
+    "Original illustration, sound synthesis and score for a fictional agency brief.",
+    "Geist by Vercel (SIL OFL 1.1)."
   ]
 }

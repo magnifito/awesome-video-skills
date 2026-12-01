@@ -1,25 +1,25 @@
 {
   "id": "f19-review-watermark",
-  "title": "Review-copy watermark on the launch film",
+  "title": "Cinema programme proof",
   "type": "Review watermark",
   "skill": "magnifito-edit",
   "engine": "watermark",
-  "caption": "The Magnifito launch film as a client review copy: a dark banner reading \"REVIEW COPY\" with the reviewer's name, in white text sized for the 1080p frame, is burned into the top-right corner of every frame, so a shared cut cannot pass as the final. The banner is as wide as its text.",
-  "prompt": "Make a review copy of ../videos/01-branded-promo.mp4 for the client: burn in a \"REVIEW COPY\" watermark with the reviewer name \"Magnifito client\" in the top-right corner, clear of the titles. Keep the sound.",
+  "caption": "Mark the mechanical schedule as a review copy for the cinema programmer.",
+  "prompt": "Create a review watermark study. Mark the mechanical schedule as a review copy for the cinema programmer.",
   "commands": [
-    "mgvideo watermark ../videos/01-branded-promo.mp4 --text 'REVIEW COPY' --reviewer 'Magnifito client' --position top_right --font-size 28 --color '#FFFFFF' --opacity 0.75 --out work/review-copy.mp4"
+    "mgvideo watermark ../videos/a10-agency-departures.mp4 --text 'PROOF' --reviewer 'Bay Cinema' --position top_right --font-size 25 --color '#FFFFFF' --opacity 0.8 --out work/final.mp4"
   ],
-  "output": "work/review-copy.mp4",
-  "poster_at": 5.5,
+  "output": "work/final.mp4",
+  "poster_at": 2.4,
   "expect": {
-    "width": 1920,
-    "height": 1080,
-    "duration_seconds": 15,
-    "audio": true
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 5,
+    "audio": false
   },
   "synthetic_footage": false,
   "credits": [
-    "Video and sound: 01-branded-promo from this showcase (Geist typeface, OFL-1.1; sound effects synthesized by mgvideo sfx)",
-    "Magnifito logo: owned by Magnifito, the demo client; used with permission"
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
   ]
 }

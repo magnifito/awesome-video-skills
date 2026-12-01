@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "project_id": "showcase-s05-retail-card",
-  "client_id": "magnifito",
+  "client_id": "apricotrelay",
   "workflow": "commerce-variants",
-  "objective": "Two illustrative Magnifito service-package offer cards, shown as a sample of the retail-card recipe",
-  "audience": "Small and mid-sized businesses looking for a digital marketing partner",
+  "objective": "A roadside soda menu flips from apricot fizz to cherry float. Citrus wheels, condensed diner lettering and two changing price cards bring the counter to the screen.",
+  "audience": "Visitors ordering from a fictional roadside soda counter",
   "language": "en",
   "duration_seconds": 7,
   "formats": [

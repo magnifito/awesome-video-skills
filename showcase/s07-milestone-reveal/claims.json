@@ -1,13 +1,16 @@
 {
   "schema_version": "1.0.0",
-  "revision": "rev-showcase-s07-1",
+  "revision": "rev-waxorbit-1",
   "claims": [
     {
-      "claim_id": "claim-launches",
-      "approved_wording": "150+ websites and campaigns launched",
-      "evidence_source": "Illustrative showcase data, not a real Magnifito or client result",
-      "owner": "Toolkit maintainers",
-      "locale": "en"
+      "claim_id": "claim-waxorbit-1",
+      "approved_wording": "100 record sides played",
+      "evidence_source": "Fictional Wax Orbit concept; see the brief and on-screen wording.",
+      "owner": "Showcase editorial",
+      "locale": "en",
+      "tags": [
+        "illustrative"
+      ]
     }
   ]
 }

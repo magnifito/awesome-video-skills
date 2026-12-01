@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "project_id": "showcase-s04-saas-interface-tour",
-  "client_id": "magnifito",
+  "client_id": "blackout",
   "workflow": "product-demo",
-  "objective": "A one-shot tour of a mock Magnifito client report screen, shown as a sample of the saas-interface-tour recipe",
-  "audience": "Small and mid-sized businesses looking for a digital marketing partner",
+  "objective": "A theatrical lighting desk becomes the product screen. The lens finds cue twelve among coloured channels and patch points.",
+  "audience": "Lighting operators learning a new cue editor",
   "language": "en",
   "duration_seconds": 7,
   "formats": [

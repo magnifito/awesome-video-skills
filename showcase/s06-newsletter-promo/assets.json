@@ -2,14 +2,33 @@
   "schema_version": "1.0.0",
   "assets": [
     {
-      "asset_id": "magnifito-logo",
-      "content_hash": "sha256-showcase-magnifito-logo-v2",
-      "local_path": "assets/magnifito-logo.svg",
-      "source": "Magnifito logo (menu-logo.svg from the Magnifito website, cropped copy from showcase/06-motion-graphics), owned by Magnifito, the demo client; used with permission",
-      "rights_evidence": "Magnifito-Owned-Asset",
+      "asset_id": "studio-mark",
+      "content_hash": "sha256-a758640dfe1c967ca7a1985ec9bcf7974e655ce8c249a1c7a95438137b1452b5",
+      "local_path": "assets/mark.svg",
+      "source": "Original geometric insignia for the fictional Mudlark Editions brief.",
+      "rights_evidence": "Original repository artwork released under Apache-2.0",
       "consent_obtained": true,
       "permitted": {
-        "client": "magnifito",
+        "client": "mudlark",
+        "channels": [
+          "all"
+        ],
+        "territories": [
+          "worldwide"
+        ]
+      },
+      "attribution_required": false,
+      "status": "approved"
+    },
+    {
+      "asset_id": "edge-print",
+      "content_hash": "sha256-d77aafaa37dcfd3b3c7c69e4c091c94b4740207ab6fb6a4803318f6dffd00716",
+      "local_path": "assets/edge-print.svg",
+      "source": "Original edge illustration for this edition.",
+      "rights_evidence": "Original repository artwork released under Apache-2.0",
+      "consent_obtained": true,
+      "permitted": {
+        "client": "mudlark",
         "channels": [
           "all"
         ],

@@ -1,1 +1,21 @@
-{"schema_version":"1.0.0","plan_revision":"rev-showcase-s16-1","renderer":"motion","timing_authority":"template","scenes":[{"scene_id":"scene-01","factual_purpose":"Reveal the Magnifito logo and tagline","duration_seconds":4,"duration_frames":120,"copy_text":"Digital marketing with heart and value.","claims_refs":[],"asset_refs":["logo-magnifito"],"visual_recipe":"motion-logo-reveal","audio_events":[]}]}
+{
+  "schema_version": "1.0.0",
+  "plan_revision": "rev-showcase-s16-2",
+  "renderer": "motion",
+  "timing_authority": "template",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "factual_purpose": "Reveal an original sailmaker’s mark against the sail plan of a fictional loft.",
+      "duration_seconds": 4,
+      "duration_frames": 120,
+      "copy_text": "Trim for the crosswind.",
+      "claims_refs": [],
+      "asset_refs": [
+        "client-mark"
+      ],
+      "visual_recipe": "motion-logo-reveal",
+      "audio_events": []
+    }
+  ]
+}

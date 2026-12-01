@@ -1,1 +1,27 @@
-{"schema_version":"1.0.0","revision":"rev-showcase-s15-1","claims":[{"claim_id":"claim-leads-before","approved_wording":"Before Magnifito: 18","evidence_source":"Illustrative showcase data, not a real client result","owner":"Toolkit maintainers","locale":"en"},{"claim_id":"claim-leads-month-3","approved_wording":"After three months: 41","evidence_source":"Illustrative showcase data, not a real client result","owner":"Toolkit maintainers","locale":"en"},{"claim_id":"claim-leads-month-6","approved_wording":"After six months: 67","evidence_source":"Illustrative showcase data, not a real client result","owner":"Toolkit maintainers","locale":"en"}]}
+{
+  "schema_version": "1.0.0",
+  "revision": "rev-showcase-s15-2",
+  "claims": [
+    {
+      "claim_id": "silt-depth",
+      "approved_wording": "Silt: 15%",
+      "evidence_source": "Fictional specimen plan: silt 0–15 cm, sand 15–50 cm, clay 50–100 cm.",
+      "owner": "Strata Bureau showcase brief",
+      "locale": "en"
+    },
+    {
+      "claim_id": "sand-depth",
+      "approved_wording": "Sand: 35%",
+      "evidence_source": "Fictional specimen plan: silt 0–15 cm, sand 15–50 cm, clay 50–100 cm.",
+      "owner": "Strata Bureau showcase brief",
+      "locale": "en"
+    },
+    {
+      "claim_id": "clay-depth",
+      "approved_wording": "Clay: 50%",
+      "evidence_source": "Fictional specimen plan: silt 0–15 cm, sand 15–50 cm, clay 50–100 cm.",
+      "owner": "Strata Bureau showcase brief",
+      "locale": "en"
+    }
+  ]
+}
