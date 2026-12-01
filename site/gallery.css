@@ -1,0 +1,82 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --paper:#17191a; --ink:#f3f1e7; --muted:#b6b8ad; --rule:#424642; --signal:#d3fc51; --mono:ui-monospace,Menlo,Consolas,monospace }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.48 "Helvetica Neue",Arial,sans-serif }
+a { color:inherit; text-underline-offset:.2em }
+button,input,select { font:inherit }
+button,select,summary { cursor:pointer }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,video:focus-visible { outline:3px solid #ffab73; outline-offset:3px }
+.wrap { width:min(1450px,100%); margin:auto; padding-inline:clamp(16px,4vw,70px) }
+.skip { position:fixed; top:-5rem; left:1rem; z-index:5; background:var(--signal); color:#17191a; padding:.7rem }
+.skip:focus { top:1rem }
+.masthead,.title-row,.catalogue-head,.program-head,.tools,footer { display:flex; align-items:center; gap:1rem }
+.masthead { min-height:64px; border-bottom:1px solid var(--rule) }
+.wordmark { font-weight:800; font-size:26px; letter-spacing:-.08em; text-decoration:none }
+.wordmark span,h1 span { color:var(--signal) }
+.masthead>span,.repo,.label,.eyebrow,.browse,.tools,.search label,.count-link,.lineup,.facts { font:12px/1.45 var(--mono) }
+.masthead>span { color:var(--muted); padding-left:1rem; border-left:1px solid var(--rule) }
+.repo { margin-left:auto }
+.title-row { justify-content:space-between; align-items:flex-end; padding:clamp(24px,3vw,48px) 0 }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(58px,9vw,146px); line-height:.86; font-weight:700; letter-spacing:-.085em }
+.count-link { padding-bottom:.3rem; text-decoration:none; white-space:nowrap; color:var(--signal) }
+.screening { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); min-height:320px; background:#0b0c0c }
+.screen { display:grid; min-width:0; place-items:center; overflow:hidden; background:#0a0b0b }
+.screen video { display:block; width:100%; height:100%; max-height:clamp(360px,35vw,510px); object-fit:contain }
+.programme { background:var(--signal); color:#17191a; padding:clamp(20px,2.4vw,42px); display:flex; flex-direction:column; align-items:flex-start }
+.program-head { width:100%; justify-content:space-between; gap:.6rem; flex-wrap:wrap }
+.label,.eyebrow { text-transform:uppercase; letter-spacing:.06em }
+.programme h2 { font-size:clamp(32px,3.8vw,72px); letter-spacing:-.065em; line-height:.98; margin:clamp(16px,2vw,32px) 0 12px; text-wrap:balance }
+.programme>p { font-size:clamp(16px,1.4vw,21px); max-width:32ch }
+.screen-links { display:flex; flex-wrap:wrap; gap:5px 16px; font-size:14px; margin:12px 0 22px; font-weight:650 }
+.lineup { margin-top:auto; width:100% }
+.lineup button { display:flex; justify-content:space-between; gap:8px; width:100%; text-align:left; color:inherit; border:0; border-top:1px solid #718343; background:none; padding:9px 0 }
+.lineup button[aria-pressed=true] { font-weight:bold }
+.lineup button[aria-pressed=true] span:first-child::before { content:"●"; margin-right:.6em; }
+#catalogue { padding-top:clamp(40px,6vw,86px) }
+.catalogue-head { justify-content:space-between; flex-wrap:wrap }
+.catalogue-head h2 { font-size:clamp(36px,5vw,78px); line-height:1; letter-spacing:-.07em }
+.search { display:flex; flex-direction:column; gap:4px; min-width:min(100%,230px) }
+.search label,.tools label { color:var(--muted) }
+.search input,.tools select { color:var(--ink); border:1px solid var(--rule); border-radius:0; padding:9px 12px; background:#222523; max-width:100% }
+.browse { display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; padding:22px 0; border-bottom:1px solid var(--rule) }
+.browse a { color:var(--muted) }
+.tools { padding:12px 0; flex-wrap:wrap; gap:10px }
+.tools button { padding:6px; border:0; color:var(--signal); background:none; text-decoration:underline }
+.group { padding-top:36px; scroll-margin-top:16px }
+.group-title { font-size:clamp(25px,3vw,42px); letter-spacing:-.055em; line-height:1.15 }
+.group-title span { margin-left:.4em; color:var(--signal); font:16px/1 var(--mono); vertical-align:super }
+.group-blurb,.caption { color:var(--muted) }
+.group-blurb { margin:5px 0 22px }
+.film-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr)); gap:30px 18px; align-items:start }
+.card { min-width:0; scroll-margin-top:12px; border-bottom:1px solid var(--rule); padding-bottom:12px }
+.card:target { outline:1px solid var(--signal); outline-offset:4px }
+.frame { aspect-ratio:16/11; display:grid; background:#0c0e0e; overflow:hidden }
+.frame video { width:100%; height:100%; min-height:0; display:block; object-fit:contain }
+.body { padding-top:12px }
+.eyebrow { color:var(--signal); font-size:10px }
+.card h3 { margin:5px 0 8px; font-size:clamp(22px,2.1vw,30px); line-height:1.08; letter-spacing:-.045em }
+.caption { font-size:15px }
+.facts { display:flex; flex-wrap:wrap; gap:4px 12px; padding:0; margin:12px 0; list-style:none; color:var(--muted); font-size:11px }
+summary { font-size:14px; width:fit-content }
+.body .label { margin-top:1rem; color:var(--muted); font-size:10px }
+blockquote,pre { margin:5px 0 12px; padding:10px; background:#242725 }
+blockquote { font-size:14px; border-left:2px solid var(--signal) }
+pre { overflow:auto; max-width:100%; font-size:12px }
+.artifacts { margin:4px 0; padding-left:1rem; font-size:14px }
+footer { align-items:flex-start; justify-content:space-between; flex-wrap:wrap; margin-top:60px!important; padding-block:28px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px }
+footer div { min-width:0; max-width:100% }
+footer h2 { font-size:15px; color:var(--ink) }
+[hidden] { display:none!important }
+@media(max-width:720px) {
+  .screening { grid-template-columns:minmax(0,1fr) }
+  .screen { height:clamp(200px,63vw,350px) }
+  .programme { padding:16px 20px }
+  .programme h2 { margin:12px 0 6px }
+  .lineup { display:flex; flex-wrap:wrap; gap:0 12px }
+  .lineup button { width:auto; padding:8px 0; border:0 }
+  .lineup button span:last-child { display:none }
+  .count-link { white-space:normal; text-align:right; max-width:9ch }
+  .search { width:100% }
+  .screen-links { margin:8px 0 }
+  .masthead { min-height:52px }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "a16-agency-nightwatch",
+  "title": "Eyes after dark",
+  "type": "Lenticular exhibition lightbox",
+  "skill": "magnifito-brand",
+  "engine": "motion",
+  "caption": "Two copper eyespots on a moth become an owl’s eyes as the fins of a museum lightbox turn.",
+  "prompt": "Draw two nocturnal animals around the same pair of eyes. Open on a fully legible moth, turn the narrow fins from left to right, then hold the owl. Treat the artwork as an imagined museum exhibit.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 1,
+  "expect": {
+    "width": 600,
+    "height": 720,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

@@ -24,6 +24,8 @@ Never blindly crop a 16:9 composition to 9:16:
 
 Lower thirds per ratio (`mgvideo lower-third` placement, sizes, timing, alpha checks): `reference/lower-thirds.md`. Another size, length or platform, including cutdowns: `reference/moves.md` (adapt).
 
+For creative alternatives, see the three moth films in [Explore three directions from one motif](reference/moves.md#explore-three-directions-from-one-motif). Compare the change of meaning on screen before choosing the delivery formats.
+
 ## 2. Bulgarian & Multilingual Localization
 
 - Preserve factual equivalence: prices, currencies (`лв.`, `EUR`), and dates must align with approved data.

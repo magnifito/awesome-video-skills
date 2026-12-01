@@ -29,3 +29,17 @@ made right for another size, length or platform; never a crop or an early stop o
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/verbs/adapt.md` and `skills/raea/motion/delivery.md`, method credited to
 Impeccable (pbakaus/impeccable, Apache-2.0).
+
+## Explore three directions from one motif
+
+When a brief asks for creative alternatives, agree on what each version must keep: the subject, the approved facts and the audience's intended takeaway. Then change the job the motif performs. Give each direction its own action, surface and proof frame before deciding which one to develop.
+
+The gallery's **Moth studies** programme uses a moth in three independent fictional briefs:
+
+| Film | Job of the motif | Frame or cue that proves the idea |
+|---|---|---|
+| Eyes after dark | Connect two specimens in a museum lightbox | Hold the two eyespots in place as a bank of fins reveals the owl. Compare stills on either side of the turn. |
+| Moth Radio | Carry a station's audible signature | Match the wings and the printed score to each Morse group. Listen to the tones, then replay muted and read the pulses. |
+| The Moth File | Resolve a mystery invitation | Show the ticket halves apart, bring them together and hold the completed ink mark. Check the join at phone size. |
+
+For a client pitch, put the three proof frames beside one another and play the corresponding cuts. Ask which one communicates the brief's intended action. If two versions answer with the same gesture, develop a different use for the motif before spending another pass on colour or texture.

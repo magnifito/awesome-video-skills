@@ -19,6 +19,17 @@ Start with where the work will appear and what someone should do or understand t
 
 ## What the upstream review contributed
 
+The gallery's screening programmes show how to explore a second direction when the first pitch feels familiar:
+
+| Programme | Examples to compare | What to try in a new brief |
+|---|---|---|
+| Optical play | Museum lightbox, revolving theatre set, textile campaign | Choose a physical rule for the artwork. Hold the eye position across a reveal, move the viewpoint through a set, or attach a stripe to a fold. See the [brand skill's worked examples](../../magnifito-brand/reference/moves.md). |
+| Sound in motion | Percussion poster, coastal listening installation, Morse radio ident | Decide whether sound marks an impact, locates a source in space or carries a message. Sketch the score against picture time. See the [audio skill's worked examples](../../magnifito-audio/reference/moves.md). |
+| Invented worlds | Mystery invitation, perfume press, camera obscura | Let the viewer see what triggers the change. Plan a frame before contact and a frame showing the consequence. See the [storyboard skill's timing examples](../../magnifito-storyboard/reference/motion-timing.md). |
+| Moth studies | Museum specimen, station signal, literary clue | Give one motif three different jobs, then compare the proof frames. See the [variants skill's three treatments](../../magnifito-variants/reference/moves.md#explore-three-directions-from-one-motif). |
+
+### Upstream techniques used in the earlier editions
+
 These are techniques to carry into a brief. The examples above use original compositions and the local rendering pipeline.
 
 - **Video Shotcraft** describes an iris transition centred on a circular subject. In the packaging film, alignment does the storytelling: the ingredient becomes the printed seal. [Shot reference](https://github.com/Vincentwei1021/video-shotcraft/blob/28c4648da7ad/references/shots/transition/circle-match-iris.md)

@@ -1,0 +1,33 @@
+{
+  "id": "a19-agency-pulp-kit",
+  "title": "Pulp Kit",
+  "type": "Percussion poster",
+  "skill": "magnifito-audio",
+  "engine": "motion",
+  "caption": "A torn-paper gig poster plays a syncopated break. Heavy bass buckles the K, the snare snaps the I and ticking hats comb the T.",
+  "prompt": "Build a poster for fictional percussion night Pulp Kit. Draw oversized cut-paper letters, assign each its own percussion timbre, and time the deformations from the same score as the sound.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/picture.mp4",
+    "node sound.mjs",
+    "ffmpeg -i work/picture.mp4 -f f32le -ar 48000 -ac 2 -i work/stereo.f32 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest work/edition.mp4",
+    "ffmpeg -f f32le -ar 48000 -ac 2 -i work/stereo.f32 -c:a pcm_s16le work/pulp-break.wav"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.1,
+  "expect": {
+    "width": 640,
+    "height": 640,
+    "duration_seconds": 5,
+    "audio": true
+  },
+  "credits": [
+    "Original illustration, sound synthesis and score for a fictional agency brief.",
+    "Geist by Vercel (SIL OFL 1.1)."
+  ],
+  "artifacts": [
+    {
+      "label": "Original percussion break (WAV)",
+      "path": "work/pulp-break.wav"
+    }
+  ]
+}

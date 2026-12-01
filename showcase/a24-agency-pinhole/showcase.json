@@ -1,0 +1,30 @@
+{
+  "id": "a24-agency-pinhole",
+  "title": "Light crosses here",
+  "type": "Hands-on museum exhibit film",
+  "skill": "magnifito-storyboard",
+  "engine": "motion",
+  "caption": "A shutter lifts in a cutaway camera obscura. Two rays cross at its opening, then a candle appears upside down on the screen. A silent demonstration for a science gallery.",
+  "prompt": "Explain image inversion in a pinhole camera with a shutter and two ray paths. Keep the optical distances equal. Trace each ray to the screen, then reveal the full inverted candle.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4",
+    "ffmpeg -ss 0 -i work/edition.mp4 -frames:v 1 work/pinhole-question.png",
+    "ffmpeg -ss 5 -i work/edition.mp4 -frames:v 1 work/pinhole-answer.png"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 4.65,
+  "expect": {
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 6,
+    "audio": false
+  },
+  "artifacts": [
+    { "label": "Prediction slide (PNG)", "path": "work/pinhole-question.png" },
+    { "label": "Answer slide (PNG)", "path": "work/pinhole-answer.png" }
+  ],
+  "credits": [
+    "Original illustration and animation for a fictional agency brief.",
+    "Geist by Vercel (SIL OFL 1.1)."
+  ]
+}

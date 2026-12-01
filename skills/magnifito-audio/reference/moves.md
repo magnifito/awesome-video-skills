@@ -26,3 +26,15 @@ sound: voice, music, effects and the master. A "quieter" note about sound lands 
 
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/verbs/remix.md`, method credited to Impeccable (pbakaus/impeccable, Apache-2.0).
+
+## Explore a sound-led brief
+
+Before polishing the mix, try a short passage three ways. Change what sound does for the audience. A beat can articulate a word, locate something beyond the edge of a shot, or carry a message. The edits require different kinds of evidence.
+
+| Direction | Worked gallery example | How to build and check it |
+|---|---|---|
+| Percussion as lettering | **Pulp Kit**, `a19-agency-pulp-kit`. A drum break drives three cut-paper letterforms. The K buckles on the kick, the I twists on the snare, and the T lifts on a hat. | Put the instruments on separate lanes of one cue sheet. Drive each visual from the age of its latest strike. Check exported hat attacks in the high frequencies when a bass-drum tail overlaps them. Soloing the source will hide errors introduced during the video export. |
+| Sound as location | **Soundings / Echo Atlas**, `a20-agency-echo-atlas`. A west-coast beacon sounds on the left. Its quieter return answers on the right, 570 milliseconds later. | Keep one delay value for the sound and its visible return. Compare left/right RMS inside the direct call and again inside the echo. The stronger channel should reverse. Play a mono fold-down and check that the pause and softer return still communicate distance. The gallery landscape is an imagined listening installation. |
+| Duration as language | **Moth Radio**, `a21-agency-moth-radio`. A station ident transmits MOTH. The printed score gives a muted viewer the same four groups. | Choose a time unit and let the symbol sequence schedule the tone and picture together. Here a dot lasts 125 ms and a dash lasts 375 ms. Marks within a letter have a one-unit gap, and letters have a three-unit gap. Measure the encoded audio's starts **and ends**. A correct onset can still produce the wrong symbol if a tail fills the gap. |
+
+For approval, play the complete delivery at normal speed and retain the isolated WAV when the client needs the sound for another placement. A grid or stereo meter verifies timing and placement. Listen on the intended speaker to judge whether the rhythm, distance or message reads.

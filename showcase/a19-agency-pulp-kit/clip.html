@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Pulp Kit</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:640px;height:640px"><svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="screen" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#222"/></pattern>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0v8" stroke="#13120f" stroke-width="2"/></pattern>
+</defs>
+<rect width="640" height="640" fill="#ffd93d"/>
+<path d="M-20 142L555 60l95 51-11 331L9 539Z" fill="#ff485d"/>
+<path d="M0 464l638-103v72L0 558Z" fill="url(#screen)"/>
+<path d="M-4 92L396 0H0Z" fill="url(#hatch)"/>
+<g transform="rotate(-8 315 320)">
+  <g id="kick"><path d="M31 161l78-5-7 130 75-140 89 4-99 167 78 149-92 10-56-120-7 120-76-5Z" fill="#161813"/><path d="M45 181l37-5-4 52" fill="none" stroke="#ffda3d" stroke-width="5"/></g>
+  <g id="snare"><path d="M258 147l94-8-16 331-92 3Z" fill="#fff5c8"/><path d="M274 170l60-5-4 49-58 6Z" fill="url(#screen)"/></g>
+  <g id="hat"><path d="M348 138l270-7-8 88-93 2-17 248-94 4 25-246-84 3Z" fill="#1342ab"/><path d="M444 321l63-14-4 24-62 17Zm-3 45l59-17-2 23-61 16Z" fill="#fff5c8"/></g>
+</g>
+<path d="M0 546l640-53v147H0Z" fill="#171813"/>
+<g fill="#fff3c8"><text x="28" y="597" font-size="49" font-weight="880" letter-spacing="-3">PULP KIT</text>
+<text x="612" y="595" text-anchor="end" font-size="21" font-weight="700">PERCUSSION NIGHT</text></g>
+<g id="scraps"></g>
+</svg></main>
+<script src="score.js"></script><script>
+const {start,step,kick,snare,hat,duration}=globalThis.breakScore;
+window.DURATION=duration;
+const scraps=document.querySelector('#scraps');
+for(let i=0;i<45;i++){
+  const x=(i*127+11)%640,y=(i*61+13)%530;
+  scraps.insertAdjacentHTML('beforeend','<path d="M'+x+' '+y+'l'+(3+i%11)+' -2" stroke="#f8efc7" stroke-width="'+(1+i%3)+'"/>');
+}
+function hit(time,beats,decay){
+  let age=Infinity;
+  for(const beat of beats){const elapsed=time-start-beat*step;if(elapsed>=0)age=Math.min(age,elapsed);}
+  return Math.exp(-age*decay);
+}
+window.seek=t=>{
+  const k=hit(t,kick,13),s=hit(t,snare,20),h=hit(t,hat,28);
+  document.querySelector('#kick').setAttribute('transform','translate(5 465) scale('+(1+.11*k)+' '+(1-.12*k)+') translate(-5 -465)');
+  document.querySelector('#snare').setAttribute('transform','rotate('+(-11*s)+' 294 448)');
+  document.querySelector('#hat').setAttribute('transform','translate(0 '+(-19*h)+') rotate('+(3*h)+' 490 440)');
+};
+</script><script src="../agency/ready.js"></script></html>

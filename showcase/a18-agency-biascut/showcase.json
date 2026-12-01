@@ -1,0 +1,24 @@
+{
+  "id": "a18-agency-biascut",
+  "title": "Cut on the bias",
+  "type": "Fashion textile campaign",
+  "skill": "magnifito-brand",
+  "engine": "motion",
+  "caption": "A vermilion and ultramarine striped scarf twists in a graphite studio. Its diagonal weave, fine selvedge and hanging fringe move together.",
+  "prompt": "Build a textile campaign from original procedural artwork. Print diagonal bands in the cloth coordinates, light the hills and valleys of its folds, and attach each fringe to its own edge point. Frame a full fabric silhouette over neutral grey.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.05,
+  "expect": {
+    "width": 600,
+    "height": 720,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

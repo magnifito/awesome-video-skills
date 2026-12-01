@@ -107,7 +107,7 @@ gallery (17 clips, one per visual recipe, `showcase/s*`), 24 format and finishin
 finishing command each, `showcase/f*`) and 4 side-by-side variations (`showcase/v*`), including
 a [monochrome print proof](showcase/v04-agency-overprint/). The agency editions add a [moving print poster](showcase/a01-agency-overprint/),
 a [one-control design teardown](showcase/a02-agency-field-notes/), and a [workshop opener](showcase/a03-agency-intersections/).
-The [agency asset guide](skills/magnifito-video/reference/agency-assets.md) adds twelve more briefs, including a sonic identity, a bilingual menu, a NASA archive trailer, a pixel-art game teaser and a looping book jacket. The gallery can be searched by subject, asset type or skill.
+The [agency asset guide](skills/magnifito-video/reference/agency-assets.md) includes a sonic identity, bilingual menu, NASA archive trailer, pixel-art game teaser and looping book jacket. The screening room adds programmes in optical play, sound and invented worlds. Its [three moth studies](skills/magnifito-variants/reference/moves.md#explore-three-directions-from-one-motif) turn the same subject into a museum exhibit, a radio ident and a mystery invitation. Search the catalogue by subject, asset type or skill.
 Some cards also link the review files their run produced: a
 storyboard sheet, brand checks, the `validate` and `chapters` output. The full definition is
 [docs/plans/showcase-videos.md](docs/plans/showcase-videos.md).

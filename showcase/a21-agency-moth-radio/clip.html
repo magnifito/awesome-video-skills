@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Moth Radio</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:540px;height:720px"><svg viewBox="0 0 540 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="paper" width="17" height="19" patternUnits="userSpaceOnUse"><circle cx="4" cy="3" r=".8" fill="#bea8d1"/><circle cx="10" cy="12" r="1" fill="#bea8d1"/></pattern>
+<g id="wing">
+  <path d="M-3 -8Q-84-135-218-113Q-209-68-163-26Q-98 20-11 20Z" fill="#a8e8a4" stroke="#262832" stroke-width="3"/>
+  <path d="M-5 8Q-92-31-160-2Q-170 57-95 73Q-124 134-95 158Q-49 140-38 83Q-12 73-3 38Z" fill="#c6f7a4" stroke="#262832" stroke-width="3"/>
+  <path d="M-4 -5Q-94-91-209-105M-7 2Q-107-55-168-34M-8 27Q-73 0-152 3M-12 29Q-73 52-99 139" fill="none" stroke="#659c77" stroke-width="2.5"/>
+  <path d="M-15 -19Q-102-124-210-110Q-117-121-51-60Z" fill="#d787af"/>
+  <ellipse cx="-100" cy="-49" rx="19" ry="12" transform="rotate(32 -100 -49)" fill="#aa78a5"/>
+  <ellipse cx="-99" cy="-49" rx="10" ry="7" fill="#f3e5a1"/><circle cx="-98" cy="-50" r="4" fill="#302b45"/>
+  <circle cx="-84" cy="31" r="18" fill="#c796ac"/><circle cx="-84" cy="31" r="11" fill="#f1df8d"/><circle cx="-84" cy="31" r="6" fill="#39334a"/>
+</g></defs>
+<rect width="540" height="720" fill="#303049"/><rect width="540" height="720" fill="url(#paper)" opacity=".34"/>
+<g fill="#e9b9de"><text x="25" y="52" font-size="18" letter-spacing="3">NOCTURNAL BROADCASTING</text>
+<text x="20" y="145" font-size="85" font-weight="570" letter-spacing="-7">Moth Radio</text></g>
+<circle cx="270" cy="352" r="179" fill="#575274"/><circle cx="270" cy="352" r="159" fill="none" stroke="#9e8aab" stroke-dasharray="2 8"/>
+<g transform="translate(270 346)"><g id="left"><use href="#wing"/></g><g id="right"><use href="#wing"/></g>
+<path d="M-5-13q-6-32-37-44m47 44q6-32 37-44" fill="none" stroke="#ffe6bf" stroke-width="3"/>
+<path d="M-6-14q-10 38 6 85 16-47 6-85Z" fill="#c6bb98" stroke="#322e3d" stroke-width="3"/>
+<ellipse cy="-11" rx="12" ry="17" fill="#f3ecd1"/>
+</g>
+<g id="score"></g><path d="M25 645h490" stroke="#9b86a8"/><text x="27" y="686" font-size="20" fill="#e9b9de">Station identification</text>
+</svg></main><script src="score.js"></script><script>
+const {duration,pulses,letters,unit}=globalThis.mothScore;
+window.DURATION=duration;
+const score=document.querySelector('#score'), nodes=[];
+for(let i=0;i<4;i++){
+ const x=27+i*127;
+ score.insertAdjacentHTML('beforeend','<text x="'+x+'" y="579" font-size="22" font-weight="620" fill="#f1d9e8">'+'MOTH'[i]+'</text>');
+ let dx=0;
+ for(const mark of letters[i]){
+  const width=mark==='-'?24:9;
+  score.insertAdjacentHTML('beforeend','<rect x="'+(x+dx)+'" y="597" width="'+width+'" height="10" rx="5"/>');
+  nodes.push(score.lastElementChild);
+  dx+=width+8;
+ }
+}
+window.seek=t=>{
+ let active=0, after=0;
+ pulses.forEach(({time,length},i)=>{
+   const age=t-time;
+   const sounding=age>=0&&age<length;
+   nodes[i].setAttribute('fill',sounding?'#f7f8ba':age>=length?'#c4e7a9':'#857593');
+   if(sounding)active=Math.min(1,age/(unit*.3),(length-age)/(unit*.3));
+   if(age>length)after=Math.max(after,Math.exp(-(age-length)*18));
+ });
+ const breadth=.92+.04*Math.sin(t*2.7)+.09*active+.018*after;
+ document.querySelector('#left').setAttribute('transform','scale('+breadth+' 1) rotate('+(-6*active)+')');
+ document.querySelector('#right').setAttribute('transform','scale('+(-breadth)+' 1) rotate('+(-6*active)+')');
+};
+</script><script src="../agency/ready.js"></script></html>

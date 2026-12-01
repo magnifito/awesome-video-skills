@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>The vanishing house</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:768px;height:480px"><canvas id="scene" width="768" height="480" aria-label="Rotating violet stage set"></canvas>
+<div style="position:absolute;top:23px;left:28px;color:#eddfce;font-size:16px;letter-spacing:3px">AXIS THEATRE</div>
+<div style="position:absolute;bottom:16px;left:26px;color:#eddfce;font-size:46px;font-weight:640;letter-spacing:-2px">The vanishing house</div>
+<script>
+window.DURATION = 5;
+const ctx = document.querySelector('#scene').getContext('2d');
+const project = ([x,y,z]) => [453+x,270-y+z*.28];
+function polygon(points, color) {
+  ctx.beginPath();
+  points.map(project).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.closePath();
+  ctx.fillStyle=color;
+  ctx.fill();
+}
+window.seek = t => {
+  const phase = t/window.DURATION;
+  const angle = -.78 + .98*(1-Math.cos(phase*Math.PI))/2;
+  const rotate = ([x,y,z])=>[x*Math.cos(angle)-z*Math.sin(angle),y,x*Math.sin(angle)+z*Math.cos(angle)];
+  const faces=[];
+  function beam(x0,x1,y0,y1,z0,z1,tone) {
+    const p=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]].map(rotate);
+    const indices=[[0,1,2,3],[4,7,6,5],[0,3,7,4],[1,5,6,2],[3,2,6,7],[0,4,5,1]];
+    indices.forEach((face,i)=>{
+      const points=face.map(k=>p[k]);
+      const colors=['#49337b',tone,'#674ab4','#594296','#cfbaff','#392759'];
+      faces.push({depth:points.reduce((s,v)=>s+v[2],0)/4,points,color:colors[i]});
+    });
+  }
+  ctx.fillStyle='#171326';ctx.fillRect(0,0,768,480);
+  const light=ctx.createRadialGradient(458,180,4,458,180,305);
+  light.addColorStop(0,'#493153');light.addColorStop(1,'#171326');
+  ctx.fillStyle=light;ctx.fillRect(0,0,768,420);
+  const deck=[[-248,-58,-110],[236,-58,-110],[236,-58,113],[-248,-58,113]].map(rotate);
+  polygon(deck.map(([x,y,z])=>[x,y-11,z]),'#57445b');
+  polygon(deck,'#9b7897');
+  for(let i=0;i<5;i++){
+    const x=-171+i*70,z=-80+i*31,h=117+(i%2)*18;
+    const c=['#9770ed','#a685f4','#9373de','#af91f8','#9979e8'][i];
+    beam(x-46,x-31,-58,h,z,z+20,c);
+    beam(x+31,x+46,-58,h,z,z+20,c);
+    beam(x-46,x+46,h,h+16,z,z+20,c);
+  }
+  const pos=rotate([-199+390*phase,-28+7*Math.sin(phase*Math.PI*4),-78+141*phase]);
+  faces.push({depth:pos[2],ball:pos});
+  faces.sort((a,b)=>a.depth-b.depth).forEach(f=>{
+    if(!f.ball){polygon(f.points,f.color);return;}
+    const [x,y]=project(f.ball);
+    const sphere=ctx.createRadialGradient(x-7,y-10,1,x,y,22);
+    sphere.addColorStop(0,'#fff0c1');sphere.addColorStop(.33,'#ffc075');sphere.addColorStop(.72,'#e86b57');sphere.addColorStop(1,'#873a62');
+    ctx.fillStyle=sphere;ctx.beginPath();ctx.arc(x,y,21,0,Math.PI*2);ctx.fill();
+  });
+  ctx.fillStyle='#eddfce';ctx.fillRect(28,391,712,1);
+};
+</script>
+<script src="../agency/ready.js"></script></main></html>
