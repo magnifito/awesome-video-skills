@@ -1,0 +1,33 @@
+{
+  "id": "a20-agency-echo-atlas",
+  "title": "Soundings / Echo Atlas",
+  "type": "Spatial listening installation",
+  "skill": "magnifito-audio",
+  "engine": "motion",
+  "caption": "A coastal panorama answers a fog signal from the opposite cliff. Three calls cross the stereo field in an original listening study for a maritime exhibition.",
+  "prompt": "Draw an engraving of a tidal sound between two rock faces. Locate each direct fog signal at the western beacon and its quieter echo on the eastern cliff, leaving a silent interval between them.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/picture.mp4",
+    "node sound.mjs",
+    "ffmpeg -i work/picture.mp4 -f f32le -ar 48000 -ac 2 -i work/stereo.f32 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest work/edition.mp4",
+    "ffmpeg -f f32le -ar 48000 -ac 2 -i work/stereo.f32 -c:a pcm_s16le work/tidal-signal.wav"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 0.8,
+  "expect": {
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 6,
+    "audio": true
+  },
+  "credits": [
+    "Original illustration, sound synthesis and score for a fictional agency brief.",
+    "Geist by Vercel (SIL OFL 1.1)."
+  ],
+  "artifacts": [
+    {
+      "label": "Stereo exhibition sound cue (WAV)",
+      "path": "work/tidal-signal.wav"
+    }
+  ]
+}

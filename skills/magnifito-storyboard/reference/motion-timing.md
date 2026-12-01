@@ -161,6 +161,18 @@ Recipe windows are derived from the recipe code; confirm them by watching the re
   Compute absolute boundaries first, convert each to frames, then take differences, so rounding
   does not accumulate.
 
+## Staging an apparent interaction
+
+For a film that looks like a hands-on exhibit, stage the action around an observable contact: two edges meet, a pearl lands, a shutter clears a hole. Keep the object and its consequence together in the frame. Let the viewer see what happened before adding the confirmation line.
+
+| Gallery example | Cue and contact | Result and holding time |
+|---|---|---|
+| The Moth File (`a22-agency-moth-file`) | The left ticket starts sliding at 0.45 s. The right starts at 1.42 s and joins it at 2.80 s. | Give the joined moth 0.38 s on its own. The identification stamp lands at 3.39 s, leaving 2.61 s to read it. |
+| Moon Press (`a23-agency-moonpress`) | Depress the lever from 0.45–1.10 s. Follow the pearl down to the flask until 2.07 s. | Unfold the flower from the pearl's landing point. The full bloom holds from 3.35–6.00 s. |
+| Light crosses here (`a24-agency-pinhole`) | Lift the shutter from 0.55–1.25 s. Trace the flame ray first, then the base ray 0.33 s later. | The second ray reaches the screen at 2.62 s. Resolve the inverted image by 3.10 s and hold it with the ray paths for the remaining 2.90 s. |
+
+Review the frame just before contact, the contact itself and the settled result. In a muted first viewing, the object that moved should explain the change. If the answer arrives early, delay its reveal or move the camera framing so the contact stays visible.
+
 ## Smell table for reviews
 
 | Looks like | Usually because | Fix in the plan |

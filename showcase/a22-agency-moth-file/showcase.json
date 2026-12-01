@@ -1,0 +1,24 @@
+{
+  "id": "a22-agency-moth-file",
+  "title": "The Moth File",
+  "type": "Literary mystery teaser",
+  "skill": "magnifito-storyboard",
+  "engine": "motion",
+  "caption": "Two torn ticket stubs slide together over a case folder. Their broken ink marks become a moth, the identifying seal for a fictional literary mystery.",
+  "prompt": "Make the invitation to a fictional literary mystery feel like evidence. Draw a moth in blue ink, split its print across two torn tickets, show the pieces joining, then stamp the identification.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 4.7,
+  "expect": {
+    "width": 720,
+    "height": 540,
+    "duration_seconds": 6,
+    "audio": false
+  },
+  "credits": [
+    "Original illustration and animation for a fictional agency brief.",
+    "Geist by Vercel (SIL OFL 1.1)."
+  ]
+}

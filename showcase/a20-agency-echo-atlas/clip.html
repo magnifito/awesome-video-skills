@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Soundings / Echo Atlas</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:800px;height:480px"><svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bec5b9"/><stop offset="1" stop-color="#eee9d5"/></linearGradient>
+<clipPath id="sea"><rect y="249" width="800" height="131"/></clipPath>
+<clipPath id="west"><path d="M0 193l43-10 42 13 61 2 38 32 41 8 24 33 49 18-298 39Z"/></clipPath>
+<clipPath id="east"><path d="M800 164l-53 16-37 31-31 6-25 34-56 24-37 28 239 14Z"/></clipPath>
+</defs>
+<rect width="800" height="480" fill="#eee9d7"/><rect width="800" height="278" fill="url(#sky)"/>
+<circle cx="554" cy="111" r="44" fill="#e1593e"/><g id="mist" stroke="#e0e0cb" stroke-width="1.7"></g>
+<path d="M0 223l111-17 73 13 71-15 58 11 67-10 31 16 75 4 70-12 103 2 91-17 50-17v75H0Z" fill="#94a69e"/>
+<rect y="249" width="800" height="132" fill="#687f7c"/>
+<g id="waves" clip-path="url(#sea)" fill="none" stroke="#c3cabe"></g>
+<path d="M0 193l43-10 42 13 61 2 38 32 41 8 24 33 49 18-298 39Z" fill="#334743"/>
+<path d="M800 164l-53 16-37 31-31 6-25 34-56 24-37 28 239 14Z" fill="#445954"/>
+<g id="strata" stroke="#a1afa1" fill="none" opacity=".8" clip-path="url(#west)"></g>
+<g id="strataEast" stroke="#a1afa1" fill="none" opacity=".8" clip-path="url(#east)"></g>
+<path d="M97 195l5-44h9l5 44z" fill="#f3ecd9"/><rect x="101" y="144" width="12" height="11" fill="#303e39"/><path d="M98 144l9-9 10 9z" fill="#c74a36"/>
+<g id="signals" fill="none" stroke="#fff4c9" stroke-width="4"></g>
+<path d="M0 386h800" stroke="#364643"/><text x="27" y="443" font-weight="440" font-size="48" letter-spacing="-2" fill="#253b36">Soundings</text>
+<text x="772" y="430" text-anchor="end" font-size="20" font-weight="540" fill="#344b45">West beacon  /  East cliff</text>
+</svg></main><script src="score.js"></script><script>
+const {duration,calls,delay,length}=globalThis.echoScore;
+window.DURATION=duration;
+const waves=document.querySelector('#waves');
+for(let i=0;i<130;i++){
+ const y=250+(i*37)%136,x=(i*163)%807-24,w=9+(i*19)%77;
+ waves.insertAdjacentHTML('beforeend','<path d="M'+x+' '+y+'q'+(w*.5)+' -2 '+w+' -1" stroke-width="'+(.6+(y-249)/85)+'"/>');
+}
+for(let i=0;i<43;i++){
+ document.querySelector('#mist').insertAdjacentHTML('beforeend','<path d="M'+((i*179)%790-40)+' '+(60+(i*47)%180)+'h'+(32+(i*41)%118)+'"/>');
+ document.querySelector('#strata').insertAdjacentHTML('beforeend','<path d="M-9 '+(194+i*4)+'q130 -27 295 82"/>');
+ document.querySelector('#strataEast').insertAdjacentHTML('beforeend','<path d="M550 '+(287+i*4)+'q91 -44 256 -125"/>');
+}
+const signals=document.querySelector('#signals');
+for(let i=0;i<6;i++)signals.insertAdjacentHTML('beforeend','<path/>');
+window.seek=t=>{
+ document.querySelector('#mist').setAttribute('transform','translate('+t*4+' 0)');
+ waves.setAttribute('transform','translate('+Math.sin(t*1.6)*8+' 0)');
+ const paths=signals.children;
+ for(let i=0;i<6;i++){
+   const echo=i>=3;
+   let age=Infinity;
+   for(const at of calls){const a=t-at-(echo?delay:0);if(a>=0)age=Math.min(age,a);}
+   const x=echo?707:107, y=echo?212:150, r=15+Math.min(age,1)*340+(i%3)*13;
+   const direction=echo?-1:1;
+   paths[i].setAttribute('d','M'+(x+direction*.75*r)+' '+(y-.55*r)+'Q'+(x+direction*1.36*r)+' '+y+' '+(x+direction*.75*r)+' '+(y+.55*r));
+   paths[i].setAttribute('opacity',age<length?Math.min(1,(length-age)*12)*(echo?.85:1):0);
+ }
+};
+</script><script src="../agency/ready.js"></script></html>

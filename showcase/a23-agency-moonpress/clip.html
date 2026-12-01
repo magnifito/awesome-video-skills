@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Moon Press</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:540px;height:680px"><svg viewBox="0 0 540 680" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="enamel" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#042b36"/><stop offset=".44" stop-color="#084347"/><stop offset="1" stop-color="#111e2a"/></linearGradient>
+ <radialGradient id="night"><stop stop-color="#336660"/><stop offset="1" stop-color="#092e38"/></radialGradient>
+ <linearGradient id="gold"><stop stop-color="#906740"/><stop offset=".23" stop-color="#e7c89a"/><stop offset=".52" stop-color="#b58a54"/><stop offset=".78" stop-color="#ffe2ae"/><stop offset="1" stop-color="#946c47"/></linearGradient>
+ <radialGradient id="pearl" cx="30%" cy="28%"><stop stop-color="#fffadf"/><stop offset=".6" stop-color="#f6debd"/><stop offset="1" stop-color="#b19688"/></radialGradient>
+ <linearGradient id="petal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#631d48"/><stop offset=".5" stop-color="#db4546"/><stop offset="1" stop-color="#ffac69"/></linearGradient>
+ <path id="leaf" d="M0 0C-27-13-37-52-14-78C11-61 20-28 0 0Z" fill="url(#petal)" stroke="#ffaf7d" stroke-width="1.5"/>
+ <g id="corner" fill="none" stroke="#ad9368" stroke-width="1.8"><path d="M0 77V0h77M7 64C7 20 24 7 62 7M7 34C17 28 27 18 32 7"/><path d="M0 8l8-8 9 8-9 9z" fill="#d2af77"/></g>
+</defs>
+<rect width="540" height="680" fill="url(#enamel)"/><rect x="14" y="13" width="512" height="654" rx="4" fill="none" stroke="#baa276"/>
+<g><use href="#corner" x="23" y="22"/><use href="#corner" transform="translate(517 22) scale(-1 1)"/><use href="#corner" transform="translate(23 658) scale(1 -1)"/><use href="#corner" transform="translate(517 658) scale(-1 -1)"/></g>
+<text x="270" y="57" text-anchor="middle" fill="#dac49e" font-size="16" letter-spacing="3.5">PARFUMERIE DES NUITS</text>
+<text x="270" y="120" text-anchor="middle" fill="#ffdec0" font-weight="280" font-size="64" letter-spacing="-4">Moon Press</text>
+<path d="M116 529V304a154 154 0 0 1 308 0v225z" fill="url(#night)" stroke="#a88d66" stroke-width="3"/><path d="M123 525V304a147 147 0 0 1 294 0v221" fill="none" stroke="#638879"/>
+<g id="stars" fill="#cdbe91"></g>
+<g fill="none" stroke="url(#gold)" stroke-width="8"><path d="M198 519v-89q0-24 24-37V247q0-29 31-29h29q25 0 25 25v20h-37v91"/><path d="M332 523v-64q0-30-13-40"/></g>
+<circle cx="270" cy="271" r="13" fill="url(#gold)"/><rect x="265" y="267" width="10" height="91" fill="#78a8a0" opacity=".8"/>
+<g id="lever"><path d="M307 249l65-30" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/><circle cx="374" cy="218" r="10" fill="#d97d67"/></g>
+<circle id="drop" cx="270" cy="270" r="7" fill="url(#pearl)"/>
+<g fill="#488580" fill-opacity=".72" stroke="#bee1c1" stroke-width="2.5"><path d="M251 358h38v25q0 12 16 24l16 16q9 11 8 25l-5 50q-1 14-16 14h-76q-15 0-16-14l-5-50q-1-14 8-25l16-16q16-12 16-24z"/></g>
+<g id="flower"></g>
+<path d="M252 359h36m-65 85l4 42m87-52l-3 43" fill="none" stroke="#d7ecce" stroke-width="3" stroke-linecap="round"/>
+<rect x="240" y="474" width="60" height="27" rx="2" fill="#f3d9b2"/><text x="270" y="493" text-anchor="middle" font-size="15" font-weight="600" fill="#403931">M / P</text>
+<path d="M177 517h186l10 15H167z" fill="url(#gold)"/>
+<g fill="#e2c99e" text-anchor="middle"><text x="270" y="590" font-size="27" font-weight="370" letter-spacing="3">EAU DE PARFUM</text><text x="270" y="620" font-size="18">Nocturnal florals</text></g>
+</svg></main>
+<script>
+window.DURATION = 6;
+const stars=document.querySelector('#stars');
+for(let i=0;i<42;i++){
+ const x=150+(i*79)%244, y=206+(i*47)%260;
+ if(y<245&&Math.abs(x-270)>85) continue;
+ stars.insertAdjacentHTML('beforeend','<circle cx="'+x+'" cy="'+y+'" r="'+(i%4===0?1.8:.9)+'"/>');
+}
+const flower=document.querySelector('#flower');
+for(const angle of [-100,-73,-45,-18,12,39,66,95]){
+ flower.insertAdjacentHTML('beforeend','<use href="#leaf" transform="rotate('+angle+')"/>');
+}
+function ease(value){
+ const x=Math.max(0,Math.min(1,value));
+ return x*x*(3-2*x);
+}
+window.seek=t=>{
+ const press=ease((t-.45)/.65);
+ document.querySelector('#lever').setAttribute('transform','rotate('+(28*press)+' 307 249)');
+ const fall=Math.min(1,Math.max(0,(t-1.10)/.97));
+ const drop=document.querySelector('#drop');
+ drop.setAttribute('cy',272+183*fall*fall);
+ drop.setAttribute('opacity',1-ease((t-2.07)/.2));
+ const growth=ease((t-2.07)/1.28);
+ flower.setAttribute('transform','translate(270 456) scale('+(growth*.66)+' '+(growth*.89)+')');
+};
+</script><script src="../agency/ready.js"></script></html>

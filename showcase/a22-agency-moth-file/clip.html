@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>The Moth File</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:720px;height:540px"><svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="board" width="21" height="21" patternUnits="userSpaceOnUse"><rect width="21" height="21" fill="#404939"/><path d="M1 3l2 1m11 10l1 1m-4 4l1-1" stroke="#71806b" opacity=".55"/></pattern>
+  <pattern id="paper" width="7" height="6" patternUnits="userSpaceOnUse"><rect width="7" height="6" fill="#f3dfb2"/><circle cx="2" cy="3" r=".55" fill="#a38d72"/></pattern>
+  <pattern id="etch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0v5" stroke="#e4dabe" stroke-width="1"/></pattern>
+  <path id="wing" d="M-5-14Q-48-77-119-54Q-102-21-84-5Q-94 15-57 37Q-46 60-27 56Q-15 33-3 14Z"/>
+  <g id="ink" fill="#24394b"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+    <g fill="url(#etch)"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/></g>
+    <g id="eye"><path d="M-91-37Q-68-46-47-19Q-68-12-91-37Z" fill="#f3dfb2"/><circle cx="-67" cy="-29" r="6"/><path d="M-67 13Q-40 7-30 30" fill="none" stroke="#f3dfb2" stroke-width="4"/></g>
+    <use href="#eye" transform="scale(-1 1)"/><ellipse rx="7" ry="36"/><path d="M0-29Q-9-53-20-53M0-29Q9-53 20-53" fill="none" stroke="#24394b" stroke-width="3"/>
+  </g>
+  <g id="ticket"><rect x="-148" y="-87" width="296" height="174" fill="url(#paper)"/><rect x="-139" y="-78" width="278" height="156" fill="none" stroke="#6b7064" stroke-dasharray="3 4"/><use href="#ink"/><text x="-127" y="71" font-size="12" letter-spacing="3" fill="#3c4237">Nº 037</text></g>
+  <clipPath id="left"><path d="M-150-90H4L-8-62 4-38-5-17 7 9-4 31 7 55-2 90h-150z"/></clipPath>
+  <clipPath id="right"><path d="M4-90H151V90H-2L7 55-4 31 7 9-5-17 4-38-8-62z"/></clipPath>
+</defs>
+<rect width="720" height="540" fill="url(#board)"/>
+<g transform="rotate(-3 350 280)"><path d="M42 54h251l20 20h354v431H42z" fill="#273225"/><path d="M38 47h251l20 20h354v431H38z" fill="#cdaf79"/>
+<path d="M53 68h216" stroke="#a78656" stroke-width="3"/><g stroke="#977f59" opacity=".5"><path d="M57 453H635M57 460H635M57 467H635"/></g></g>
+<text x="69" y="105" font-size="18" font-weight="680" letter-spacing="2" fill="#483b2d">THE READING ROOM / CASE 037</text>
+<text x="62" y="171" font-size="66" font-weight="880" letter-spacing="-4" fill="#242c22">THE MOTH FILE</text>
+<g id="stage-left"><g clip-path="url(#left)"><use href="#ticket"/></g></g>
+<g id="stage-right"><g clip-path="url(#right)"><use href="#ticket"/></g></g>
+<g id="stamp"><rect x="-84" y="-18" width="168" height="36" rx="3" fill="none" stroke="#9e382e" stroke-width="3"/><text y="8" text-anchor="middle" fill="#9e382e" font-size="23" font-weight="800" letter-spacing="2">IDENTIFIED</text></g>
+<text x="70" y="435" font-size="22" font-weight="670" fill="#2c3429">A mystery in two pieces.</text>
+</svg></main>
+<script>
+window.DURATION = 6;
+const left = document.querySelector('#stage-left');
+const right = document.querySelector('#stage-right');
+const stamp = document.querySelector('#stamp');
+function settle(value) {
+  const x = Math.max(0, Math.min(1, value));
+  return x*x*(3-2*x);
+}
+window.seek = t => {
+  const a = 1-settle((t-.45)/1.45);
+  const b = 1-settle((t-1.42)/1.38);
+  left.setAttribute('transform','translate('+(351-93*a)+' '+(290+25*a)+') rotate('+(-12*a)+')');
+  right.setAttribute('transform','translate('+(351+74*b)+' '+(290-24*b)+') rotate('+(12*b)+')');
+  const contact=settle((t-3.18)/.21);
+  stamp.setAttribute('opacity',contact);
+  stamp.setAttribute('transform','translate(538 402) rotate(-8) scale('+(1.45-.45*contact)+')');
+};
+</script><script src="../agency/ready.js"></script></html>

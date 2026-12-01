@@ -1,0 +1,24 @@
+{
+  "id": "a23-agency-moonpress",
+  "title": "Moon Press",
+  "type": "Surreal fragrance launch",
+  "skill": "magnifito-storyboard",
+  "engine": "motion",
+  "caption": "A pearl travels down a brass scent press. When it reaches the flask, a vermilion flower unfolds under the glass bell. A fictional perfume launch told through one impossible machine.",
+  "prompt": "Design a silent art-nouveau scent machine for a perfume called Moon Press. Depress a brass lever, drop a pearl into the flask, and use its impact to unfold a flower. Hold on the finished bottle.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 4.7,
+  "expect": {
+    "width": 540,
+    "height": 680,
+    "duration_seconds": 6,
+    "audio": false
+  },
+  "credits": [
+    "Original illustration and animation for a fictional agency brief.",
+    "Geist by Vercel (SIL OFL 1.1)."
+  ]
+}

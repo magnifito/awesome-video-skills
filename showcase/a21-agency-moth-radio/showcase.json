@@ -1,0 +1,33 @@
+{
+  "id": "a21-agency-moth-radio",
+  "title": "Moth Radio",
+  "type": "Experimental station ident",
+  "skill": "magnifito-audio",
+  "engine": "motion",
+  "caption": "A cut-paper luna moth transmits the station name through four Morse groups. Each tone lifts the wings and lights one cell in the printed score.",
+  "prompt": "Design a portrait station ident for fictional Moth Radio. Encode MOTH in audible Morse, keep the full code strip visible on mute, and give the moth a slow hinged wing motion.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/picture.mp4",
+    "node sound.mjs",
+    "ffmpeg -i work/picture.mp4 -f f32le -ar 48000 -ac 2 -i work/stereo.f32 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest work/edition.mp4",
+    "ffmpeg -f f32le -ar 48000 -ac 2 -i work/stereo.f32 -c:a pcm_s16le work/station-id.wav"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.4,
+  "expect": {
+    "width": 540,
+    "height": 720,
+    "duration_seconds": 6,
+    "audio": true
+  },
+  "credits": [
+    "Original illustration, sound synthesis and score for a fictional agency brief.",
+    "Geist by Vercel (SIL OFL 1.1)."
+  ],
+  "artifacts": [
+    {
+      "label": "MOTH station ident (WAV)",
+      "path": "work/station-id.wav"
+    }
+  ]
+}

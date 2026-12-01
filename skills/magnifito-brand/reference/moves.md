@@ -77,6 +77,12 @@ report view for teammates.
 | Graphics | At 00:05 one short label sits beside a tight crop of the active control, using the approved brand accent. | Apply the same type and accent to “Save view.” Frame the real control with enough context to find it again. |
 | Sound | At 00:08 the music drops under the instruction. A click marks the action. | Duck the existing music bed under “Save this view.” Place the click on the actual save action. |
 
+### Put an optical idea to work
+
+**Register two images on a shared feature.** In *Eyes after dark* (`a16-agency-nightwatch`), a moth's two eyespots share the owl's pupil coordinates. Thirty vertical fins rotate in sequence and carry the viewer between the illustrations. To adapt this for an exhibition or a pack reveal, first draw both endpoints, overlay them at half opacity, and align two landmarks. Animate after the landmarks register. Check that the first and last views read independently at the intended viewing distance.
+
+**Print in material coordinates.** In *Cut on the bias* (`a18-agency-biascut`), the stripe, selvedge and fine weave are painted onto one flat scarf. The same moving mesh carries all three. Each fringe starts on the scarf's moving hem, while the campaign title stays pinned to the screen. To adapt the shot for a textile launch, give the print and silhouette separate approval frames. Scrub three points in the fold and follow one stripe to the hem. A sliding stripe or a floating fringe breaks the material illusion.
+
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/verbs/typeset.md` and `skills/raea/craft/verbs/extract.md`, method credited to
 Impeccable (pbakaus/impeccable, Apache-2.0).

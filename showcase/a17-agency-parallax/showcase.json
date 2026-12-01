@@ -1,0 +1,24 @@
+{
+  "id": "a17-agency-parallax",
+  "title": "The vanishing house",
+  "type": "Stage scenography ident",
+  "skill": "magnifito-storyboard",
+  "engine": "motion",
+  "caption": "A single coral sphere slips through a revolving set of violet doorframes. An ident for a fictional experimental theatre.",
+  "prompt": "Build a miniature revolving stage with real projected depth, visible frame thickness and a single performer represented by a lit sphere. Sweep the set between two viewpoints while keeping the title on the proscenium.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.75,
+  "expect": {
+    "width": 768,
+    "height": 480,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

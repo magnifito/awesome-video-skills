@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Eyes after dark</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:600px;height:720px"><svg width="600" height="720" viewBox="0 0 600 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="paper" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#627580"/></pattern>
+ <g id="wing">
+  <path d="M296 313 Q228 241 76 189 Q65 274 111 342 Q156 378 218 376 Q126 419 162 481 Q212 514 270 447 L296 399Z" fill="#d2dfbd" stroke="#1b4850" stroke-width="4"/>
+  <g fill="none" stroke="#47727a" stroke-width="2.8">
+   <path d="M88 206Q162 256 289 339 M80 235Q146 279 287 349 M88 264Q154 305 287 357 M100 296Q165 329 287 365 M113 325Q170 345 287 373 M155 361Q210 363 286 380"/>
+   <path d="M167 432Q208 418 281 394 M159 456Q223 429 283 398 M175 481Q234 441 286 402 M202 487Q245 455 290 408"/>
+  </g>
+  <path d="M85 219Q102 314 173 340Q232 362 279 353" fill="none" stroke="#153c48" stroke-width="13"/>
+  <path d="M159 435Q204 420 268 398" fill="none" stroke="#ad653d" stroke-width="8"/>
+  <ellipse cx="227" cy="325" rx="38" ry="33" fill="#183c48" transform="rotate(18 227 325)"/>
+  <circle cx="227" cy="325" r="24" fill="#f3a448"/><circle cx="227" cy="325" r="14" fill="#182e33"/><circle cx="223" cy="320" r="4" fill="#f2ead4"/>
+ </g>
+ <g id="moth">
+  <rect x="30" y="146" width="540" height="412" fill="#214951"/><rect x="30" y="146" width="540" height="412" fill="url(#paper)"/>
+  <use href="#wing"/><use href="#wing" transform="translate(600 0) scale(-1 1)"/>
+  <path d="M297 319Q250 279 262 248 M303 319Q350 279 338 248" fill="none" stroke="#f4b96e" stroke-width="4"/>
+  <ellipse cx="300" cy="371" rx="16" ry="79" fill="#d38244"/><path d="M288 349Q300 357 312 349 M287 365Q300 373 313 365 M287 382Q300 390 313 382 M289 399Q300 407 311 399" fill="none" stroke="#714935" stroke-width="3"/>
+ </g>
+ <g id="owlhalf">
+  <path d="M300 468Q209 485 147 414Q109 353 128 259L108 212Q175 228 219 260Q265 238 300 257Z" fill="#e1c49b"/>
+  <path d="M130 243Q174 260 219 269Q262 268 297 301L293 345Q260 300 220 304Q167 300 155 366Q127 323 130 243Z" fill="#638288"/>
+  <path d="M285 344Q256 288 207 296Q152 310 172 371Q194 413 225 409Q259 403 285 344Z" fill="#f2dcbc"/>
+  <circle cx="227" cy="325" r="26" fill="#3c4442"/><circle cx="227" cy="325" r="21" fill="#f6a547"/><circle cx="227" cy="325" r="13" fill="#1e3439"/><circle cx="223" cy="320" r="4" fill="#fff5d6"/>
+  <g fill="none" stroke="#927456" stroke-width="3"><path d="M170 386Q205 447 258 414 M165 403Q203 457 252 437 M190 430Q212 459 237 456 M254 287l-16-9 M245 291l-19-9"/></g>
+ </g>
+ <g id="owl"><rect x="30" y="146" width="540" height="412" fill="#35414b"/><rect x="30" y="146" width="540" height="412" fill="url(#paper)"/><use href="#owlhalf"/><use href="#owlhalf" transform="translate(600 0) scale(-1 1)"/><path d="M280 355Q300 339 320 355L300 399Z" fill="#a96c39"/></g>
+</defs>
+<rect width="600" height="720" fill="#f1e2c6"/>
+<g fill="#203936"><text x="30" y="50" font-size="21" letter-spacing="3">NOCTURNE CABINET</text><text x="26" y="119" font-size="62" font-weight="680" letter-spacing="-3">Eyes after dark</text></g>
+<rect x="26" y="142" width="548" height="420" fill="#142e35"/><g id="fins"></g>
+<g fill="#203936"><path d="M30 596H570" stroke="#203936"/><text id="species" x="30" y="644" font-size="34" font-weight="600"></text><text x="30" y="683" font-size="20">An imagined optical field guide</text></g>
+</svg>
+<script>
+window.DURATION = 5;
+const fins = document.querySelector('#fins');
+const count = 30;
+const stripWidth = 540 / count;
+for (let i=0; i<count; i++) {
+  const x = 30 + stripWidth*i;
+  fins.insertAdjacentHTML('beforeend', '<svg x="'+x+'" y="146" width="'+stripWidth+'" height="412" viewBox="'+x+' 146 '+stripWidth+' 412"><g><use href="#moth"/><use href="#owl"/></g></svg>');
+}
+window.seek = t => {
+  [...fins.children].forEach((strip,i)=>{
+    const u = Math.max(0, Math.min(1,(t-1.05-i*.048)/1.05));
+    const scale = Math.cos(Math.PI*u);
+    const x = 30 + stripWidth*(i+.5);
+    const plate = strip.firstElementChild;
+    plate.setAttribute('transform','translate('+x+' 0) scale('+Math.abs(scale)+' 1) translate('+ -x+' 0)');
+    plate.children[0].setAttribute('display', scale>=0?'inline':'none');
+    plate.children[1].setAttribute('display', scale<0?'inline':'none');
+  });
+  document.querySelector('#species').textContent=t<2.6?'I. The moth':'II. The owl';
+};
+</script>
+<script src="../agency/ready.js"></script></main></html>
