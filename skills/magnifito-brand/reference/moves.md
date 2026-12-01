@@ -45,6 +45,10 @@ finished work the person supplies.
 
 ## Recurring series
 
+For a studio edition, choose the job and placement together. A feed poster can spend most of its time on a single print gesture. A design teardown needs a fixed reference point across the edit. A workshop screen needs an ending the facilitator can pause on. The gallery's **Pull an impression**, **A button with a job** and **Common ground** share Geist and the agency palette across those three placements.
+
+For an alternate treatment, change one production decision and play both cuts together. The gallery's **The ink test** keeps the registration animation, scale and timing locked while removing hue from the second print. Inspect the offset edge midway through the pull and the final aligned impression before selecting the monochrome asset.
+
 When the brief calls for another episode in an established series, pick one approved episode and
 write a short series style brief in the project notes. Record the episode and timecodes that show
 each decision.

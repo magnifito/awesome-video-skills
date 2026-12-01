@@ -75,7 +75,7 @@ If two adjacent beats can swap without changing what the viewer understands, loo
 cause, choice or payoff. For a launch, show the customer encountering the problem, using the
 product and reaching an observable result. Place proof next to the claim it supports.
 This review adapts the story and launch guides in raea-skills (Apache-2.0),
-`skills/raea/craft/story/` at `8efd329239582e4e4aa0bdaff1d631ad65a44ee1`.
+`skills/raea/craft/story/` at `de0767b1f8cd57497944c48eb3de581a7449abc8`.
 
 One scene per idea, one attention target per scene. Name what the visual does in
 `factual_purpose` as initial state, event, result ("empty calendar fills with booked slots").
@@ -115,7 +115,7 @@ opening in the same direction. In the delivered cut, use the
 [transition strip](../../magnifito-deliver/reference/render-qa.md#2-review-material-sheets-strips-stills)
 to compare the last outgoing frame, the first incoming frame and their neighbors. Check that
 the match leads the eye to the result. Keep the note with the shot table. This planning step
-draws on the raea-skills match-cut material (Apache-2.0) at `8efd329239582e4e4aa0bdaff1d631ad65a44ee1`.
+draws on the raea-skills match-cut material (Apache-2.0) at `de0767b1f8cd57497944c48eb3de581a7449abc8`.
 
 ## 6. Keep three clocks apart
 
@@ -136,6 +136,14 @@ draws on the raea-skills match-cut material (Apache-2.0) at `8efd329239582e4e4aa
   no "schematic" label, so avoid them or say so in the copy.
 - Editing must not suggest people were together, reacted or spoke when they did not.
 - The opening scene's assets must be available and cleared before the plan is approved.
+
+## Cut a short agency edition
+
+Write the question the viewer brings to the first image and the answer they should have by the last hold. For each cut, mark where the eye is looking before and after it. Play the pair in sequence at delivery size with sound off.
+
+In the gallery's **A button with a job**, the handout card and button stay fixed. “Continue” poses the question. At 2.25 seconds “Download the PDF” answers it in the same position. The underline arrives after the new wording. A camera move at the cut would make the viewer find the control twice.
+
+For a workshop opener, try a slower release. **Common ground** introduces the audience's need, brings the studio's offer into the same space, then holds their overlap for discussion. Put this timing in the shot notes and keep the final prompt readable when the facilitator pauses the film.
 
 ## Deliverables
 

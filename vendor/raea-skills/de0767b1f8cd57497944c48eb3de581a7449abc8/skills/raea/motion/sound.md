@@ -40,6 +40,20 @@
   loudness, a join into dead silence gets the room's tone, and the whole mix comes to -14 LUFS integrated with true
   peaks under -1 dBTP, which is what the floor's loudness defect asks for. Don't level lines with `gainDb` or master
   the voice outside raea. One `<Mix lufs={…} ceiling={…} />` per composition sets another target.
+- A music file under talking is ducked for you. With no Tone graph of your own, raea's default mix puts footage and
+  voice files (a video file, or vo, voice, narration, dialogue, speech, interview in the name) on a talk bus, effects
+  (sfx, foley, whoosh, sting, riser, impact in the name) on the master, and any other audio file on a music bed ducked
+  6 dB under the talking that comes back up where nobody talks, so a wordless end card keeps its music. It is slight
+  on purpose: set the bed's own level from the table below. `bus="master"` keeps a sound out of it; your own
+  `Tone.buses` are never changed by it. The check is on the export: the voice at least 10 dB above what's under it
+  between words (`raea goal check`'s voice check).
+- Air between words reads as dead air in social cuts and ads, most of all in the first 3 seconds. `tighten(words,
+  { levels })` (`import { tighten, airGaps } from "raea"`) returns the spans of a take to keep: each gap cut down to
+  about 0.15 s in the hook and 0.25 s after, only between words, 80 ms kept either side, and pulled back wherever the
+  take is still loud (a transcript often ends a word early). Run it on the source take's words (`raea words TAKE`) and
+  levels, never the mixed export, lay each span as its own `<Video startFrom endAt>`, and read the words pass after.
+  A hook opens on its first word within about 0.3 s; a board or a sign held in silence for people to read is dead
+  air, not a hook (`raea goal check`'s hook and airgaps checks).
 - Put the sounds in the tree in time order. The engine keys a sound's stretch by its place in the tree, so adding a
   sound in the middle of the list can split the ones after it.
 - Balance relative to the voice. The approved pieces, mastered to -14 LUFS, sit like this (each a `gainDb` on top of
@@ -52,7 +66,7 @@
   | foley hits, whooshes, pops | -16 to -22 dB | -1 to -6 dB |
 
   These are starting points; listen and decide.
-- `raea sao "PROMPT" --seconds 1.2 --dir EDIT_DIR -o EDIT_DIR/media/sfx/hit.wav` makes a sound now, to check it
+- `raea make sao "PROMPT" --seconds 1.2 --dir EDIT_DIR -o EDIT_DIR/media/sfx/hit.wav` makes a sound now, to check it
   before it goes in, and keeps it in the edit's asset store (`--dir` is the edit's folder; without it, the folder you
   run it from), so the edit's `sao("PROMPT", { seconds: 1.2 })` then plays that one rather than making another.
   `--seed 2` makes another take of the same prompt; play that file by its path (`staticFile("sfx/hit-2.wav")`), since
@@ -136,7 +150,7 @@ Tone.getTransport().bpm.value = (4 * 4 * 60 * 30) / END_CARD; // about 114 bpm
 Tone.buses.music.duck(Tone.buses.voice, { amount: -12 });
 Tone.buses.music.volume.value = -21;
 Tone.buses.music.volume.rampTo(-12, 0.33, END_CARD / 30);
-// `raea sounds get salamander/piano` printed its roots a minor third apart (D#2 is the file Ds2.mp3); these cover
+// `raea make sounds get salamander/piano` printed its roots a minor third apart (D#2 is the file Ds2.mp3); these cover
 // F2 to G5, what the cue plays
 const ROOTS = ["D#2", "F#2", "A2", "C3", "D#3", "F#3", "A3", "C4", "D#4", "F#4", "A4", "C5", "D#5", "F#5"];
 const piano = new Tone.Sampler({

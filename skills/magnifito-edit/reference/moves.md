@@ -43,6 +43,12 @@ order of scenes and how shots join.
 - **Goes wrong when** skin went off with the rest of the frame, the whole frame shifted so the accent
   no longer stands apart, or crushed blacks blotch in the export.
 
+### Tighten a spoken opening
+
+Use the source transcript to locate a long gap, then listen across both word boundaries. A final consonant or breath can continue after its transcript timestamp. Trim the quiet middle first. Play the joined phrase at normal speed and restore the edge if the speaker sounds clipped. Leave thinking time before a question or a change of thought. Once the picture cut works, rebuild caption timings against that cut and listen again with the music bed.
+
+Adapted from the raea-skills motion sound guide (Apache-2.0).
+
 Sources: Adapted from raea-skills (shinyobjectz/raea-skills, Apache-2.0)
 `skills/raea/craft/verbs/recut.md` and `skills/raea/craft/verbs/regrade.md`, method credited to
 Impeccable (pbakaus/impeccable, Apache-2.0).

@@ -113,7 +113,7 @@ async function runAllEvaluations() {
   const upstreamRep = await runUpstreamCheck(workspaceRoot);
   assert(upstreamRep.total_tracked === 15, 'Catalog tracks exactly 15 upstream repositories');
   const proposal = await runUpstreamPropose(workspaceRoot, 'hyperframes');
-  assert(proposal.frozen_commit === '02c5a3376e89c93a0bb856cb1f649c6fdaba0ee4', 'Upstream proposal freezes exact audited commit SHA');
+  assert(proposal.frozen_commit === '54cdf397dfc8193637815e9e8e959d30bdc572e3', 'Upstream proposal freezes exact audited commit SHA');
 
   // Test 3: Packaging Allowlist Integrity
   console.log('\n--- Test Suite 3: Skill Packaging Allowlist ---');
