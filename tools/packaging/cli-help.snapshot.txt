@@ -84,6 +84,8 @@ Commands:
                                             60 fps)
   deinterlace [options] <video>             Normalize interlaced footage to clean progressive scan frames via
                                             yadif
+  sdr [options] <video>                     Tone-map HDR footage (HLG or PQ) to SDR BT.709 at the BT.2408
+                                            reference white
   eq [options] <audio>                      Apply audio equalization and vocal frequency sweetening
   montage [options] <images...>             Stitch storyboard styleframes into an animated review animatic
                                             video
@@ -931,6 +933,17 @@ Strip sensitive camera metadata, geolocation, author tags, and local paths
 
 Options:
   -o, --out <path>  Custom output media path
+  -h, --help        display help for command
+
+## mgvideo sdr
+
+Usage: mgvideo sdr [options] <video>
+
+Tone-map HDR footage (HLG or PQ) to SDR BT.709 at the BT.2408 reference white
+
+Options:
+  -o, --out <path>  Custom output video path
+  --crf <n>         x264 CRF for the SDR copy (default: "18")
   -h, --help        display help for command
 
 ## mgvideo separate

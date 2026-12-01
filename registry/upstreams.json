@@ -73,6 +73,8 @@
       "magnifito_decision": "Primary renderer candidate; curate skills and service policy",
       "source_paths": [
         "packages/cli",
+        "packages/core",
+        "packages/engine",
         "packages/producer",
         "skills/hyperframes",
         "skills/hyperframes-cli"
