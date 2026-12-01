@@ -2,14 +2,33 @@
   "schema_version": "1.0.0",
   "assets": [
     {
-      "asset_id": "magnifito-logo",
-      "content_hash": "sha256-showcase-magnifito-logo-v2",
-      "local_path": "assets/magnifito-logo.svg",
-      "source": "Magnifito logo (menu-logo.svg from the Magnifito website, cropped copy from showcase/06-motion-graphics), owned by Magnifito, the demo client; used with permission",
-      "rights_evidence": "Magnifito-Owned-Asset",
+      "asset_id": "client-mark",
+      "content_hash": "sha256-f03bf993a9e54c252de6cd14211cf7e90d9daa151819c8447f056bd67e98e759",
+      "local_path": "assets/client-mark.svg",
+      "source": "Original fictional client mark drawn for Interval Chamber Players",
+      "rights_evidence": "Repository-authored artwork for this fictional brief",
       "consent_obtained": true,
       "permitted": {
-        "client": "magnifito",
+        "client": "interval",
+        "channels": [
+          "all"
+        ],
+        "territories": [
+          "worldwide"
+        ]
+      },
+      "attribution_required": false,
+      "status": "approved"
+    },
+    {
+      "asset_id": "campaign-board",
+      "content_hash": "sha256-bf9970aeb019e776c098f9aa5284bb759eb3f24333316abaeb21c48f9108de3b",
+      "local_path": "assets/campaign-board.svg",
+      "source": "Original vector campaign artwork drawn for Interval Chamber Players",
+      "rights_evidence": "Repository-authored artwork for this fictional brief",
+      "consent_obtained": true,
+      "permitted": {
+        "client": "interval",
         "channels": [
           "all"
         ],

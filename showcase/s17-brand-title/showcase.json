@@ -1,1 +1,28 @@
-{"id":"s17-brand-title","title":"Brand title","type":"Brand title","skill":"magnifito-promo","engine":"hyperframes","caption":"The brand-title recipe: a full-bleed brand gradient with the logo and one centred headline in the brand font, and no review labels. Made for muted loops such as website hero videos.","prompt":"Use the magnifito-promo skill to make a 5-second 16:9 muted title card for the Magnifito website hero, in the brand-title style: our logo (assets/magnifito-logo.svg) over the tagline \"Digital marketing with heart and value\" on the brand gradient. Brand: warm browns on cream (#7a584c, #ae8c72, #f0eadf), dark ink #2b1c17, Geist from fonts/. Render it with HyperFrames.","commands":["mgvideo render . --force"],"output":"runs/*/final_output_*.mp4","poster_at":2.5,"expect":{"width":1920,"height":1080,"duration_seconds":5,"audio":false},"synthetic_footage":false,"credits":["Geist typeface by Vercel, SIL Open Font License 1.1 (fonts/OFL-Geist.txt); TTF converted from the WOFF2 vendored in vendor/barty-motion-graphics","Magnifito logo: owned by Magnifito, the demo client; used with permission"]}
+{
+  "id": "s17-brand-title",
+  "title": "The space between notes",
+  "type": "Chamber concert announcement",
+  "skill": "magnifito-promo",
+  "engine": "hyperframes",
+  "caption": "A plum concert bill opens like a sliding stage flat. A held fermata and an ivory title sit against the copper lines of a drawn string section.",
+  "prompt": "Make a silent programme announcement for Interval Chamber Players. Letterpress lettering and strings occupy the left margin. Bring the fermata panel in from stage right over 1.1 seconds, then hold the recital title. Use the brand-title recipe.",
+  "commands": [
+    "mgvideo render . --force",
+    "node ../01-branded-promo/collect-run.mjs runs work/scene.mp4",
+    "node ../02-product-demo/rasterize.mjs assets/campaign-board.svg work/board.png 1920 1080",
+    "ffmpeg -i work/scene.mp4 -loop 1 -framerate 30 -i work/board.png -filter_complex \"[0:v]scale=1280:720[scene];[1:v][scene]overlay=x='550+1370*pow(max(0,1-t/1.1),3)':y=180:shortest=1,format=yuv420p[v]\" -map [v] -an -t 5 -c:v libx264 -preset fast -crf 18 work/campaign.mp4"
+  ],
+  "output": "work/campaign.mp4",
+  "poster_at": 2.5,
+  "expect": {
+    "width": 1920,
+    "height": 1080,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "synthetic_footage": false,
+  "credits": [
+    "Geist typeface by Vercel, SIL Open Font License 1.1 (fonts/OFL-Geist.txt); TTF converted from the WOFF2 vendored in vendor/barty-motion-graphics",
+    "Original Interval Chamber Players campaign artwork and mark created for this fictional brief."
+  ]
+}

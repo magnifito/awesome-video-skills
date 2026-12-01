@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>What light leaves</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:800px;height:600px;background:#d9e3dd"><canvas id="film" width="800" height="600" aria-label="Illustrated cyanotype contact print"></canvas></main>
+<script>
+const ctx = document.querySelector('#film').getContext('2d');
+window.DURATION = 13.25;
+const captions = [
+  [.26, 3.2, 'Lay the fern on light-sensitive paper.'],
+  [3.55, 6.2, 'Sunlight reaches around each blade.'],
+  [6.65, 8.86, 'Lift the fern. Rinse the sheet.'],
+  [9.52, 12.58, 'A white fern remains in a field of blue.']
+];
+const clamp = (n, low=0, high=1) => Math.min(high, Math.max(low, n));
+function ease(t) { const u = clamp(t); return u*u*(3-2*u); }
+function mix(a,b,u) { return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')+')'; }
+
+// Each frond is a bent central rachis, paired pinnae and pointed pinnules.
+function fernSilhouette() {
+  const mask = document.createElement('canvas');
+  mask.width = 800; mask.height = 600;
+  const pen = mask.getContext('2d');
+  pen.fillStyle = pen.strokeStyle = '#fff';
+  pen.lineCap = 'round';
+  function sprig(x,y,length,angle,bend,rows) {
+    pen.save(); pen.translate(x,y); pen.rotate(angle);
+    const spine = u => ({x:bend*u*u,y:-u*length});
+    pen.beginPath(); pen.moveTo(0,0);
+    pen.quadraticCurveTo(0,-length*.5,bend,-length);
+    pen.lineWidth = length/138; pen.stroke();
+    for (let r=2;r<rows;r++) {
+      for (const side of [-1,1]) {
+        const u=(r+(side===1?.20:0))/rows, start=spine(u);
+        const extent=length*.27*Math.pow(Math.sin(Math.PI*u),.76)*(1-.31*u);
+        const rise=extent*(.5+u*.36);
+        const tip={x:start.x+side*extent,y:start.y-rise};
+        pen.lineWidth=1.6*(1-u)+.5; pen.beginPath();
+        pen.moveTo(start.x,start.y); pen.lineTo(tip.x,tip.y); pen.stroke();
+        const leafCount=Math.max(3,Math.round(extent/7));
+        for(let l=0;l<leafCount;l++) {
+          const v=(l+.32)/leafCount, stemX=start.x+(tip.x-start.x)*v, stemY=start.y-rise*v;
+          const size=(4+extent*.13)*Math.sin(Math.PI*(.17+.80*v))*(1-.45*v);
+          for(const flank of [-1,1]){
+            const dx=side*(size*.56+size*.50*flank), dy=-size*(.35-.92*flank);
+            pen.beginPath(); pen.moveTo(stemX,stemY);
+            pen.quadraticCurveTo(stemX+dx*.32-side*2.7,stemY+dy*.74,stemX+dx,stemY+dy);
+            pen.quadraticCurveTo(stemX+dx*.57+side*2.4,stemY+dy*.38,stemX,stemY); pen.fill();
+          }
+        }
+      }
+    }
+    pen.restore();
+  }
+  sprig(247,496,467,.77,-14,23);
+  sprig(257,474,305,.14,9,20);
+  sprig(264,476,278,1.33,-12,18);
+  return mask;
+}
+const mask=fernSilhouette();
+function pigment(colour) {
+  const image=document.createElement('canvas'); image.width=800;image.height=600;
+  const pen=image.getContext('2d'); pen.drawImage(mask,0,0); pen.globalCompositeOperation='source-in';
+  pen.fillStyle=colour;pen.fillRect(0,0,800,600);return image;
+}
+const live=pigment('#345842'), latent=pigment('#dce5db'), shadow=pigment('#132f3d');
+const grain=document.createElement('canvas');grain.width=192;grain.height=192;
+const grainPen=grain.getContext('2d'), pixels=grainPen.createImageData(192,192);
+let seed=47;
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+for(let i=0;i<pixels.data.length;i+=4){
+  pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=random()>.5?255:0;
+  pixels.data[i+3]=Math.floor(random()*32);
+}
+grainPen.putImageData(pixels,0,0);
+const texture=ctx.createPattern(grain,'repeat');
+const edge=new Path2D();
+edge.moveTo(43,79);
+for(let x=45;x<757;x+=5)edge.lineTo(x,79+Math.sin(x*.027)*2.1+random()*3);
+for(let y=79;y<493;y+=4)edge.lineTo(751+random()*4,y);
+for(let x=755;x>44;x-=4)edge.lineTo(x,490+Math.cos(x*.023)*2.7+random()*4);
+for(let y=492;y>79;y-=4)edge.lineTo(42+random()*4,y);
+edge.closePath();
+function label(text,x,y,size,weight,colour,align='left') {
+  ctx.fillStyle=colour;ctx.font=weight+' '+size+'px Geist';ctx.textAlign=align;ctx.fillText(text,x,y);
+}
+window.seek=t=>{
+  const exposure=ease((t-3.5)/2.75), lift=ease((t-6.57)/1.07), rinse=clamp((t-7.7)/2.1);
+  ctx.fillStyle='#e7e9dd';ctx.fillRect(0,0,800,600);
+  label('What light leaves',40,53,38,690,'#152c44');
+  label('PHOTOGRAM   /   FERN',758,46,15,650,'#152c44','right');
+  ctx.save();ctx.clip(edge);
+  ctx.fillStyle=mix([178,192,161],[103,125,133],exposure);ctx.fillRect(36,69,727,435);
+  const waterFront=532-rinse*497;
+  if(rinse>0){
+    ctx.save();ctx.beginPath();ctx.moveTo(30,510);
+    for(let x=30;x<=767;x+=5)ctx.lineTo(x,waterFront+9*Math.sin(x*.015+t*1.3)+4*Math.cos(x*.049));
+    ctx.lineTo(767,510);ctx.closePath();ctx.clip();
+    const wash=ctx.createLinearGradient(36,0,759,505);
+    wash.addColorStop(0,'#072949');wash.addColorStop(.52,'#0e4786');wash.addColorStop(1,'#153e74');
+    ctx.fillStyle=wash;ctx.fillRect(35,65,730,445);
+    ctx.drawImage(latent,0,0);ctx.restore();
+  }
+  if(lift<1) {
+    const settle=ease((t-.08)/1.0), dx=-(1-settle)*24+31*lift, dy=-(1-settle)*19-72*lift;
+    ctx.globalAlpha=(1-lift)*(.22+.15*(1-settle));
+    ctx.drawImage(shadow,dx+7+9*(1-settle),dy+5);ctx.globalAlpha=1-lift;
+    ctx.drawImage(live,dx,dy);ctx.globalAlpha=1;
+  } else if(rinse<1) {
+    ctx.save();ctx.globalAlpha=.28;ctx.drawImage(latent,0,0);ctx.restore();
+  }
+  ctx.fillStyle=texture;ctx.fillRect(32,62,740,451);ctx.restore();
+  ctx.fillStyle='#183852';ctx.fillRect(42,515,716,1);
+  const phase=t<3.5?'01   CONTACT':t<6.57?'02   EXPOSURE':t<9.8?'03   WASH':'04   FINAL PRINT';
+  label(phase,41,544,16,650,'#15324a');label('CYANOTYPE',758,544,16,650,'#15324a','right');
+  const line=captions.find(([start,end])=>t>=start&&t<end);
+  if(line)label(line[2],400,579,24,500,'#172a36','center');
+};
+</script><script src="../agency/ready.js"></script></html>

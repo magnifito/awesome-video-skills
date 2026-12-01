@@ -1,20 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "plan_revision": "rev-showcase-s04-1",
+  "plan_revision": "rev-s04-blackout-1",
   "renderer": "hyperframes",
   "timing_authority": "template",
   "scenes": [
     {
-      "scene_id": "scene-01-report",
-      "factual_purpose": "Walk the viewer to the leads card on the monthly client report",
+      "scene_id": "scene-01-blackout",
+      "factual_purpose": "A theatrical lighting desk becomes the product screen. The lens finds cue twelve among coloured channels and patch points.",
       "duration_seconds": 7,
       "duration_frames": 210,
-      "copy_text": "Your monthly report | Website, social, email and ads results on one screen",
-      "claims_refs": [
-        "claim-report-scope"
-      ],
+      "copy_text": "Stand by, cue twelve | The amber wash is ready.",
+      "claims_refs": [],
       "asset_refs": [
-        "client-report"
+        "lighting-desk"
       ],
       "visual_recipe": "saas-interface-tour",
       "audio_events": []

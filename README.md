@@ -101,23 +101,9 @@ back to Claude. It stays silent when the text is clean or `mgvideo` is not insta
 
 ## Showcase
 
-Eleven example videos, one per video type, made with these skills for Magnifito as the demo
-client. The [showcase site](https://magnifito.github.io/awesome-video-skills/) also has a style
-gallery (17 clips, one per visual recipe, `showcase/s*`), 24 format and finishing clips (one
-finishing command each, `showcase/f*`) and 4 side-by-side variations (`showcase/v*`), including
-a [monochrome print proof](showcase/v04-agency-overprint/). The agency editions add a [moving print poster](showcase/a01-agency-overprint/),
-a [one-control design teardown](showcase/a02-agency-field-notes/), and a [workshop opener](showcase/a03-agency-intersections/).
-The [agency asset guide](skills/magnifito-video/reference/agency-assets.md) includes a sonic identity, bilingual menu, NASA archive trailer, pixel-art game teaser and looping book jacket. The screening room adds programmes in optical play, sound and invented worlds. Its [three moth studies](skills/magnifito-variants/reference/moves.md#explore-three-directions-from-one-motif) turn the same subject into a museum exhibit, a radio ident and a mystery invitation. Search the catalogue by subject, asset type or skill.
-Some cards also link the review files their run produced: a
-storyboard sheet, brand checks, the `validate` and `chapters` output. The full definition is
-[docs/plans/showcase-videos.md](docs/plans/showcase-videos.md).
+[Motion Almanac](https://magnifito.github.io/awesome-video-skills/) exhibits independent client identities, material studies, and practical edits. Start with [What light leaves](showcase/a25-agency-afterimage/), an off-screen voice guiding a cyanotype print, or compare the [roller-derby campaign](showcase/s13-motion-kinetic-type/), [tea tasting](showcase/s14-motion-card-morph/) and [recital identity](showcase/s17-brand-title/). The [agency asset guide](skills/magnifito-video/reference/agency-assets.md) links production choices to worked examples.
 
-| | | |
-| :---: | :---: | :---: |
-| [![Branded promo](showcase/videos/01-branded-promo.jpg)](showcase/01-branded-promo/)<br>Branded promo | [![Product demo](showcase/videos/02-product-demo.jpg)](showcase/02-product-demo/)<br>Product demo | [![Talking-head edit](showcase/videos/03-talking-head-edit.jpg)](showcase/03-talking-head-edit/)<br>Talking-head edit |
-| [![Commerce variants](showcase/videos/04-commerce-variants.jpg)](showcase/04-commerce-variants/)<br>Commerce variants | [![Multilingual explainer](showcase/videos/05-multilingual-explainer.jpg)](showcase/05-multilingual-explainer/)<br>Multilingual explainer | [![Motion graphics](showcase/videos/06-motion-graphics.jpg)](showcase/06-motion-graphics/)<br>Motion graphics |
-| [![B-roll](showcase/videos/07-broll.jpg)](showcase/07-broll/)<br>B-roll over a speaker | [![Sound pass](showcase/videos/08-sound-pass.jpg)](showcase/08-sound-pass/)<br>Sound pass | [![Object cut-out](showcase/videos/09-object-cutout.jpg)](showcase/09-object-cutout/)<br>Object cut-out |
-| [![Storyboard animatic](showcase/videos/10-storyboard-animatic.jpg)](showcase/10-storyboard-animatic/)<br>Storyboard animatic | [![AI presenter](showcase/videos/11-ai-presenter.jpg)](showcase/11-ai-presenter/)<br>AI presenter (AI-generated, fictional) | |
+The public gallery includes the fourteen client style studies and twenty-four finishing examples. Six historical presenter projects remain available in the repository as technical fixtures. The site build omits their media from publication.
 
 Each folder under `showcase/` holds a `showcase.json` recipe: the prompt to give Claude Code,
 the exact commands, and the config files they read. Its `README.md` shows both. To recreate an
@@ -125,7 +111,7 @@ example exactly as committed:
 
 ```sh
 npm run showcase -- 06-motion-graphics   # one example
-npm run showcase                         # all 55
+npm run showcase                         # all showcase recipes
 ```
 
 The `showcase` test suite checks every recipe and runs ffprobe on every committed video. Set

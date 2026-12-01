@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#e0ebc9"/>
+  <rect x="34" y="34" width="1852" height="1012" fill="none" stroke="#79987b" stroke-width="2"/>
+  <text x="87" y="127" font-family="Geist" font-size="56" fill="#163f35" font-weight="500" letter-spacing="8">STILL VESSEL</text>
+  <text x="91" y="190" font-family="Geist" font-size="27" fill="#9a472b" font-weight="550" letter-spacing="6">TEA ROOM</text>
+  <g fill="#39644c" stroke="#284f3e" stroke-linecap="round">
+    <path d="M178 850Q221 626 446 355" fill="none" stroke-width="9"/>
+    <g transform="translate(210 728) rotate(-55)">
+      <path d="M0 0Q-84-79 0-151Q62-74 0 0Z"/>
+      <path d="M0 -7L0 -138M-2 -40l-27 -35M2 -64l21 -35" fill="none" stroke="#bbd4a9" stroke-width="3"/>
+    </g>
+    <g transform="translate(267 638) rotate(30)">
+      <path d="M0 0Q-84-79 0-151Q62-74 0 0Z"/>
+      <path d="M0 -7L0 -138M-2 -40l-27 -35M2 -64l21 -35" fill="none" stroke="#bbd4a9" stroke-width="3"/>
+    </g>
+    <g transform="translate(307 559) rotate(-43)">
+      <path d="M0 0Q-84-79 0-151Q62-74 0 0Z"/>
+      <path d="M0 -7L0 -138M-2 -40l-27 -35M2 -64l21 -35" fill="none" stroke="#bbd4a9" stroke-width="3"/>
+    </g>
+    <g transform="translate(364 480) rotate(26)">
+      <path d="M0 0Q-84-79 0-151Q62-74 0 0Z"/>
+      <path d="M0 -7L0 -138M-2 -40l-27 -35M2 -64l21 -35" fill="none" stroke="#bbd4a9" stroke-width="3"/>
+    </g>
+    <g transform="translate(413 399) rotate(-20)">
+      <path d="M0 0Q-84-79 0-151Q62-74 0 0Z"/>
+      <path d="M0 -7L0 -138M-2 -40l-27 -35M2 -64l21 -35" fill="none" stroke="#bbd4a9" stroke-width="3"/>
+    </g>
+  </g>
+  <text x="95" y="953" font-family="Geist" font-size="46" fill="#163f35" font-weight="450">Botanical tasting flight</text>
+  <text x="96" y="1000" font-family="Geist" font-size="27" fill="#9a472b" font-weight="450">Served in three infusions</text>
+</svg>

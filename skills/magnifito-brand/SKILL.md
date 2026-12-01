@@ -9,6 +9,12 @@ metadata:
 
 The `magnifito-brand` skill establishes and verifies client brand profiles, ensuring typography, palette, motion tokens, and prohibited treatments are strictly enforced before animation begins.
 
+## Choose the identity for the brief
+
+For a client commission, use the client's approved identity. For a fictional gallery brief, choose the visual language from its subject and audience. The agency's website colours apply when Magnifito is the subject of the film.
+
+Before animating a collection, compare the opening, action and payoff frames from adjacent briefs. Look for repeated silhouettes, type scales, framing and movement as well as colours. A tea tasting can unfold at the pace of a printed menu; a sail loft can reveal a mark along construction lines. If changing the name and accent colour would make the two films interchangeable, revise the composition or timing.
+
 ## Contract Specification: `brand.json`
 
 Every project workspace must maintain a validated `brand.json` conforming to `BrandProfileSchema`:

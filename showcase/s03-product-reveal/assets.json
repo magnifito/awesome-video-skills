@@ -2,14 +2,14 @@
   "schema_version": "1.0.0",
   "assets": [
     {
-      "asset_id": "website-starter",
-      "content_hash": "sha256-showcase-website-starter-v1",
-      "local_path": "assets/website-starter.svg",
-      "source": "Product shot drawn as SVG for this showcase: a laptop showing an abstract Magnifito-style website",
-      "rights_evidence": "Magnifito-Owned-Asset",
+      "asset_id": "studio-mark",
+      "content_hash": "sha256-5c13f2659f163ff85bb186e806a988906e2bed0ac4dc5f0f315faf8021d6a755",
+      "local_path": "assets/mark.svg",
+      "source": "Original geometric insignia for the fictional Volt Fenn brief.",
+      "rights_evidence": "Original repository artwork released under Apache-2.0",
       "consent_obtained": true,
       "permitted": {
-        "client": "magnifito",
+        "client": "voltfenn",
         "channels": [
           "all"
         ],
@@ -21,14 +21,14 @@
       "status": "approved"
     },
     {
-      "asset_id": "magnifito-logo",
-      "content_hash": "sha256-showcase-magnifito-logo-v2",
-      "local_path": "assets/magnifito-logo.svg",
-      "source": "Magnifito logo (menu-logo.svg from the Magnifito website, cropped copy from showcase/06-motion-graphics), owned by Magnifito, the demo client; used with permission",
-      "rights_evidence": "Magnifito-Owned-Asset",
+      "asset_id": "synth",
+      "content_hash": "sha256-ddf9ae25980ab8fd71fba97461e12e393767018ab8be50d5386aba02e8d4341c",
+      "local_path": "assets/synth.svg",
+      "source": "Original vector illustration of the fictional Pocket Oscillator synthesizer.",
+      "rights_evidence": "Original repository artwork released under Apache-2.0",
       "consent_obtained": true,
       "permitted": {
-        "client": "magnifito",
+        "client": "voltfenn",
         "channels": [
           "all"
         ],

@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="202" viewBox="0 0 448 202">
+  <path d="M35 157Q100 88 146 12L152 157Z" fill="#f3f5df"/>
+  <path d="M159 158L162 17Q221 98 197 158Z" fill="#ff785a"/>
+  <path d="M23 170Q110 183 206 168Q139 207 68 189Z" fill="#89c7de"/>
+  <text x="215" y="92" font-family="Geist" font-size="52" fill="#f3f5df" font-weight="760">SALT</text>
+  <text x="213" y="148" font-family="Geist" font-size="66" fill="#f3f5df" font-weight="820">KITE</text>
+</svg>

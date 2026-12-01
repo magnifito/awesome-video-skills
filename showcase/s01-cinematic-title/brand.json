@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "brand_id": "magnifito",
-  "name": "Magnifito",
+  "brand_id": "undertow",
+  "name": "Undertow Pictures",
   "logos": {
-    "primary": "assets/magnifito-logo.svg"
+    "primary": "assets/mark.svg"
   },
   "colors": {
-    "primary": "#7a584c",
-    "secondary": "#ae8c72",
-    "background": "#f0eadf",
-    "text_primary": "#2b1c17",
-    "accent": "#8acf31"
+    "primary": "#174d61",
+    "secondary": "#48b8ab",
+    "background": "#e7fff5",
+    "text_primary": "#081b38",
+    "accent": "#ffc26c"
   },
   "fonts": [
     {
-      "family": "Geist",
+      "family": "Lora",
       "weight": "700",
-      "file_path": "fonts/Geist-Variable.ttf",
-      "rights_evidence": "OFL-1.1 (Geist by Vercel, TTF of the vendored Geist-Variable.woff2; fonts/OFL-Geist.txt)",
-      "supports_cyrillic": true
+      "file_path": "fonts/Lora.ttf",
+      "rights_evidence": "SIL Open Font License 1.1; see fonts/OFL.txt",
+      "supports_cyrillic": false
     }
   ],
   "type_scale": {
@@ -34,8 +34,6 @@
     "glassmorphism": false
   },
   "prohibited_treatments": [
-    "guaranteed results or ranking promises",
-    "invented client logos or testimonials",
-    "flashing neon effects"
+    "Unlicensed third-party imagery"
   ]
 }

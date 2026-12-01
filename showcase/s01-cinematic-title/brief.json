@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "project_id": "showcase-s01-cinematic-title",
-  "client_id": "magnifito",
+  "client_id": "undertow",
   "workflow": "branded-promo",
-  "objective": "A cinematic title card for Magnifito, shown as a sample of the cinematic-title recipe",
-  "audience": "Small and mid-sized businesses looking for a digital marketing partner",
+  "objective": "A midnight coastal film title. Fine depth contours bracket a silver serif title and its sea-glass flare.",
+  "audience": "Independent cinema audiences at a late-night screening",
   "language": "en",
   "duration_seconds": 6,
   "formats": [

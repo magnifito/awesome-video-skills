@@ -34,7 +34,9 @@ const buttons = [...document.querySelectorAll('[data-programme]')];
 const programmeLink = document.getElementById('programme-link');
 let featuredProgramme = 0;
 for (const [i, button] of buttons.entries()) {
-  button.addEventListener('click', () => {
+  button.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     const { feature, description } = programmes[i];
     featuredProgramme = i;
     programmeLink.textContent = 'Explore ' + programmes[i].ids.length + ' films ↓';
@@ -47,7 +49,7 @@ for (const [i, button] of buttons.entries()) {
     document.getElementById('screen-note').textContent = description;
     document.getElementById('screen-facts').textContent = feature.type + ' · ' + feature.duration + ' s';
     document.getElementById('feature-link').href = '#' + feature.id;
-    buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    buttons.forEach(other => other.setAttribute('aria-current', String(other === button)));
   });
 }
 programmeLink.href = '?programme=' + programmes[0].slug + '#catalogue';
@@ -67,13 +69,17 @@ programmeLink.addEventListener('click', event => {
   location.hash = 'catalogue';
   document.getElementById('catalogue').scrollIntoView();
 });
-document.getElementById('feature-link').addEventListener('click', () => {
+function revealFilm(event) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   filter.value = '';
   query.value = '';
   filterGallery();
   updateProgrammeUrl();
-  document.querySelector(document.getElementById('feature-link').hash + ' details').open = true;
-});
+  if (event.currentTarget.id === 'feature-link') {
+    document.querySelector(event.currentTarget.hash + ' details').open = true;
+  }
+}
+document.querySelectorAll('.cover-link,#feature-link').forEach(link => link.addEventListener('click', revealFilm));
 query.addEventListener('input', filterGallery);
 filter.addEventListener('change', () => { filterGallery(); updateProgrammeUrl(); });
 reset.addEventListener('click', () => {

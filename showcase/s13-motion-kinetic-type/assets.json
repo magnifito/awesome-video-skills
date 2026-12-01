@@ -1,1 +1,43 @@
-{"schema_version":"1.0.0","assets":[{"asset_id":"logo-magnifito","content_hash":"sha256-4542ff0a1c4d965a5b37d122cfa48193a47d72a7bcaaedb365b96d5d0c31cc86","local_path":"assets/magnifito-logo.svg","source":"Magnifito website logo (menu-logo.svg), viewBox cropped to the artwork","rights_evidence":"Client-Owned (Magnifito, the demo client)","consent_obtained":true,"permitted":{"client":"magnifito","channels":["all"],"territories":["worldwide"]},"attribution_required":false,"status":"approved"}]}
+{
+  "schema_version": "1.0.0",
+  "assets": [
+    {
+      "asset_id": "client-mark",
+      "content_hash": "sha256-403e1be292005a4877b5d0f2f92725e5e7277232f2d534655cec6e432ec77d60",
+      "local_path": "assets/client-mark.svg",
+      "source": "Original fictional client mark drawn for Breakaway Roller Club",
+      "rights_evidence": "Repository-authored artwork for this fictional brief",
+      "consent_obtained": true,
+      "permitted": {
+        "client": "breakaway",
+        "channels": [
+          "all"
+        ],
+        "territories": [
+          "worldwide"
+        ]
+      },
+      "attribution_required": false,
+      "status": "approved"
+    },
+    {
+      "asset_id": "campaign-board",
+      "content_hash": "sha256-bf898d8417a51e19493720bedeada738962e2686795493775c8a1b443408e0ce",
+      "local_path": "assets/campaign-board.svg",
+      "source": "Original vector campaign artwork drawn for Breakaway Roller Club",
+      "rights_evidence": "Repository-authored artwork for this fictional brief",
+      "consent_obtained": true,
+      "permitted": {
+        "client": "breakaway",
+        "channels": [
+          "all"
+        ],
+        "territories": [
+          "worldwide"
+        ]
+      },
+      "attribution_required": false,
+      "status": "approved"
+    }
+  ]
+}

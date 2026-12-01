@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "project_id": "showcase-s03-product-reveal",
-  "client_id": "magnifito",
+  "client_id": "voltfenn",
   "workflow": "product-demo",
-  "objective": "A hero reveal of the Magnifito Website Starter package, shown as a sample of the product-reveal recipe",
-  "audience": "Small and mid-sized businesses looking for a digital marketing partner",
+  "objective": "A violet pocket synthesizer floats above a lavender stage. Four rotary controls, a tiny oscilloscope and a playable keybed make the instrument readable in silhouette.",
+  "audience": "Independent instrument designers and electronic musicians",
   "language": "en",
   "duration_seconds": 6,
   "formats": [

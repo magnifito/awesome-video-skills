@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0.0",
-  "brand_id": "magnifito",
-  "name": "Magnifito",
+  "brand_id": "interval",
+  "name": "Interval Chamber Players",
   "logos": {
-    "primary": "assets/magnifito-logo.svg"
+    "primary": "assets/client-mark.svg"
   },
   "colors": {
-    "primary": "#7a584c",
-    "secondary": "#ae8c72",
-    "background": "#f0eadf",
-    "text_primary": "#2b1c17",
-    "accent": "#8acf31"
+    "primary": "#501344",
+    "secondary": "#8c3555",
+    "background": "#351732",
+    "text_primary": "#fff2dd",
+    "accent": "#e0a053"
   },
   "fonts": [
     {
@@ -34,8 +34,7 @@
     "glassmorphism": false
   },
   "prohibited_treatments": [
-    "guaranteed results or ranking promises",
-    "invented client logos or testimonials",
-    "flashing neon effects"
+    "Flashing frames",
+    "Unapproved client claims"
   ]
 }

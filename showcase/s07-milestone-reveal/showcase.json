@@ -1,15 +1,18 @@
 {
   "id": "s07-milestone-reveal",
-  "title": "Milestone reveal: 150+ launches",
+  "title": "Side one hundred",
   "type": "Milestone reveal",
   "skill": "magnifito-promo",
   "engine": "hyperframes",
-  "caption": "The milestone-reveal recipe: one big metric over a soft radial glow and particle ring, with its label underneath, for anniversary posts and results slides.",
-  "prompt": "Make a 6 second 16:9 milestone card for Magnifito, a Bulgarian digital marketing agency, using the milestone-reveal style. The figure is \"150+ websites and campaigns launched\"; it is illustrative, so put it in claims.json and say so in a footnote on screen. Put our logo (assets/magnifito-logo.svg) in the corner. Brand: warm browns on cream (#7a584c, #d8c6b4, #f0eadf), dark ink #2b1c17, a touch of green #8acf31, Geist from fonts/. English on screen.",
+  "caption": "A listening club opens its hundredth side. Tangerine groove lines turn a midnight-indigo milestone card into a record sleeve.",
+  "prompt": "Create a 6-second milestone reveal for Wax Orbit, a fictional client. Reveal the number from a fictional listening-club archive, allow a full reading hold, and crop vinyl grooves into both margins. Set the supplied copy in Rubik and follow the palette in brand.json.",
   "commands": [
-    "mgvideo render . --force"
+    "mgvideo render . --force",
+    "node ../v02-brand-swap/collect-run.mjs runs work/base.mp4",
+    "node ../v02-brand-swap/rasterize.mjs assets/edge-print.svg work/edge-print.png 1920 1080",
+    "ffmpeg -i work/base.mp4 -i work/edge-print.png -filter_complex \"[0:v][1:v]overlay=0:0,format=yuv420p[v]\" -map [v] -an -c:v libx264 -preset fast -crf 18 work/film.mp4"
   ],
-  "output": "runs/*/final_output_*.mp4",
+  "output": "work/film.mp4",
   "poster_at": 3.0,
   "expect": {
     "width": 1920,
@@ -19,7 +22,7 @@
   },
   "synthetic_footage": false,
   "credits": [
-    "Geist typeface by Vercel, SIL Open Font License 1.1 (fonts/OFL-Geist.txt); TTF converted from the WOFF2 vendored in vendor/barty-motion-graphics",
-    "Magnifito logo (assets/magnifito-logo.svg, from the Magnifito website): owned by Magnifito, the demo client; used with permission"
+    "Rubik from Google Fonts, SIL OFL 1.1. Includes fonts/OFL.txt. Source: https://github.com/google/fonts/tree/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/rubik",
+    "Original Wax Orbit concept, copy and graphic artwork created for this gallery."
   ]
 }

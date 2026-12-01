@@ -1,0 +1,23 @@
+{
+  "id": "a25-agency-afterimage",
+  "title": "What light leaves",
+  "type": "Narrated botanical contact print",
+  "skill": "magnifito-audio",
+  "engine": "motion",
+  "caption": "A fern is laid on sensitised paper, exposed and lifted. A rinse reveals its pale silhouette in Prussian blue. An off-screen voice guides the print, with all four lines captioned in the film.",
+  "prompt": "Make a presenter-free museum short about cyanotype contact printing. Draw a branching fern specimen, turn light into a visible exposure, and wash the paper to deep blue. Let the original narrator guide the action and use open captions for the silent gallery screen. End with the accessioned print.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/picture.mp4",
+    "ffmpeg -i work/picture.mp4 -i narration.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -shortest work/edition.mp4",
+    "ffmpeg -ss 12.9 -i work/edition.mp4 -frames:v 1 work/fern-proof.png"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 11.5,
+  "expect": {"width": 800, "height": 600, "duration_seconds": 13.25, "audio": true},
+  "credits": [
+    "Original illustration, script and motion for a fictional print archive.",
+    "Synthetic narrator generated for this edition with Kokoro-82M v1.0 (Apache-2.0), English voice bm_george. The committed WAV is the render input.",
+    "Geist by Vercel (SIL OFL 1.1)."
+  ],
+  "artifacts": [{"label": "Finished botanical proof (PNG)", "path": "work/fern-proof.png"}]
+}

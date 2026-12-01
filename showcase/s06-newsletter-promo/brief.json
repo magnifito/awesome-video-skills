@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "project_id": "showcase-s06-newsletter-promo",
-  "client_id": "magnifito",
+  "client_id": "mudlark",
   "workflow": "branded-promo",
-  "objective": "A promo card for the Magnifito newsletter, shown as a sample of the newsletter-promo recipe",
-  "audience": "Small and mid-sized businesses looking for a digital marketing partner",
+  "objective": "An intertidal journal opens its field notebook. Tide-line contours and an original bird stamp frame three serif headlines.",
+  "audience": "Nature-writing readers and coastal walkers",
   "language": "en",
   "duration_seconds": 6,
   "formats": [

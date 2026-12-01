@@ -1,1 +1,39 @@
-{"schema_version":"1.0.0","brand_id":"magnifito","name":"Magnifito","logos":{"primary":"assets/magnifito-logo.svg"},"colors":{"primary":"#7a584c","secondary":"#ae8c72","background":"#f0eadf","text_primary":"#2e201a","accent":"#d5c299"},"fonts":[{"family":"Geist","weight":"800","rights_evidence":"OFL-1.1 (Geist, vendored with the Barty-Bart/motion-graphics engine)","supports_cyrillic":false}],"type_scale":{"h1":96,"h2":56,"body":30,"caption":18},"motion_preferences":{"tempo":"punchy","camera_style":"subtle_drift","border_radius":36,"glassmorphism":false},"prohibited_treatments":["hard cuts inside a clip","unverified claims"]}
+{
+  "schema_version": "1.0.0",
+  "brand_id": "salt-kite",
+  "name": "Salt Kite Sailworks",
+  "logos": {
+    "primary": "assets/client-mark.svg"
+  },
+  "colors": {
+    "primary": "#bce3f7",
+    "secondary": "#1b6787",
+    "background": "#073449",
+    "text_primary": "#f7f5de",
+    "accent": "#ff785a"
+  },
+  "fonts": [
+    {
+      "family": "Geist",
+      "weight": "600",
+      "rights_evidence": "OFL-1.1 (Geist, vendored with the Barty-Bart/motion-graphics engine)",
+      "supports_cyrillic": false
+    }
+  ],
+  "type_scale": {
+    "h1": 96,
+    "h2": 56,
+    "body": 30,
+    "caption": 18
+  },
+  "motion_preferences": {
+    "tempo": "energetic",
+    "camera_style": "subtle_drift",
+    "border_radius": 36,
+    "glassmorphism": false
+  },
+  "prohibited_treatments": [
+    "Flashing frames",
+    "Unapproved client claims"
+  ]
+}

@@ -1,1 +1,23 @@
-{"schema_version":"1.0.0","plan_revision":"rev-showcase-s15-1","renderer":"motion","timing_authority":"template","scenes":[{"scene_id":"scene-01","factual_purpose":"Show an illustrative lead curve using approved, claim-linked numbers","duration_seconds":5,"duration_frames":150,"copy_text":"Leads per month (illustrative) | Before Magnifito: 18 | After three months: 41 | After six months: 67","claims_refs":["claim-leads-before","claim-leads-month-3","claim-leads-month-6"],"asset_refs":[],"visual_recipe":"motion-bars-chart","audio_events":[]}]}
+{
+  "schema_version": "1.0.0",
+  "plan_revision": "rev-showcase-s15-2",
+  "renderer": "motion",
+  "timing_authority": "template",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "factual_purpose": "Explain the composition of a fictional one-metre core with a measured specimen and counts.",
+      "duration_seconds": 5,
+      "duration_frames": 150,
+      "copy_text": "Share of the core | Silt: 15% | Sand: 35% | Clay: 50%",
+      "claims_refs": [
+        "silt-depth",
+        "sand-depth",
+        "clay-depth"
+      ],
+      "asset_refs": [],
+      "visual_recipe": "motion-bars-chart",
+      "audio_events": []
+    }
+  ]
+}

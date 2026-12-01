@@ -2,14 +2,33 @@
   "schema_version": "1.0.0",
   "assets": [
     {
-      "asset_id": "magnifito-logo",
-      "content_hash": "sha256-showcase-magnifito-logo-v2",
-      "local_path": "assets/magnifito-logo.svg",
-      "source": "Magnifito logo (menu-logo.svg from the Magnifito website, cropped copy from showcase/06-motion-graphics), owned by Magnifito, the demo client; used with permission",
-      "rights_evidence": "Magnifito-Owned-Asset",
+      "asset_id": "studio-mark",
+      "content_hash": "sha256-2f9a3eb2d605e3136d3f1c50983f01ca2fc9333bd637250b74ce662bd6aa9916",
+      "local_path": "assets/mark.svg",
+      "source": "Original geometric insignia for the fictional Undertow Pictures brief.",
+      "rights_evidence": "Original repository artwork released under Apache-2.0",
       "consent_obtained": true,
       "permitted": {
-        "client": "magnifito",
+        "client": "undertow",
+        "channels": [
+          "all"
+        ],
+        "territories": [
+          "worldwide"
+        ]
+      },
+      "attribution_required": false,
+      "status": "approved"
+    },
+    {
+      "asset_id": "edge-print",
+      "content_hash": "sha256-662289c89436a29c58e69084571f0cfc1563ac3bb0167a18c08919f68bb0c7fd",
+      "local_path": "assets/edge-print.svg",
+      "source": "Original edge illustration for this edition.",
+      "rights_evidence": "Original repository artwork released under Apache-2.0",
+      "consent_obtained": true,
+      "permitted": {
+        "client": "undertow",
         "channels": [
           "all"
         ],

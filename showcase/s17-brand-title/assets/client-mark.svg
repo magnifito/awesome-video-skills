@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="135" viewBox="0 0 360 135">
+  <g fill="none" stroke="#fff2dd" stroke-width="9">
+    <path d="M45 88Q180 -40 315 88"/>
+    <path d="M119 88Q180 24 241 88"/>
+  </g>
+  <circle cx="180" cy="92" r="14" fill="#f3bd71"/>
+</svg>

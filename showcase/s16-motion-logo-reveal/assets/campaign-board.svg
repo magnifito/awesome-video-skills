@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#073449"/>
+  <text x="67" y="100" font-family="Geist" font-size="57" fill="#f3f5df" font-weight="570" letter-spacing="7">SAILWORKS</text>
+  <text x="1520" y="100" font-family="Geist" font-size="43" fill="#a4d5e0" font-weight="600">LOFT  /  04</text>
+  <path d="M73 164h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 204h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 244h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 284h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 324h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 364h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 404h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 444h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 484h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 524h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 564h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 604h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 644h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 684h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 724h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 764h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 804h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 844h26" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 884h59" stroke="#78b8cf" stroke-width="3"/>
+  <path d="M73 924h26" stroke="#78b8cf" stroke-width="3"/>
+  <g fill="none" stroke="#8ccce0" stroke-width="2">
+    <path d="M1671 762L1731 225L1874 779Z"/>
+    <path d="M1685 640Q1774 607 1841 652M1696 540Q1768 518 1813 551M1706 449Q1751 439 1792 458M1718 349Q1750 343 1766 356"/>
+  </g>
+  <text x="68" y="1000" font-family="Geist" font-size="44" fill="#f3f5df" font-weight="500">Spinnaker studies</text>
+  <text x="1410" y="1000" font-family="Geist" font-size="37" fill="#ff785a" font-weight="650">SAIL PLAN   A&#x2014;04</text>
+</svg>
