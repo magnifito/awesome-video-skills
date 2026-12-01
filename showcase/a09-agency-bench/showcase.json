@@ -1,0 +1,24 @@
+{
+  "id": "a09-agency-bench",
+  "title": "On the bench",
+  "type": "Assembly diagram",
+  "skill": "magnifito-broll",
+  "engine": "motion",
+  "caption": "An axonometric seat, two legs and a stretcher draw together into a stool. A silent assembly insert for a furniture catalogue.",
+  "prompt": "Explode a simple timber stool vertically. Keep the feet aligned and assemble the stretcher, legs and top in order.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

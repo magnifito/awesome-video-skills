@@ -1,0 +1,31 @@
+{
+  "id": "a08-agency-bindery",
+  "title": "The bindery",
+  "type": "Book cover loop",
+  "skill": "magnifito-brand",
+  "engine": "motion",
+  "caption": "A single ribbon travels around a woven jacket. The cover is already composed on frame one, ready for a bookstore display loop.",
+  "prompt": "Illustrate a midnight-blue book jacket with a looping copper ribbon. Keep all lettering fixed and join the ribbon at the loop boundary.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4",
+    "ffmpeg -i work/edition.mp4 -filter_complex \"fps=15,scale=360:-2,split[a][b];[a]palettegen[p];[b][p]paletteuse\" -loop 0 work/jacket.gif"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 600,
+    "height": 720,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ],
+  "artifacts": [
+    {
+      "label": "Looping book jacket (GIF)",
+      "path": "work/jacket.gif"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "a12-agency-changelog",
+  "title": "Friday release",
+  "type": "Product changelog",
+  "skill": "magnifito-product-demo",
+  "engine": "motion",
+  "caption": "A release note becomes a working visual diff. A cursor selects two fictional files and the interface confirms the batch action.",
+  "prompt": "Show one release note, one interaction and one visible result. Keep the two filenames readable during the batch-selection demo.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 720,
+    "height": 540,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

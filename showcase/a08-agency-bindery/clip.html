@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>The bindery</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:600px;height:720px"><svg viewBox="0 0 600 720" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="720" fill="#172735"/><defs><pattern id="cloth" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6M0 0V6" stroke="#68828c" opacity=".29"/></pattern></defs><rect width="600" height="720" fill="url(#cloth)"/><rect x="30" y="25" width="540" height="670" fill="none" stroke="#cc9c71" stroke-width="2"/>
+<g fill="#e2bb8d" text-anchor="middle"><text x="300" y="90" font-size="20" letter-spacing="5">CLOTH EDITIONS</text><text x="300" y="216" font-size="79" font-weight="310">The Bindery</text><text x="300" y="630" font-size="23" letter-spacing="3">A STUDY IN THREAD</text></g>
+<path id="cord" d="M300 268C510 268 490 536 300 488S77 310 216 300S498 442 374 506S89 405 300 268Z" fill="none" stroke="#c59366" stroke-width="9"/><use href="#cord" id="thread" stroke-dasharray="30 900" style="stroke:#fff"/>
+</svg></main>
+<script>
+window.DURATION = 5;
+const cord=document.querySelector('#cord');
+const thread=document.querySelector('#thread');
+const length=cord.getTotalLength();
+// Duplicate the curve so the highlight can carry its own contrasting stroke.
+const shine=cord.cloneNode();
+shine.removeAttribute('id'); shine.setAttribute('stroke','#ffe0af');
+shine.setAttribute('stroke-dasharray','44 '+(length-44));
+thread.replaceWith(shine);
+window.seek=t=>{ shine.style.strokeDashoffset=-length*t/window.DURATION; };
+</script><script src="../agency/ready.js"></script></html>

@@ -1,0 +1,24 @@
+{
+  "id": "a11-agency-pixel",
+  "title": "One more seed",
+  "type": "Playable-world teaser",
+  "skill": "magnifito-promo",
+  "engine": "motion",
+  "caption": "A tiny garden changes one tile at a time as a pixel character crosses the field. A teaser for a fictional gardening game.",
+  "prompt": "Draw an original low-resolution garden. Let the gardener plant three seeds in sequence and end on the blooming row.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 640,
+    "height": 480,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

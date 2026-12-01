@@ -1,0 +1,24 @@
+{
+  "id": "a13-agency-room",
+  "title": "A room at noon",
+  "type": "Architectural light study",
+  "skill": "magnifito-storyboard",
+  "engine": "motion",
+  "caption": "A hard-edged window shadow sweeps across a terracotta interior. A material and light study for an architect’s project page.",
+  "prompt": "Hold a single interior perspective. Rake a window-shaped shaft of light across the floor in silence. Label the light as illustrative.",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 2.8,
+  "expect": {
+    "width": 800,
+    "height": 480,
+    "duration_seconds": 5,
+    "audio": false
+  },
+  "credits": [
+    "Geist by Vercel (SIL OFL 1.1).",
+    "Original artwork for this fictional agency brief."
+  ]
+}

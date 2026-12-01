@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off"><meta charset="utf-8"><title>Contact sheet / Apollo 11</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<main id="stage" style="width:720px;height:540px"><svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg">
+<rect width="720" height="540" fill="#141619"/><defs><clipPath id="window"><rect x="22" y="18" width="449" height="504"/></clipPath></defs>
+<g clip-path="url(#window)"><image id="photo" href="bootprint.jpg" x="22" y="18" width="449" height="504" preserveAspectRatio="xMidYMid slice"/></g>
+<g fill="#f8f2e8"><text x="490" y="61" font-size="19">FIELD ARCHIVE</text><text x="487" y="197" font-size="54" font-weight="680">Apollo</text><text x="483" y="308" font-size="121" font-weight="300">11</text><path d="M490 348H692" stroke="#dc623e"/>
+<text x="490" y="389" font-size="23">Bootprint study</text><text x="490" y="463" font-size="17">NASA photograph</text><text x="490" y="491" font-size="18">AS11-40-5877</text></g>
+</svg></main>
+<script>
+window.DURATION = 5;
+window.seek = t => {
+  const u = Math.min(1,t/3.7);
+  const scale = 1+.85*(1-u*u*(3-2*u));
+  document.querySelector('#photo').setAttribute('transform','translate(247 270) scale('+scale+') translate(-247 -270)');
+};
+</script><script src="../agency/ready.js"></script></html>

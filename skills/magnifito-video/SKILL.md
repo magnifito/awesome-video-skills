@@ -60,6 +60,8 @@ Also decide the mode (pitch, explain or story): what success looks like for the 
 
 ## CLI Coordination Surface
 
+For an open agency brief, use [Agency asset directions](reference/agency-assets.md) to choose a deliverable, its owner skill, and a way to judge the result.
+
 ```bash
 mgvideo doctor                # Verify worker dependencies and tools
 mgvideo catalog               # Inspect available capabilities and baseline locks
