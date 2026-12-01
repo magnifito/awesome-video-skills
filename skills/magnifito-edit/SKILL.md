@@ -22,6 +22,10 @@ Editing alters presentation times. Word timestamps from the original transcript 
 
 Notes about order, cuts or colour: `reference/moves.md` (recut, regrade).
 
+## HDR source footage
+
+For an SDR delivery, use `mgvideo inspect <clip>` to check the source transfer function. For tagged HLG or PQ footage, make a working copy with `mgvideo sdr raw/clip.mov --out work/clip-sdr.mp4` before grading or combining it with SDR material. This uses FFmpeg 8 or newer to map reference white to SDR white. Check highlights on the converted copy. If the transfer is unknown, confirm the camera settings before deciding how to interpret it.
+
 ## Pacing Rules
 
 - **Silence Removal**: Truncate pauses longer than 600ms down to 150-250ms for punchy pacing.

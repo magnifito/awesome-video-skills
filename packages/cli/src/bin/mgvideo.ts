@@ -55,6 +55,7 @@ import { BlurBackgroundEngine } from '../../../media/src/blur_bg.js';
 import { runQualityGate } from '../commands/gate.js';
 import { FrameRateConverter } from '../../../media/src/framerate.js';
 import { DeinterlaceEngine } from '../../../media/src/deinterlace.js';
+import { HdrConverter, classifyTransfer } from '../../../media/src/hdr.js';
 import { AudioEqualizerEngine } from '../../../media/src/equalizer.js';
 import { MontageGenerator } from '../../../media/src/montage.js';
 import { MaskEngine, parseMaskBox } from '../../../media/src/mask.js';
@@ -682,7 +683,7 @@ program
     try {
       const targetFile = path.resolve(process.cwd(), filePath);
       const probe = await inspectMedia(targetFile);
-      const loudness = await measureAudioLoudness(targetFile);
+      const loudness = probe.audio_codec ? await measureAudioLoudness(targetFile) : undefined;
       const color = await ColorSpaceConfigurator.inspectColorMetadata(targetFile);
 
       console.log(`\n🔍 Media Inspection: ${path.basename(targetFile)}`);
@@ -693,8 +694,10 @@ program
       console.log(` • Framerate       : ${probe.fps} fps`);
       console.log(` • Duration        : ${probe.duration_seconds.toFixed(3)}s`);
       console.log(` • Alpha Channel   : ${probe.has_alpha ? 'Yes (Transparent)' : 'No (Opaque)'}`);
-      console.log(` • Audio Loudness  : ${loudness.lufs} LUFS (True Peak: ${loudness.true_peak_db} dBTP)`);
+      console.log(` • Audio Loudness  : ${loudness ? `${loudness.lufs} LUFS (True Peak: ${loudness.true_peak_db} dBTP)` : 'No audio stream'}`);
       console.log(` • Rec.709 Color   : ${color.is_rec709_compliant ? 'Compliant ✅' : 'Non-compliant ⚠️'}`);
+      const range = probe.video_codec ? classifyTransfer(color.color_transfer, color.color_primaries) : undefined;
+      if (range) console.log(` • Dynamic Range   : ${range.hdr ? `HDR (${range.kind.toUpperCase()}) ⚠️ run \`mgvideo sdr\` for an SDR delivery` : range.kind.toUpperCase()}`);
       console.log('--------------------------------------------------------------------------------\n');
     } catch (err) {
       console.error('Inspect command failed:', err);
@@ -1319,6 +1322,27 @@ program
       console.log(`Output: ${res.outputPath}\n`);
     } catch (err) {
       console.error('Deinterlace failed:', err);
+      process.exit(1);
+    }
+  });
+
+// mgvideo sdr <video>
+program
+  .command('sdr <video>')
+  .description('Tone-map HDR footage (HLG or PQ) to SDR BT.709 at the BT.2408 reference white')
+  .option('-o, --out <path>', 'Custom output video path')
+  .option('--crf <n>', 'x264 CRF for the SDR copy', '18')
+  .action((video, opts) => {
+    try {
+      const fullVideo = path.resolve(process.cwd(), video);
+      const res = HdrConverter.toSdr(fullVideo, {
+        outputPath: opts.out ? path.resolve(process.cwd(), opts.out) : undefined,
+        crf: Number(opts.crf)
+      });
+      console.log(`\n🌗 HDR (${res.source.kind.toUpperCase()}) converted to SDR BT.709`);
+      console.log(`Output: ${res.outputPath}\n`);
+    } catch (err) {
+      console.error('SDR conversion failed:', err);
       process.exit(1);
     }
   });

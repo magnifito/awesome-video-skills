@@ -43,7 +43,7 @@ As established in the Magnifito Super Video Blueprint (2 November 2026), all ups
 
 ### 7. Official Remotion Skills
 - **Repository**: `remotion-dev/skills`
-- **Audited Commit**: `30d4553ecd46fbc5212fd0ff006ae43af522158b`
+- **Observed Commit**: `10b5cd071dbddba63e0cf14f651a0dea529eae53` (reference only)
 - **License**: Remotion Company License / Remotion Commercial Terms
 - **Notice**: Remotion engine terms require explicit licensing evaluation based on whether client receives rendered MP4 vs source project.
 
