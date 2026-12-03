@@ -16,6 +16,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import type { Browser, Page } from 'playwright-core';
 import { findChrome, runFfmpeg, CHROME_CANDIDATES } from '../../media/src/proc.js';
+import { isOffline } from '../../media/src/offline.js';
 
 /** Sub-frames per output frame (upstream K). */
 export const SUBFRAMES = 4;
@@ -118,7 +119,7 @@ function determinismScript(seed: number): string {
   Math.random = rand;
   const RealDate = Date;
   function FixedDate(...args) {
-    if (!new.target) return new RealDate(EPOCH + nowMs).toString();
+    if (!new.target) return new RealDate(EPOCH + nowMs).toUTCString();
     return args.length === 0 ? new RealDate(EPOCH + nowMs) : new RealDate(...args);
   }
   FixedDate.prototype = RealDate.prototype;
@@ -143,6 +144,16 @@ export async function openClip(browser: Browser, htmlPath: string, seed = RANDOM
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') warnings.push(`console error: ${m.text()}`); });
   page.on('requestfailed', r => warnings.push(`failed to load ${r.url().slice(0, 200)}: ${r.failure()?.errorText ?? 'unknown error'}`));
+  if (isOffline()) {
+    await page.route('**/*', route => {
+      const url = route.request().url();
+      if (url.startsWith('file:') || url.startsWith('data:') || url.startsWith('blob:')) {
+        return route.continue();
+      }
+      warnings.push(`blocked offline network request: ${url.slice(0, 200)}`);
+      return route.abort('blockedbyclient');
+    });
+  }
   await page.addInitScript(determinismScript(seed));
   await page.goto(pathToFileURL(path.resolve(htmlPath)).href + '?render');
   // Page-side code is passed as source strings: the toolkit compiles without the DOM lib.
@@ -304,6 +315,7 @@ export async function renderClip(htmlPath: string, outputPath: string, options: 
       });
       // If ffmpeg dies, stop feeding it instead of waiting forever for 'drain'.
       ff.stdin.on('error', () => {});
+      let captureThrew = false;
       try {
         for (let f = 0; f < N && st.code === null; f++) {
           for (let k = 0; k < K && st.code === null; k++) {
@@ -315,9 +327,13 @@ export async function renderClip(htmlPath: string, outputPath: string, options: 
           options.onFrame?.(f + 1, N);
           if (clip.errors.length) break;
         }
+      } catch (err) {
+        captureThrew = true;
+        throw err;
       } finally {
         ff.stdin.end();
         await closed;
+        if (captureThrew) fs.rmSync(outputPath, { force: true });
       }
       const fail = (msg: string): never => {
         fs.rmSync(outputPath, { force: true });

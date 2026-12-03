@@ -35,7 +35,13 @@ const relPath = (label: string) =>
 /** Frame rate written as a number (30) or a rational string ("30000/1001"). */
 export const BrollFpsSchema = z.union([
   z.number().positive().max(240),
-  z.string().regex(/^\d+(?:\.\d+)?(?:\/\d+)?$/, 'fps must be a number or a rational such as "30000/1001"')
+  z.string()
+    .regex(/^\d+(?:\.\d+)?(?:\/\d+)?$/, 'fps must be a number or a rational such as "30000/1001"')
+    .refine(v => {
+      const [n, d] = v.split('/').map(Number);
+      const fps = d === undefined ? n : n / d;
+      return Number.isFinite(fps) && fps > 0 && fps <= 240;
+    }, 'fps must be greater than 0 and at most 240')
 ]);
 
 /** Parses a plan or ffprobe frame rate ("30000/1001", "25", 24) to a number. */

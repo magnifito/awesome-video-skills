@@ -196,6 +196,21 @@
       "execution_model": "static-svg-card-slideshow-ffmpeg"
     },
     {
+      "id": "motion",
+      "name": "Motion Engine Adapter (Chrome Sub-frame Capture)",
+      "tier": "primary",
+      "status": "active",
+      "supported_formats": [
+        "mp4",
+        "webm",
+        "prores_mov"
+      ],
+      "transparency_supported": true,
+      "audio_muxing": true,
+      "preview_supported": false,
+      "execution_model": "playwright-chrome-subframe-tmix-ffmpeg"
+    },
+    {
       "id": "remotion",
       "name": "Isolated Remotion Adapter Profile",
       "tier": "alternative",

@@ -11,7 +11,11 @@ export class PolicyChecker {
   /**
    * Verify all assets in the project manifest have approved rights.
    */
-  static checkAssets(manifest: AssetManifest, client: string): PolicyViolation[] {
+  static checkAssets(
+    manifest: AssetManifest,
+    client: string,
+    context?: { channel?: string; territory?: string }
+  ): PolicyViolation[] {
     const violations: PolicyViolation[] = [];
 
     for (const asset of manifest.assets) {
@@ -20,6 +24,15 @@ export class PolicyChecker {
           code: 'ASSET_STATUS_INVALID',
           category: 'rights',
           message: `Asset '${asset.asset_id}' has status '${asset.status}' (must be 'approved'). Evidence: ${asset.rights_evidence}`,
+          item_id: asset.asset_id
+        });
+      }
+
+      if (asset.consent_obtained !== true) {
+        violations.push({
+          code: 'ASSET_CONSENT_MISSING',
+          category: 'rights',
+          message: `Asset '${asset.asset_id}' does not have consent_obtained: true`,
           item_id: asset.asset_id
         });
       }
@@ -53,6 +66,32 @@ export class PolicyChecker {
           item_id: asset.asset_id
         });
       }
+
+      if (context?.channel) {
+        const channels = asset.permitted.channels.map(c => c.toLowerCase());
+        const wanted = context.channel.toLowerCase();
+        if (!channels.includes('all') && !channels.includes(wanted)) {
+          violations.push({
+            code: 'ASSET_CHANNEL_MISMATCH',
+            category: 'rights',
+            message: `Asset '${asset.asset_id}' is not permitted for channel '${context.channel}' (permitted: ${asset.permitted.channels.join(', ')})`,
+            item_id: asset.asset_id
+          });
+        }
+      }
+
+      if (context?.territory) {
+        const territories = asset.permitted.territories.map(t => t.toLowerCase());
+        const wanted = context.territory.toLowerCase();
+        if (!territories.includes('all') && !territories.includes('worldwide') && !territories.includes(wanted)) {
+          violations.push({
+            code: 'ASSET_TERRITORY_MISMATCH',
+            category: 'rights',
+            message: `Asset '${asset.asset_id}' is not permitted in territory '${context.territory}' (permitted: ${asset.permitted.territories.join(', ')})`,
+            item_id: asset.asset_id
+          });
+        }
+      }
     }
 
     return violations;
@@ -60,7 +99,8 @@ export class PolicyChecker {
 
   /**
    * Check budget constraints:
-   * A zero external-media budget prevents paid media-provider calls and fallbacks.
+   * A zero external-media budget prevents paid media-provider calls and fallbacks,
+   * and any positive budget cannot be exceeded.
    */
   static checkExternalMediaBudget(brief: ProjectBrief, attemptedCallCost: number): PolicyViolation[] {
     const violations: PolicyViolation[] = [];
@@ -69,6 +109,12 @@ export class PolicyChecker {
         code: 'MEDIA_BUDGET_ZERO_VIOLATION',
         category: 'budget',
         message: `Attempted external paid media call costing $${attemptedCallCost}, but media_budget_usd is 0.00`
+      });
+    } else if (attemptedCallCost > brief.budgets.media_budget_usd) {
+      violations.push({
+        code: 'MEDIA_BUDGET_EXCEEDED',
+        category: 'budget',
+        message: `Attempted external paid media call costing $${attemptedCallCost}, exceeding media_budget_usd of $${brief.budgets.media_budget_usd.toFixed(2)}`
       });
     }
     return violations;

@@ -345,6 +345,18 @@ export type RenderRequest = z.infer<typeof RenderRequestSchema>;
  * "Compute the render cache key from canonical render-request inputs only;
  * exclude run_id, operational timestamps, outputs, and review state."
  */
+function canonicalizeValue(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonicalizeValue);
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const k of Object.keys(value as Record<string, unknown>).sort()) {
+      out[k] = canonicalizeValue((value as Record<string, unknown>)[k]);
+    }
+    return out;
+  }
+  return value;
+}
+
 export function computeCanonicalRenderHash(
   toolkitVersion: string,
   approvedSourceLock: string,
@@ -356,11 +368,8 @@ export function computeCanonicalRenderHash(
     toolkitVersion,
     approvedSourceLock,
     adapter,
-    inputHashes: Object.keys(inputHashes).sort().reduce((acc, k) => {
-      acc[k] = (inputHashes as Record<string, unknown>)[k];
-      return acc;
-    }, {} as Record<string, unknown>),
-    settings
+    inputHashes: canonicalizeValue(inputHashes),
+    settings: canonicalizeValue(settings)
   };
   return crypto.createHash('sha256').update(JSON.stringify(canonicalPayload)).digest('hex');
 }

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DeliverableArchiver } from './archiver.js';
 import { safeJoin } from './proc.js';
-import type { AssetManifest, AssetManifestItem } from '../../contracts/src/index.js';
+import { AssetManifestSchema, type AssetManifest, type AssetManifestItem } from '../../contracts/src/index.js';
 
 export interface AssetAuditResult {
   asset_id: string;
@@ -37,23 +37,26 @@ export class AssetAuditor {
     } else {
       if (!fs.existsSync(manifestPath)) {
         return {
-          valid: true,
+          valid: false,
           total_assets: 0,
           verified_assets: 0,
-          errors: [],
+          errors: [`Missing asset manifest: ${manifestPath}`],
           results: []
         };
       }
+      let raw: unknown;
       try {
-        loadedManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+        raw = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
       } catch (err) {
         const msg = `Invalid manifest.json: ${(err as Error).message}`;
         return { valid: false, total_assets: 0, verified_assets: 0, errors: [msg], results: [] };
       }
-      if (!loadedManifest || !Array.isArray(loadedManifest.assets)) {
-        const msg = 'Invalid manifest.json: missing "assets" array';
+      const parsed = AssetManifestSchema.safeParse(raw);
+      if (!parsed.success) {
+        const msg = `Invalid manifest.json schema: ${parsed.error.issues.map(i => `${i.path.join('.') || 'root'}: ${i.message}`).join('; ')}`;
         return { valid: false, total_assets: 0, verified_assets: 0, errors: [msg], results: [] };
       }
+      loadedManifest = parsed.data;
     }
 
     const results: AssetAuditResult[] = [];

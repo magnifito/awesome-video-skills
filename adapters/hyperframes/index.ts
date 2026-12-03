@@ -7,7 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { scenePlanFps } from '../../packages/contracts/src/index.js';
 import type { RenderSettings, TextManifest } from '../../packages/contracts/src/index.js';
-import { rasterizeSvg, rasterizeSvgAsync, concatListLine, safeCssColor, safeJoin } from '../../packages/media/src/proc.js';
+import { rasterizeSvg, rasterizeSvgAsync, concatListLine, safeCssColor, safeId, safeJoin, sha256File } from '../../packages/media/src/proc.js';
 import type {
   VideoRendererAdapter,
   AdapterCapabilities,
@@ -464,8 +464,9 @@ export class HyperFramesAdapter implements VideoRendererAdapter {
       logs.push(`[HyperFrames] Note: scene plan is authored at ${planFps}fps; encoding at requested ${fps}fps.`);
     }
 
+    const safeRunId = safeId(runId, 'runId');
     const audioIn = ['-f', 'lavfi', '-i', `anullsrc=r=${settings.audio_sample_rate}:cl=stereo`];
-    const finalOutputPath = path.join(outputDir, `final_output_${runId}.${fileExt}`);
+    const finalOutputPath = path.join(outputDir, `final_output_${safeRunId}.${fileExt}`);
     const textManifestPath = path.join(outputDir, 'text-manifest.json');
     const renderFontEnv = await this.fontEnv(context, outputDir);
 
@@ -548,15 +549,15 @@ export class HyperFramesAdapter implements VideoRendererAdapter {
     // 5. Measure output and calculate hash
     const probe = await inspectMedia(finalOutputPath);
     const loudness = await measureAudioLoudness(finalOutputPath);
-    const fileBuffer = await fs.readFile(finalOutputPath);
-    const outputHash = crypto.createHash('sha256').update(fileBuffer).digest('hex');
+    const stat = await fs.stat(finalOutputPath);
+    const outputHash = await sha256File(finalOutputPath);
 
     logs.push(`[HyperFrames] Measured duration: ${probe.duration_seconds}s, FPS: ${probe.fps}, Hash: ${outputHash.slice(0, 16)}...`);
 
     return {
       outputPath: finalOutputPath,
       format: settings.format,
-      fileSizeBytes: fileBuffer.length,
+      fileSizeBytes: stat.size,
       outputHash,
       measurements: {
         ...probe,

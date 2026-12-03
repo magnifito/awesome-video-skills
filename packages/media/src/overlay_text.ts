@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { escapeXml } from './proc.js';
 
 /**
  * Conservative width estimate for a single line of sans-serif text, in pixels. Uppercase and
@@ -50,7 +51,7 @@ export function fontFileEnv(fontFile: string, workDir: string): { env: NodeJS.Pr
   const conf = path.join(workDir, 'fonts.conf');
   fs.writeFileSync(
     conf,
-    `<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig>\n${includes}\n  <dir>${fontDir}</dir>\n  <cachedir>${path.join(os.tmpdir(), 'mgvideo-fontcache')}</cachedir>\n</fontconfig>\n`,
+    `<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig>\n${includes}\n  <dir>${escapeXml(fontDir)}</dir>\n  <cachedir>${escapeXml(path.join(os.tmpdir(), 'mgvideo-fontcache'))}</cachedir>\n</fontconfig>\n`,
   );
 
   let family: string | undefined;

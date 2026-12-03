@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import type { Browser } from 'playwright-core';
 import { scenePlanFps } from '../../packages/contracts/src/index.js';
-import { concatListLine, safeCssColor } from '../../packages/media/src/proc.js';
+import { concatListLine, safeCssColor, safeId, sha256File } from '../../packages/media/src/proc.js';
 import { inspectMedia, measureAudioLoudness, type MediaProbeResult } from '../../packages/media/src/inspector.js';
 import { buildClipHtml, loadBrandFonts, vendorPaths, MOTION_UPSTREAM } from '../../packages/motion/src/engine.js';
 import { launchBrowser, motionAvailability, renderClip, renderFrame, type MotionCodec } from '../../packages/motion/src/capture.js';
@@ -158,7 +158,8 @@ export class MotionAdapter implements VideoRendererAdapter {
     const codec: MotionCodec = settings.format === 'mov_prores' ? 'prores' : settings.format === 'webm' ? 'vp9' : 'h264';
     const ext = settings.format === 'mov_prores' ? 'mov' : settings.format === 'webm' ? 'webm' : 'mp4';
     const segments = pages.map((_, i) => path.join(outputDir, `segment_${i}.${ext}`));
-    const finalOutputPath = path.join(outputDir, `final_output_${runId}.${ext}`);
+    const safeRunId = safeId(runId, 'runId');
+    const finalOutputPath = path.join(outputDir, `final_output_${safeRunId}.${ext}`);
     const concatListPath = path.join(outputDir, 'concat_list.txt');
     const totalSeconds = context.scenePlan.scenes.reduce((a, s) => a + s.duration_seconds, 0);
 
@@ -206,14 +207,14 @@ export class MotionAdapter implements VideoRendererAdapter {
 
     const probe = await inspectMedia(finalOutputPath);
     const loudness = await measureAudioLoudness(finalOutputPath);
-    const fileBuffer = await fs.readFile(finalOutputPath);
-    const outputHash = crypto.createHash('sha256').update(fileBuffer).digest('hex');
+    const stat = await fs.stat(finalOutputPath);
+    const outputHash = await sha256File(finalOutputPath);
     logs.push(`[Motion] Measured duration: ${probe.duration_seconds}s, FPS: ${probe.fps}, Hash: ${outputHash.slice(0, 16)}...`);
 
     return {
       outputPath: finalOutputPath,
       format: settings.format,
-      fileSizeBytes: fileBuffer.length,
+      fileSizeBytes: stat.size,
       outputHash,
       measurements: {
         ...probe,

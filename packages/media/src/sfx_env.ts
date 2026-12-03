@@ -163,6 +163,7 @@ export function setupSfxEnv(opts: SetupSfxOptions = {}): SetupSfxResult {
     }
     log('Existing venv failed its import check; rebuilding.');
   }
+  assertOnline('pip install for mgvideo setup sfx', env);
   const base = findSfxBasePython(opts.python, env);
   const venvDir = status.venvDir;
   if (fs.existsSync(venvDir)) fs.rmSync(venvDir, { recursive: true, force: true });
@@ -170,7 +171,6 @@ export function setupSfxEnv(opts: SetupSfxOptions = {}): SetupSfxResult {
   log(`Using ${base.bin} (Python ${base.version}).`);
   run(base.bin, ['-m', 'venv', venvDir], log);
   const py = venvPython(venvDir);
-  assertOnline('pip install for mgvideo setup sfx');
   run(py, ['-m', 'pip', 'install', '--disable-pip-version-check', '--upgrade', 'pip'], log);
   run(py, ['-m', 'pip', 'install', '--disable-pip-version-check', '--only-binary=:all:', ...SFX_REQUIREMENTS], log);
   run(py, ['-c', 'import librosa, soundfile, numpy, scipy'], log);

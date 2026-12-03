@@ -38,6 +38,7 @@ for (const id of ids) {
     if (readmeOnly) continue;
 
     fs.rmSync(path.join(dir, 'work'), { recursive: true, force: true });
+    fs.rmSync(path.join(dir, 'runs'), { recursive: true, force: true });
     fs.mkdirSync(path.join(dir, 'work'), { recursive: true });
     for (const cmd of meta.commands) {
       console.log(`    $ ${cmd}`);
@@ -54,6 +55,7 @@ for (const id of ids) {
       '-vf', `scale=${width}:${height}:flags=lanczos,format=yuv420p`,
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-profile:v', 'high',
       '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+      '-map_metadata', '-1', '-bitexact',
       ...audioArgs, '-movflags', '+faststart', mp4,
     ]);
     execFileSync('ffmpeg', [

@@ -49,6 +49,11 @@ jobs:
       - name: TypeScript Build
         run: npm run build
 
+      - name: Registry & Skill Packaging Gate
+        run: |
+          npm run registry:check
+          npm run package:skills
+
       - name: Run Diagnostics
         run: npx tsx packages/cli/src/bin/mgvideo.ts doctor
 

@@ -153,13 +153,13 @@ export class TitleBurner {
       }
     }
 
-    const svgContent = this.generateTitleSvg(w, h, svgOptions);
     const tag = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
     const svgPath = path.join(parentDir, `tmp-title-${tag}.svg`);
     const pngPath = path.join(parentDir, `tmp-title-${tag}.png`);
-    fs.writeFileSync(svgPath, svgContent, 'utf8');
 
     try {
+      const svgContent = this.generateTitleSvg(w, h, svgOptions);
+      fs.writeFileSync(svgPath, svgContent, 'utf8');
       rasterizeSvg(svgPath, pngPath, w, h, fontEnv);
       runFfmpeg([
         '-i', videoPath,
