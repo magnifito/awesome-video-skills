@@ -2,6 +2,11 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import { runUpstreamPropose } from '../../packages/cli/src/commands/upstream.js';
 import { classifyFileChange, ClassifiedFileChange } from './diff_classifier.js';
+import { sanitizeUntrusted } from './sync_report.js';
+
+function sanitizeTableCellPath(rawPath: string): string {
+  return sanitizeUntrusted(rawPath, 240).replace(/\|/g, '\\|');
+}
 
 export interface CandidatePrPayload {
   title: string;
@@ -42,7 +47,7 @@ export class CandidatePrGenerator {
       '| File Path | Change Category | Required Evidence | Default Disposition |',
       '| :--- | :--- | :--- | :--- |',
       ...classifications.map(
-        c => `| \`${c.path}\` | **${c.category}** | ${c.required_evidence} | ${c.default_disposition} |`
+        c => `| \`${sanitizeTableCellPath(c.path)}\` | **${c.category}** | ${c.required_evidence} | ${c.default_disposition} |`
       ),
       '',
       '### Qualification Checklist',

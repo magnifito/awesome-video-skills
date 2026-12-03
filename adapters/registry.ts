@@ -21,7 +21,7 @@ export function getRenderAdapter(engine: EngineId): VideoRendererAdapter {
     case 'remotion': {
       const adapter = new RemotionProfileAdapter();
       if (!adapter.renderable) {
-        throw new Error("Engine 'remotion' is a profile-only adapter and cannot render. Set brief.engine to 'hyperframes' or 'html'.");
+        throw new Error("Engine 'remotion' is a profile-only adapter and cannot render. Set brief.engine to 'hyperframes', 'html', or 'motion'.");
       }
       return adapter;
     }

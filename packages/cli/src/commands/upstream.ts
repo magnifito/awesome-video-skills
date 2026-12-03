@@ -156,6 +156,7 @@ export async function runUpstreamRollback(
   }
 
   lock.approved_baselines[sourceId] = {
+    ...currentBaseline,
     approved_commit: target,
     license: currentBaseline.license,
     approved_date: entry.approved_date ?? new Date().toISOString(),
@@ -172,9 +173,24 @@ export async function runUpstreamRollback(
 
   await fs.writeFile(approvedLockPath(workspaceRoot), JSON.stringify(lock, null, 2) + '\n', 'utf-8');
 
+  const upstreamsPath = path.join(workspaceRoot, 'registry', 'upstreams.json');
+  try {
+    const upstreamsRaw = await fs.readFile(upstreamsPath, 'utf-8');
+    const upstreams = JSON.parse(upstreamsRaw) as {
+      repositories: Array<{ id: string; approved_commit?: string | null }>;
+    };
+    const repo = upstreams.repositories?.find(r => r.id === sourceId);
+    if (repo) {
+      repo.approved_commit = target;
+      await fs.writeFile(upstreamsPath, JSON.stringify(upstreams, null, 2) + '\n', 'utf-8');
+    }
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
+  }
+
   return {
     source_id: sourceId,
     rolled_back_to: target,
-    status: 'Updated approved.lock.json baseline to a previously approved commit'
+    status: 'Updated approved.lock.json and upstreams.json baseline to a previously approved commit'
   };
 }

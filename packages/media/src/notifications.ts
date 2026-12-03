@@ -1,4 +1,42 @@
+import dns from 'node:dns/promises';
+import net from 'node:net';
 import { assertOnline } from './offline.js';
+
+function isBlockedIp(ip: string): boolean {
+  const normalized = ip.toLowerCase().replace(/^::ffff:/, '');
+  if (net.isIPv4(normalized)) {
+    const parts = normalized.split('.').map(Number);
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return true;
+    const [a, b] = parts;
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    return false;
+  }
+  if (net.isIPv6(normalized)) {
+    return (
+      normalized === '::' ||
+      normalized === '::1' ||
+      normalized.startsWith('fc') ||
+      normalized.startsWith('fd') ||
+      normalized.startsWith('fe8') ||
+      normalized.startsWith('fe9') ||
+      normalized.startsWith('fea') ||
+      normalized.startsWith('feb')
+    );
+  }
+  return false;
+}
+
+function isBlockedHostname(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+  if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) {
+    return true;
+  }
+  return isBlockedIp(host);
+}
 
 export type PipelineEventType =
   | 'render.started'
@@ -109,7 +147,17 @@ export class NotificationDispatcher {
     if (url.protocol !== 'https:') {
       throw new Error(`Webhook URL must use https: ${url.origin}`);
     }
+    if (isBlockedHostname(url.hostname)) {
+      throw new Error(`Webhook URL targets a blocked private/loopback host: ${url.hostname}`);
+    }
     assertOnline(`webhook to ${url.origin}`);
+    const bareHost = url.hostname.replace(/^\[|\]$/g, '');
+    if (!net.isIP(bareHost)) {
+      const records = await dns.lookup(bareHost, { all: true }).catch(() => []);
+      if (records.some(r => isBlockedIp(r.address))) {
+        throw new Error(`Webhook URL resolves to a blocked private/loopback IP: ${url.hostname}`);
+      }
+    }
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

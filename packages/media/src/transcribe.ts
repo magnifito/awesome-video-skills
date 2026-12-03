@@ -12,7 +12,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { TranscriptSchema, type Transcript } from '../../contracts/src/index.js';
-import { runTool } from './proc.js';
+import { runTool, sha256FileSync } from './proc.js';
 import { mgvideoCacheDir, venvPython } from './separate.js';
 
 export const TRANSCRIBE_PINS = ['faster-whisper==1.2.1', 'ctranslate2==4.9.0'];
@@ -74,6 +74,7 @@ export function setupTranscribe(opts: { force?: boolean; log?: (msg: string) => 
   if (!opts.force && existing && JSON.stringify(existing.pins) === JSON.stringify(TRANSCRIBE_PINS)) {
     return { status: 'exists', venvDir, marker: existing };
   }
+  assertOnline('pip install for mgvideo setup transcribe');
   if (opts.force) fs.rmSync(venvDir, { recursive: true, force: true });
   const vpy = venvPython(venvDir);
   if (!fs.existsSync(vpy)) {
@@ -83,7 +84,6 @@ export function setupTranscribe(opts: { force?: boolean; log?: (msg: string) => 
     runTool(py.bin, ['-m', 'venv', venvDir]);
   }
   log(`Installing ${TRANSCRIBE_PINS.join(' ')}`);
-  assertOnline('pip install for mgvideo setup transcribe');
   const pip = spawnSync(vpy, ['-m', 'pip', 'install', '--disable-pip-version-check', '--progress-bar', 'off', ...TRANSCRIBE_PINS], { stdio: 'inherit' });
   if (pip.error) throw new Error(`pip failed to start: ${pip.error.message}`);
   if (pip.status !== 0) throw new Error(`pip install failed with exit code ${pip.status}`);
@@ -130,7 +130,7 @@ export function transcribe(media: string, opts: TranscribeOptions = {}): Transcr
   try {
     const wav = path.join(tmp, 'audio.wav');
     runTool('ffmpeg', ['-v', 'error', '-y', '-i', media, '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', wav]);
-    const args = [helperPath(), '--audio', wav, '--model', opts.model ?? DEFAULT_TRANSCRIBE_MODEL];
+    const args = ['-I', helperPath(), '--audio', wav, '--model', opts.model ?? DEFAULT_TRANSCRIBE_MODEL];
     if (opts.language) args.push('--language', opts.language);
     const res = spawnSync(venvPython(transcribeVenvDir()), args, {
       env: helperNetworkEnv(), encoding: 'utf8', stdio: ['ignore', 'pipe', opts.log ? 'pipe' : 'inherit'], maxBuffer: 256 * 1024 * 1024,
@@ -160,5 +160,5 @@ export function transcribe(media: string, opts: TranscribeOptions = {}): Transcr
 }
 
 function sha256File(file: string): string {
-  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  return sha256FileSync(file);
 }

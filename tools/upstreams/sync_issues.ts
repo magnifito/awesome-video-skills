@@ -182,7 +182,8 @@ async function main(): Promise<void> {
       delta = await fetchDelta(gh, u);
     } catch (err) {
       failed = true;
-      console.log(`::error title=Upstream lookup failed::${u.id}: ${(err as Error).message}`);
+      const safeErr = (err as Error).message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+      console.log(`::error title=Upstream lookup failed::${u.id}: ${safeErr}`);
       summary.push(`| ${u.id} | ${u.base_commit.slice(0, 12)} | - | - | lookup failed |`);
       continue;
     }

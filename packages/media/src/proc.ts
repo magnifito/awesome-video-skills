@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync, type ExecFileSyncOptions } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -164,16 +165,24 @@ export function escapeXml(text: string): string {
 
 /** Escapes a path for an ffmpeg concat demuxer list line: file '<path>'. */
 export function concatListLine(filePath: string): string {
-  return `file '${path.resolve(filePath).replace(/'/g, "'\\''")}'`;
+  const resolved = path.resolve(filePath);
+  if (/[\r\n]/.test(resolved)) {
+    throw new Error(`Concat path cannot contain newlines: ${JSON.stringify(filePath)}`);
+  }
+  return `file '${resolved.replace(/'/g, "'\\''")}'`;
 }
 
 /** Escapes a value for use inside an ffmpeg filter option (e.g. a file path in subtitles=). */
 export function escapeFilterValue(value: string): string {
+  if (/[\r\n]/.test(value)) {
+    throw new Error(`Filter value cannot contain newlines: ${JSON.stringify(value)}`);
+  }
   return value.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, "\\'").replace(/([[\],;])/g, '\\$1');
 }
 
 /**
- * Joins `segment` onto `baseDir` and throws if the result escapes `baseDir`.
+ * Joins `segment` onto `baseDir` and throws if the result escapes `baseDir`,
+ * including via symlinks on any existing ancestor.
  */
 export function safeJoin(baseDir: string, ...segments: string[]): string {
   const base = path.resolve(baseDir);
@@ -182,7 +191,53 @@ export function safeJoin(baseDir: string, ...segments: string[]): string {
   if (rel.startsWith('..') || path.isAbsolute(rel)) {
     throw new Error(`Path escapes base directory: ${segments.join('/')}`);
   }
+  if (fs.existsSync(base)) {
+    const realBase = fs.realpathSync(base);
+    let probe = target;
+    while (!fs.existsSync(probe)) {
+      const parent = path.dirname(probe);
+      if (parent === probe) break;
+      probe = parent;
+    }
+    if (fs.existsSync(probe)) {
+      const realProbe = fs.realpathSync(probe);
+      const realRel = path.relative(realBase, realProbe);
+      if (realRel.startsWith('..') || path.isAbsolute(realRel)) {
+        throw new Error(`Path escapes base directory via symlink: ${segments.join('/')}`);
+      }
+    }
+  }
   return target;
+}
+
+const HASH_CHUNK_BYTES = 1024 * 1024;
+
+/** Computes a file's SHA-256 hex digest using streaming 1 MiB reads (safe for >2 GiB media). */
+export async function sha256File(filePath: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const hash = crypto.createHash('sha256');
+    const stream = fs.createReadStream(filePath, { highWaterMark: HASH_CHUNK_BYTES });
+    stream.on('data', chunk => hash.update(chunk));
+    stream.on('error', reject);
+    stream.on('end', () => resolve(hash.digest('hex')));
+  });
+}
+
+/** Synchronous chunked SHA-256 hex digest (1 MiB buffer, safe for >2 GiB media). */
+export function sha256FileSync(filePath: string): string {
+  const hash = crypto.createHash('sha256');
+  const fd = fs.openSync(filePath, 'r');
+  try {
+    const buf = Buffer.allocUnsafe(HASH_CHUNK_BYTES);
+    for (;;) {
+      const bytesRead = fs.readSync(fd, buf, 0, buf.length, null);
+      if (bytesRead === 0) break;
+      hash.update(bytesRead === buf.length ? buf : buf.subarray(0, bytesRead));
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  return hash.digest('hex');
 }
 
 /** Validates a simple identifier (SKU, stem name, etc). */

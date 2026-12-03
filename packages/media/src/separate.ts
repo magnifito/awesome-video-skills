@@ -167,6 +167,7 @@ export function setupSeparate(opts: { force?: boolean; log?: (msg: string) => vo
     return { status: 'exists', venvDir, marker: existing };
   }
 
+  assertOnline('pip install for mgvideo setup separate');
   const py = findSeparatePython();
   const vpy = venvPython(venvDir);
   // Recreate on --force, or when an older venv was built with an interpreter the pins no longer support.
@@ -182,12 +183,11 @@ export function setupSeparate(opts: { force?: boolean; log?: (msg: string) => vo
     runTool(py.bin, ['-m', 'venv', venvDir]);
   }
   log(`Installing ${SEPARATE_PINS.join(' ')} (torch is large; this can take several minutes)`);
-  assertOnline('pip install for mgvideo setup separate');
   const pip = spawnSync(vpy, ['-m', 'pip', 'install', '--disable-pip-version-check', '--progress-bar', 'off', ...SEPARATE_PINS], { stdio: 'inherit' });
   if (pip.error) throw new Error(`pip failed to start: ${pip.error.message}`);
   if (pip.status !== 0) throw new Error(`pip install failed with exit code ${pip.status}`);
 
-  const scanOut = runTool(vpy, [separateHelperPath(), 'scan'], { env: helperEnv() });
+  const scanOut = runTool(vpy, ['-I', separateHelperPath(), 'scan'], { env: helperEnv() });
   const scan = JSON.parse(scanOut.trim().split('\n').pop() ?? '{}') as SeparateMarker['scan'] & { ok?: boolean; error?: string };
   if (scan.ok === false) throw new Error(`hardware scan failed: ${scan.error}`);
   const marker: SeparateMarker = {
@@ -458,38 +458,41 @@ export function separateVideo(opts: SeparateOptions): SeparateResult {
   fs.rmSync(framesDir, { recursive: true, force: true });
 
   log(`Extracting frames ${plan.start}..${plan.end} (${plan.frames} frames)`);
-  const work = extractFrames(plan, framesDir);
-  const sx = work.workWidth / plan.width;
-  const sy = work.workHeight / plan.height;
-
-  const args = [separateHelperPath(), 'run', '--frames', framesDir, '--masks', masksDir, '--start', String(plan.start), '--end', String(plan.end)];
-  for (const p of plan.points) args.push('--point', `${(p.x * sx).toFixed(2)},${(p.y * sy).toFixed(2)},${p.label}`);
-  if (opts.model) args.push('--model', SEPARATE_MODELS[opts.model]);
-  if (opts.chunk) args.push('--chunk', String(opts.chunk));
-
-  // stderr streams progress to the terminal; stdout carries the JSON summary.
-  const res = spawnSync(venvPython(separateVenvDir()), args, { env: helperEnv(), stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (res.error) throw new Error(`separation helper failed to start: ${res.error.message}`);
-  const lastLine = String(res.stdout).trim().split('\n').pop() ?? '';
-  let helper: Record<string, unknown>;
   try {
-    helper = JSON.parse(lastLine) as Record<string, unknown>;
-  } catch {
-    throw new Error(`separation helper exited ${res.status} without a JSON summary: ${String(res.stdout).slice(-500)}`);
-  }
-  if (res.status !== 0 || helper.ok !== true) throw new Error(`separation failed: ${String(helper.error ?? `exit ${res.status}`)}`);
+    const work = extractFrames(plan, framesDir);
+    const sx = work.workWidth / plan.width;
+    const sy = work.workHeight / plan.height;
 
-  const compose: ComposeInput = { video, masksDir, start: plan.start, end: plan.end, fps: plan.fps, width: plan.width, height: plan.height, hasAudio: plan.hasAudio };
-  log('Composing green-highlight preview');
-  const preview = buildGreenPreview(compose, path.join(outDir, 'preview.mp4'));
-  const cutouts: string[] = [];
-  for (const f of opts.formats ?? ['mov']) {
-    log(`Composing alpha cut-out (${f})`);
-    cutouts.push(buildAlphaCutout(compose, path.join(outDir, `cutout.${f}`), f));
-  }
-  if (!opts.keepFrames) fs.rmSync(framesDir, { recursive: true, force: true });
+    const args = ['-I', separateHelperPath(), 'run', '--frames', framesDir, '--masks', masksDir, '--start', String(plan.start), '--end', String(plan.end)];
+    for (const p of plan.points) args.push('--point', `${(p.x * sx).toFixed(2)},${(p.y * sy).toFixed(2)},${p.label}`);
+    if (opts.model) args.push('--model', SEPARATE_MODELS[opts.model]);
+    if (opts.chunk) args.push('--chunk', String(opts.chunk));
 
-  const summaryPath = path.join(outDir, 'separate.json');
-  fs.writeFileSync(summaryPath, JSON.stringify({ plan, helper, masksDir, preview, cutouts, attribution: 'Method ported from Barty-Bart/motion-graphics object-separation (MIT)' }, null, 2) + '\n');
-  return { plan, helper, masksDir, preview, cutouts, summaryPath };
+    // stderr streams progress to the terminal; stdout carries the JSON summary.
+    const res = spawnSync(venvPython(separateVenvDir()), args, { env: helperEnv(), stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    if (res.error) throw new Error(`separation helper failed to start: ${res.error.message}`);
+    const lastLine = String(res.stdout).trim().split('\n').pop() ?? '';
+    let helper: Record<string, unknown>;
+    try {
+      helper = JSON.parse(lastLine) as Record<string, unknown>;
+    } catch {
+      throw new Error(`separation helper exited ${res.status} without a JSON summary: ${String(res.stdout).slice(-500)}`);
+    }
+    if (res.status !== 0 || helper.ok !== true) throw new Error(`separation failed: ${String(helper.error ?? `exit ${res.status}`)}`);
+
+    const compose: ComposeInput = { video, masksDir, start: plan.start, end: plan.end, fps: plan.fps, width: plan.width, height: plan.height, hasAudio: plan.hasAudio };
+    log('Composing green-highlight preview');
+    const preview = buildGreenPreview(compose, path.join(outDir, 'preview.mp4'));
+    const cutouts: string[] = [];
+    for (const f of opts.formats ?? ['mov']) {
+      log(`Composing alpha cut-out (${f})`);
+      cutouts.push(buildAlphaCutout(compose, path.join(outDir, `cutout.${f}`), f));
+    }
+
+    const summaryPath = path.join(outDir, 'separate.json');
+    fs.writeFileSync(summaryPath, JSON.stringify({ plan, helper, masksDir, preview, cutouts, attribution: 'Method ported from Barty-Bart/motion-graphics object-separation (MIT)' }, null, 2) + '\n');
+    return { plan, helper, masksDir, preview, cutouts, summaryPath };
+  } finally {
+    if (!opts.keepFrames) fs.rmSync(framesDir, { recursive: true, force: true });
+  }
 }

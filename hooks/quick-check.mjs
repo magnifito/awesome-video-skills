@@ -39,12 +39,13 @@ const [cmd, ...pre] = (process.env.MGVIDEO_BIN || 'mgvideo').split(/\s+/).filter
 const run = spawnSync(cmd, [...pre, 'check', dir, '--quick'], { encoding: 'utf8', timeout: 100_000 });
 if (run.error) process.exit(0); // mgvideo missing or timed out: say nothing rather than guess.
 
-const out = `${run.stdout ?? ''}${run.status === 2 ? run.stderr ?? '' : ''}`.trim();
+const out = `${run.stdout ?? ''}${run.status !== 0 && !(run.stdout ?? '').trim() ? run.stderr ?? '' : run.status === 2 ? run.stderr ?? '' : ''}`.trim();
 if (!out) process.exit(0);
-const text = `${out.length > MAX_CHARS ? `${out.slice(0, MAX_CHARS)}\n…` : out}\nRun \`mgvideo check ${dir} --quick\` again after fixing.`;
+const text = `${out.length > MAX_CHARS ? `${out.slice(0, MAX_CHARS)}\n…` : out}\nRun \`mgvideo check ${JSON.stringify(dir)} --quick\` again after fixing.`;
+const summary = out.split(/\r?\n/, 1)[0].slice(0, 200);
 // A P0 or P1 failure (exit 1) or a check that could not run (exit 2) asks Claude to act;
 // P2 and P3 notes are passed along as context only.
 const result = run.status === 0
   ? { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } }
-  : { decision: 'block', reason: text, hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } };
+  : { decision: 'block', reason: summary, hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } };
 process.stdout.write(JSON.stringify(result));

@@ -65,7 +65,8 @@ if (process.argv[1]?.endsWith('remote_check.ts') || process.argv[1]?.endsWith('r
     const status = r.error ? `error: ${r.error}` : r.drift ? 'new commits' : 'up to date';
     if (r.error) {
       failed = true;
-      console.log(`::error title=Upstream lookup failed::${r.id}: ${r.error}`);
+      const safeErr = r.error.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+      console.log(`::error title=Upstream lookup failed::${r.id}: ${safeErr}`);
     } else if (r.drift) {
       console.log(`::warning title=Upstream drift::${r.id} HEAD ${r.remote_head} differs from observed ${r.observed_commit}`);
     }

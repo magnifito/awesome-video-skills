@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
-import crypto from 'node:crypto';
-import { ffmpegStderr, runTool } from './proc.js';
+import { ffmpegStderr, runTool, sha256File } from './proc.js';
 
 export interface VisualDiffResult {
   frameA: string;
@@ -38,12 +37,14 @@ export class VisualDiffComparator {
    * reflects pixels, not compressed file bytes. Frame B is scaled to frame A's size if they differ.
    */
   static async compareFrames(frameAPath: string, frameBPath: string): Promise<VisualDiffResult> {
-    const bufA = await fs.readFile(frameAPath);
-    const bufB = await fs.readFile(frameBPath);
-    const hashA = crypto.createHash('sha256').update(bufA).digest('hex');
-    const hashB = crypto.createHash('sha256').update(bufB).digest('hex');
+    const [hashA, hashB, statA, statB] = await Promise.all([
+      sha256File(frameAPath),
+      sha256File(frameBPath),
+      fs.stat(frameAPath),
+      fs.stat(frameBPath),
+    ]);
     const identical = hashA === hashB;
-    const sizeDelta = Math.abs(bufA.length - bufB.length);
+    const sizeDelta = Math.abs(statA.size - statB.size);
 
     let ssim = 1.0;
     let psnr: number | null = null;

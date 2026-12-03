@@ -8,6 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { safeJoin, sha256FileSync } from './proc.js';
 
 export const GenerationEntrySchema = z.object({
   key: z.string().regex(/^[0-9a-f]{64}$/),
@@ -41,7 +42,7 @@ export interface GenerationRequest {
 
 /** Same inputs, same key: parameters are sorted, so their order does not matter. */
 export function generationKey(req: GenerationRequest): string {
-  const params = Object.fromEntries(Object.entries(req.params ?? {}).sort(([a], [b]) => a.localeCompare(b)));
+  const params = Object.fromEntries(Object.entries(req.params ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
   const canon = JSON.stringify([req.kind, req.model, req.prompt, req.seed ?? null, params]);
   return crypto.createHash('sha256').update(canon).digest('hex');
 }
@@ -56,8 +57,6 @@ export function readLedger(projectDir: string): GenerationLedger {
   return GenerationLedgerSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));
 }
 
-const sha256File = (f: string) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-
 /**
  * The recorded output for this request, when its file still exists unchanged; null otherwise
  * (never generated, file gone, or file edited since).
@@ -66,21 +65,30 @@ export function findGeneration(projectDir: string, req: GenerationRequest): (Gen
   const key = generationKey(req);
   const hit = [...readLedger(projectDir).entries].reverse().find(e => e.key === key);
   if (!hit) return null;
-  const full = path.resolve(projectDir, hit.file);
-  if (!fs.existsSync(full) || sha256File(full) !== hit.file_hash) return null;
+  let full: string;
+  try {
+    full = safeJoin(projectDir, hit.file);
+  } catch {
+    return null;
+  }
+  if (!fs.existsSync(full) || sha256FileSync(full) !== hit.file_hash) return null;
   return { ...hit, path: full };
 }
 
 /** Records a finished generation. `file` must exist inside the project directory. */
 export function recordGeneration(projectDir: string, req: GenerationRequest, file: string, costCents: number): GenerationEntry {
-  const full = path.resolve(projectDir, file);
+  let full: string;
+  try {
+    full = safeJoin(projectDir, file);
+  } catch {
+    throw new Error(`Generated file must be inside the project: ${file}`);
+  }
   const rel = path.relative(path.resolve(projectDir), full);
-  if (rel.startsWith('..') || path.isAbsolute(rel)) throw new Error(`Generated file must be inside the project: ${file}`);
   if (!fs.existsSync(full)) throw new Error(`Generated file not found: ${file}`);
   if (!(costCents >= 0)) throw new Error(`Cost must be zero or more cents, got ${costCents}`);
   const entry = GenerationEntrySchema.parse({
     key: generationKey(req), kind: req.kind, model: req.model, prompt: req.prompt, seed: req.seed ?? null,
-    params: req.params ?? {}, file: rel.split(path.sep).join('/'), file_hash: sha256File(full), cost_cents: costCents,
+    params: req.params ?? {}, file: rel.split(path.sep).join('/'), file_hash: sha256FileSync(full), cost_cents: costCents,
     created_at: new Date().toISOString(),
   });
   const ledger = readLedger(projectDir);

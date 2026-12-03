@@ -50,10 +50,34 @@ export class SnapshotManager {
 
   /** Reads the pinned manifest hash for `<sourceId>/<commitSha>` from registry/approved.lock.json, if any. */
   private pinnedManifestHash(sourceId: string, commitSha: string): string | undefined {
+    const lock = this.readLock();
+    if (!lock) return undefined;
+    const key = `${sourceId}/${commitSha}`;
+    return lock.manifest_hashes?.[key] ?? lock.file_hashes?.[key];
+  }
+
+  private readLock(): {
+    approved_baselines?: Record<string, { approved_commit?: string; vendored_path?: string }>;
+    manifest_hashes?: Record<string, string>;
+    file_hashes?: Record<string, string>;
+  } | undefined {
     const lockPath = path.join(this.workspaceRoot, 'registry', 'approved.lock.json');
     if (!fs.existsSync(lockPath)) return undefined;
-    const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8')) as { file_hashes?: Record<string, string> };
-    return lock.file_hashes?.[`${sourceId}/${commitSha}`];
+    return JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+  }
+
+  /** Returns per-file hashes pinned in approved.lock.json for `vendor/<sourceId>/<commitSha>/`. */
+  private pinnedFileHashes(sourceId: string, commitSha: string): Map<string, string> {
+    const out = new Map<string, string>();
+    const lock = this.readLock();
+    if (!lock?.file_hashes) return out;
+    const prefix = `vendor/${sourceId}/${commitSha}/`;
+    for (const [k, v] of Object.entries(lock.file_hashes)) {
+      if (k.startsWith(prefix)) {
+        out.set(k.slice(prefix.length), v);
+      }
+    }
+    return out;
   }
 
   computeHash(content: Buffer | string): string {
@@ -134,10 +158,21 @@ export class SnapshotManager {
     }
 
     // The manifest sits next to the files it describes, so it must itself be anchored to a
-    // hash recorded outside the snapshot (argument or approved.lock.json).
+    // hash recorded outside the snapshot (argument, manifest_hashes, or per-file file_hashes in approved.lock.json).
     const pinned = expectedManifestSha256 ?? this.pinnedManifestHash(sourceId, commitSha);
+    const pinnedFiles = this.pinnedFileHashes(sourceId, commitSha);
+    const lockBaseline = this.readLock()?.approved_baselines?.[sourceId];
+    const isLockedVendoredSnapshot =
+      lockBaseline?.approved_commit === commitSha &&
+      lockBaseline?.vendored_path === `vendor/${sourceId}/${commitSha}`;
+
     if (pinned && this.computeHash(manifestRaw) !== pinned) {
       errors.push('Snapshot manifest hash does not match the pinned value in approved.lock.json');
+    }
+    if (isLockedVendoredSnapshot && !pinned && pinnedFiles.size === 0) {
+      errors.push(
+        `No pinned manifest or file hashes found in approved.lock.json for vendored snapshot ${sourceId}/${commitSha}`
+      );
     }
     if (manifest.source_id !== sourceId || manifest.commit_sha !== commitSha) {
       errors.push('Snapshot manifest source_id/commit_sha do not match the requested snapshot');
@@ -154,7 +189,8 @@ export class SnapshotManager {
         errors.push(`Manifest entry escapes snapshot directory: ${entry.path}`);
         continue;
       }
-      listed.add(path.relative(targetDir, fullPath).split(path.sep).join('/'));
+      const normalizedRel = path.relative(targetDir, fullPath).split(path.sep).join('/');
+      listed.add(normalizedRel);
       if (!fs.existsSync(fullPath)) {
         errors.push(`Missing vendored file: ${entry.path}`);
         continue;
@@ -165,8 +201,25 @@ export class SnapshotManager {
 
       if (actualHash !== entry.sha256) {
         errors.push(`Checksum mismatch for ${entry.path}: expected ${entry.sha256}, got ${actualHash}`);
+      } else if (pinnedFiles.size > 0) {
+        const lockHash = pinnedFiles.get(normalizedRel);
+        if (!lockHash) {
+          errors.push(`File in snapshot manifest is not pinned in approved.lock.json: ${normalizedRel}`);
+        } else if (actualHash !== lockHash) {
+          errors.push(`Lockfile checksum mismatch for ${normalizedRel}: expected ${lockHash}, got ${actualHash}`);
+        } else {
+          verified++;
+        }
       } else {
         verified++;
+      }
+    }
+
+    if (pinnedFiles.size > 0) {
+      for (const pinnedRel of pinnedFiles.keys()) {
+        if (!listed.has(pinnedRel)) {
+          errors.push(`Pinned file in approved.lock.json is missing from snapshot manifest: ${pinnedRel}`);
+        }
       }
     }
 
