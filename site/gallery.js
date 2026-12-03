@@ -17,7 +17,7 @@ function filterGallery() {
     let visible = 0;
     for (const { card, text } of entries[i]) {
       card.hidden = !words.every(word => text.includes(word)) || (selected && !selected.ids.includes(card.id));
-      if (card.hidden) card.querySelector('video').pause();
+      if (card.hidden) card.querySelector('video')?.pause();
       else visible++;
     }
     total += visible;
@@ -39,8 +39,8 @@ for (const [i, button] of buttons.entries()) {
     event.preventDefault();
     const { feature, description } = programmes[i];
     featuredProgramme = i;
-    programmeLink.textContent = 'Explore ' + programmes[i].ids.length + ' films ↓';
-    programmeLink.href = '?programme=' + programmes[i].slug + '#catalogue';
+    programmeLink.textContent = 'Open programme page (' + programmes[i].ids.length + ' films) →';
+    programmeLink.href = 'programmes/' + programmes[i].slug + '/';
     player.pause();
     player.poster = 'videos/' + feature.id + '.jpg';
     player.src = 'videos/' + feature.id + '.mp4';
@@ -48,38 +48,17 @@ for (const [i, button] of buttons.entries()) {
     document.getElementById('screen-title').textContent = feature.title;
     document.getElementById('screen-note').textContent = description;
     document.getElementById('screen-facts').textContent = feature.type + ' · ' + feature.duration + ' s';
-    document.getElementById('feature-link').href = '#' + feature.id;
+    document.getElementById('feature-link').href = 'films/' + feature.id + '/';
     buttons.forEach(other => other.setAttribute('aria-current', String(other === button)));
   });
 }
-programmeLink.href = '?programme=' + programmes[0].slug + '#catalogue';
+programmeLink.href = 'programmes/' + programmes[0].slug + '/';
 function updateProgrammeUrl() {
   const url = new URL(location.href);
   if (filter.value === '') url.searchParams.delete('programme');
   else url.searchParams.set('programme', programmes[Number(filter.value)].slug);
   if (url.href !== location.href) history.replaceState(null, '', url.href);
 }
-programmeLink.addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  filter.value = String(featuredProgramme);
-  query.value = '';
-  filterGallery();
-  updateProgrammeUrl();
-  location.hash = 'catalogue';
-  document.getElementById('catalogue').scrollIntoView();
-});
-function revealFilm(event) {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  filter.value = '';
-  query.value = '';
-  filterGallery();
-  updateProgrammeUrl();
-  if (event.currentTarget.id === 'feature-link') {
-    document.querySelector(event.currentTarget.hash + ' details').open = true;
-  }
-}
-document.querySelectorAll('.cover-link,#feature-link').forEach(link => link.addEventListener('click', revealFilm));
 query.addEventListener('input', filterGallery);
 filter.addEventListener('change', () => { filterGallery(); updateProgrammeUrl(); });
 reset.addEventListener('click', () => {
