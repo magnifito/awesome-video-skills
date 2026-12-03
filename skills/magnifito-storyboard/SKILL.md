@@ -43,7 +43,10 @@ Each clip opens from and closes on the same centred dot, so plan scenes back to 
    - `0.0s - 4.0s`: Hook & Context (state audience problem or question).
    - `4.0s - 10.0s`: Core Factual Advantage (reveal product feature, linked to `claim-1`).
    - `10.0s - 15.0s`: Call to Action & Proof (link to `claim-2`, trial action URL).
-2. **Claims Linkage**:
+2. **The 25–60 Second Multi-Act Explainer Formula**:
+   - Size the duration from word count (~2.3–2.7 words/s narrated, or 3–4 words/s muted-first) and structure into 4–5 acts: **Hook & Question** (10–15%) → **Context / Before State** (15–20%) → **Mechanism / Process** (35–45%, 2–4 varied beats) → **Proof / Payoff** (15–20%, linked to `claims.json`) → **Resolution & Next Step** (10–15%, clean audio fade).
+   - Alternate recipes and beat lengths so the film never reads like a uniform slideshow. For full scenario sizing, engine selection, and text-to-recipe mapping, use [`../magnifito-video/reference/explainer-decision-guide.md`](../magnifito-video/reference/explainer-decision-guide.md).
+3. **Claims Linkage**:
    - Every metric, discount, accreditation, or timeline in `copy_text` must explicitly cite a `claim_id`.
    - Modifying copy invalidates the scene plan and requires re-running validation.
 

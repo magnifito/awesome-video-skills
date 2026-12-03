@@ -1,6 +1,6 @@
 ---
 name: magnifito-video
-description: "Canonical router for Magnifito video production. Classifies project requests, checks prerequisites, routes to specialist skills, and coordinates lifecycle stages."
+description: "Canonical router for Magnifito video production. Classifies project requests, advises on explainer scenarios, duration, engine, audio, and visual recipes from any script or text, checks prerequisites, and routes to specialist skills."
 metadata:
   tested-against: "0.1.0"
 ---
@@ -44,6 +44,14 @@ When a user initiates video work, classify the request into one of five canonica
    - Multi-aspect ratios (16:9, 9:16, 1:1), Bulgarian/multilingual copy, SKU batches.
 
 Also decide the mode (pitch, explain or story): what success looks like for the viewer, and which guide applies. See `reference/modes.md`, which also holds the story guide. Review notes map to named moves and the skill that owns each: `reference/moves.md`.
+
+## Scenario & Text Advisory Mode
+
+When a producer shares an explainer scenario, script, article excerpt, or raw text and asks what to use (format, duration, engine, recipes, or audio approach):
+
+1. **Do not jump straight to a 6-second clip or render.** Follow [`reference/explainer-decision-guide.md`](reference/explainer-decision-guide.md) to size the word count, choose the scenario archetype (6–10 s vignette, 12–18 s launch promo, or 25–60 s multi-act explainer), pick the renderer (`motion`, `hyperframes`, `magnifito-product-demo`, or `magnifito-edit` + `magnifito-broll`), and select the audio/timing master (`speech`, `music`, or muted-first).
+2. **Return a Production Decision Card** mapping each line or section of the producer's text to an act, visual job, recipe, and sound cue, plus one contrasting alternative and the exact `mgvideo` command pipeline.
+3. **Wait for confirmation** on the chosen direction (and any missing `claims.json` evidence or assets) before running `mgvideo init` and building `scene-plan.json`.
 
 ## Deterministic Prerequisites & Guardrails
 
