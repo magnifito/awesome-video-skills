@@ -1,0 +1,53 @@
+{
+  "total_s": 70.71,
+  "acts": [
+    {
+      "id": "act1",
+      "act_start": 0.0,
+      "speech_start": 0.45,
+      "speech_end": 9.49,
+      "act_end": 10.07,
+      "text": "Ever notice how ordinary work suddenly feels painfully slow once you've been using AI? There's a simple reason why, and you've already felt it behind the wheel."
+    },
+    {
+      "id": "act2",
+      "act_start": 10.07,
+      "speech_start": 10.07,
+      "speech_end": 19.85,
+      "act_end": 20.39,
+      "text": "Picture merging onto a highway at a hundred and thirty kilometers an hour. At first, you feel every bit of that speed. The road rushes past, and it feels genuinely fast."
+    },
+    {
+      "id": "act3",
+      "act_start": 20.39,
+      "speech_start": 20.39,
+      "speech_end": 33.35,
+      "act_end": 33.97,
+      "text": "Keep driving at a hundred and thirty for twenty minutes, though, and your perception shifts. Nothing on the speedometer changed, yet a hundred and thirty stops feeling fast. It starts to look normal, almost like low speed again."
+    },
+    {
+      "id": "act4",
+      "act_start": 33.97,
+      "speech_start": 33.97,
+      "speech_end": 43.25,
+      "act_end": 43.91,
+      "text": "Now take the exit and drop back down to fifty. Even though fifty used to feel completely fine, it suddenly looks very, very slow \u2014 like you're barely moving."
+    },
+    {
+      "id": "act5",
+      "act_start": 43.91,
+      "speech_start": 43.91,
+      "speech_end": 57.12,
+      "act_end": 57.74,
+      "text": "Using AI does the exact same thing to your mind. At first, the speed feels electric \u2014 hours of work in minutes. Then, quietly, the whole experience normalizes. That speed just becomes your everyday baseline."
+    },
+    {
+      "id": "act6",
+      "act_start": 57.74,
+      "speech_start": 57.74,
+      "speech_end": 68.93,
+      "act_end": 70.71,
+      "text": "And that's why, the moment you hit a process that isn't sped up by AI, it doesn't just feel normal \u2014 it feels ancient and inefficient. The old world didn't slow down. Your baseline moved."
+    }
+  ]
+}

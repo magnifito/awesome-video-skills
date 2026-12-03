@@ -1,0 +1,23 @@
+{
+  "id": "a26-agency-baseline",
+  "title": "The 130 km/h baseline",
+  "type": "Narrated editorial essay",
+  "skill": "magnifito-storyboard",
+  "engine": "motion",
+  "caption": "A 71-second standalone editorial film using highway speed adaptation (130 km/h normalizing, then dropping to 50 km/h) as an allegory for why non-AI workflows suddenly feel ancient. Bespoke 24 fps Canvas animation with open captions, physics-driven sound design and studio narration.",
+  "prompt": "Make a standalone narrated editorial video explainer (no agency branding) using an allegory between driving on a highway and using AI. Open with a hook asking why normal work suddenly feels slow once you use AI, then move onto a 3D perspective night highway at 130 km/h: show perceived speed spiking, then normalizing while the speedometer stays locked at 130, then dropping to 50 km/h where the road crawls. Morph the highway into an AI task stream that normalizes, then hits a clunky manual non-AI step crawling at 50 km/h pace. End on: 'The old world didn't slow down. Your baseline moved.'",
+  "commands": [
+    "node ../agency/render.mjs clip.html work/picture.mp4",
+    "node make-soundscape.mjs work/soundscape.wav",
+    "ffmpeg -i work/picture.mp4 -i work/soundscape.wav -i narration.wav -filter_complex '[1:a]volume=0.38[bed];[2:a]aresample=48000,aformat=channel_layouts=stereo[vo];[bed][vo]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.0:LRA=11[a]' -map 0:v:0 -map '[a]' -c:v copy -c:a aac -b:a 192k -shortest work/edition.mp4"
+  ],
+  "output": "work/edition.mp4",
+  "poster_at": 15.2,
+  "expect": { "width": 1280, "height": 720, "duration_seconds": 70.71, "audio": true },
+  "synthetic_footage": false,
+  "credits": [
+    "Original standalone script, procedural Canvas illustration, and physics-driven soundscape.",
+    "Narration generated locally with Higgs Audio V3 (bosonai/higgs-audio-v3-tts-4b via mlx-audio) conditioned on the synthetic editorial narrator from a25-agency-afterimage (Kokoro-82M bm_george, Apache-2.0); committed WAV is the render input.",
+    "Geist and Geist Mono by Vercel (SIL OFL 1.1)."
+  ]
+}

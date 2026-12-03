@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="off">
+<meta charset="utf-8">
+<title>The 130 km/h Baseline</title>
+<link rel="stylesheet" href="../agency/edition.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0d12; overflow: hidden; }
+  #stage { width: 1280px; height: 720px; position: relative; background: #0a0d12; }
+  #film { display: block; width: 1280px; height: 720px; }
+</style>
+<main id="stage"><canvas id="film" width="1280" height="720" aria-label="Editorial motion essay comparing highway speed adaptation to AI workflows"></canvas></main>
+<script>
+const canvas = document.querySelector('#film');
+const ctx = canvas.getContext('2d');
+const W = 1280, H = 720;
+window.DURATION = 70.71;
+
+// Exact act boundaries from timings.json (locked to Higgs Audio V3 narration)
+const T1 = 10.07; // Act 1 -> Act 2 (Hook -> 130 km/h Merge)
+const T2 = 20.39; // Act 2 -> Act 3 (130 km/h -> Normalization)
+const T3 = 33.97; // Act 3 -> Act 4 (Normalization -> 50 km/h Exit)
+const T4 = 43.91; // Act 4 -> Act 5 (50 km/h -> AI Mirror)
+const T5 = 57.74; // Act 5 -> Act 6 (AI Baseline -> Non-AI Friction & Payoff)
+const T_END = 70.71;
+
+const CHAPTERS = [
+  [0, T1, '01 · THE QUESTION'],
+  [T1, T2, '02 · 130 KM/H'],
+  [T2, T3, '03 · NORMALIZATION'],
+  [T3, T4, '04 · 50 KM/H'],
+  [T4, T5, '05 · THE AI BASELINE'],
+  [T5, T_END, '06 · THE FRICTION'],
+];
+
+const CAPTIONS = [
+  [0.45, 5.2, "Ever notice how ordinary work suddenly feels painfully slow once you've been using AI?"],
+  [5.35, 9.55, "There's a simple reason why — and you've already felt it behind the wheel."],
+  [10.07, 14.5, "Picture merging onto a highway at 130 kilometers an hour."],
+  [14.65, 19.9, "At first, you feel every bit of that speed. The road rushes past, and it feels genuinely fast."],
+  [20.39, 25.4, "Keep driving at 130 for twenty minutes, though, and your perception shifts."],
+  [25.55, 29.8, "Nothing on the speedometer changed — yet 130 stops feeling fast."],
+  [29.95, 33.4, "It starts to look normal, almost like low speed again."],
+  [33.97, 38.0, "Now take the exit and drop back down to 50."],
+  [38.15, 43.3, "Even though 50 used to feel fine, it suddenly looks very, very slow — like you're barely moving."],
+  [43.91, 49.4, "Using AI does the exact same thing. At first, the speed feels electric — hours of work in minutes."],
+  [49.55, 57.2, "Then, quietly, the whole experience normalizes. That speed becomes your everyday baseline."],
+  [57.74, 64.5, "So when you hit a process untouched by AI, it feels ancient and inefficient."],
+  [64.65, 69.2, "The old world didn't slow down. Your baseline moved."],
+];
+
+const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+const smooth = u => { const c = clamp(u); return c * c * (3 - 2 * c); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const range = (t, a, b) => smooth((t - a) / (b - a));
+
+// Deterministic procedural film grain pattern
+const grain = document.createElement('canvas');
+grain.width = 160; grain.height = 160;
+const gctx = grain.getContext('2d');
+const gimg = gctx.createImageData(160, 160);
+let gseed = 1337;
+const grand = () => { gseed = (Math.imul(gseed, 1664525) + 1013904223) >>> 0; return gseed / 4294967296; };
+for (let i = 0; i < gimg.data.length; i += 4) {
+  const v = grand() > 0.5 ? 255 : 0;
+  gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v;
+  gimg.data[i + 3] = Math.floor(grand() * 14);
+}
+gctx.putImageData(gimg, 0, 0);
+const grainPattern = ctx.createPattern(grain, 'repeat');
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+// Integrate visual road distance analytically-ish via small fixed steps so speed changes never jump
+function roadDistanceAt(t) {
+  const dt = 0.05;
+  let dist = 0;
+  for (let s = 0; s < t; s += dt) {
+    const step = Math.min(dt, t - s);
+    let v = 0;
+    if (s >= T1 - 1.5 && s < T2) {
+      // Accelerating 50 -> 130 km/h
+      v = lerp(0.85, 2.55, range(s, T1, T1 + 4.0));
+    } else if (s >= T2 && s < T3) {
+      // Actual speed is STILL 130, visual perceived flow gently eases to show adaptation
+      v = lerp(2.55, 1.45, range(s, T2 + 1.0, T3 - 1.5));
+    } else if (s >= T3 && s < T4 + 1.0) {
+      // Drop to 50 km/h -> agonizing crawl!
+      v = lerp(1.45, 0.24, range(s, T3 + 0.3, T3 + 3.2));
+    }
+    dist += v * step;
+  }
+  return dist;
+}
+
+function drawBackground(warmth, cyanGlow) {
+  const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.5, W * 0.72);
+  bg.addColorStop(0, `rgb(${Math.round(lerp(18, 28, warmth))}, ${Math.round(lerp(23, 25, cyanGlow))}, ${Math.round(lerp(34, 42, cyanGlow))})`);
+  bg.addColorStop(1, '#080b10');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+}
+
+// --- ACT 1: THE HOOK (Sluggish loading bar that tilts into the highway) ---
+function drawAct1(t, alpha) {
+  if (alpha <= 0.001) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  const tilt = range(t, T1 - 1.6, T1);
+  // Subtle editorial headline
+  const titleA = range(t, 0.3, 1.3) * (1 - tilt);
+  ctx.save();
+  ctx.globalAlpha = alpha * titleA;
+  ctx.fillStyle = '#f3efe6';
+  ctx.font = '600 44px Geist, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Why does normal work suddenly feel so slow?', W / 2, 232);
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.52)';
+  ctx.font = '400 20px Geist Mono, monospace';
+  ctx.fillText('SPEED ADAPTATION · AN ALLEGORY', W / 2, 178);
+  ctx.restore();
+
+  // Sluggish progress bar: 14% -> 19% over 8 seconds, with agonizing stutter
+  const rawPct = 14 + Math.floor(t * 0.65) + (Math.sin(t * 1.4) > 0.7 ? 0.4 : 0);
+  const pct = clamp(rawPct, 14, 19);
+  const barW = 540, barH = 14;
+  const bx = (W - barW) / 2, by = 340;
+
+  ctx.save();
+  ctx.translate(W / 2, by + barH / 2);
+  // Morphing the flat bar into the highway center line as Act 1 ends
+  ctx.scale(lerp(1, 0.14, tilt), lerp(1, 22, tilt));
+  ctx.rotate(lerp(0, Math.PI / 2, tilt));
+
+  // Track
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.12)';
+  roundRect(-barW / 2, -barH / 2, barW, barH, 7);
+  ctx.fill();
+
+  // Slow amber fill
+  ctx.fillStyle = '#f59e0b';
+  roundRect(-barW / 2, -barH / 2, barW * (pct / 100), barH, 7);
+  ctx.fill();
+  ctx.restore();
+
+  // Status readout under bar
+  if (tilt < 0.8) {
+    ctx.save();
+    ctx.globalAlpha = alpha * (1 - tilt * 1.4);
+    ctx.fillStyle = 'rgba(243, 239, 230, 0.62)';
+    ctx.font = '500 18px Geist Mono, monospace';
+    ctx.textAlign = 'left';
+    const dots = '.'.repeat(1 + (Math.floor(t * 2) % 3));
+    ctx.fillText(`PROCESSING TASK${dots}`, bx, by + 48);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillText(`${Math.floor(pct)}%`, bx + barW, by + 48);
+
+    // Tiny slow spinner
+    const sx = W / 2, sy = by + 102;
+    ctx.strokeStyle = 'rgba(243, 239, 230, 0.16)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(sx, sy, 16, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(sx, sy, 16, t * 1.1, t * 1.1 + 1.4); ctx.stroke();
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+// --- ACTS 2, 3, 4: THE 3D PERSPECTIVE NIGHT HIGHWAY & SPEEDOMETER ---
+function drawHighway(t, alpha) {
+  if (alpha <= 0.001) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  // Compute physical state
+  const mergeU = range(t, T1, T1 + 4.0);
+  const normU = range(t, T2 + 1.0, T3 - 1.5);
+  const exitU = range(t, T3 + 0.2, T3 + 3.2);
+
+  const actualKmh = t < T3
+    ? lerp(50, 130, mergeU)
+    : lerp(130, 50, exitU);
+
+  // Perceived speed: spikes to 1.0 at 130 merge, adapts down to 0.34 during Act 3, crashes to 0.08 at 50 km/h
+  let perceived = lerp(0.38, 0.96, mergeU);
+  if (t >= T2) perceived = lerp(0.96, 0.34, normU);
+  if (t >= T3) perceived = lerp(0.34, 0.08, exitU);
+
+  // Subtle camera vibration during fast merge, completely calm after normalization
+  const vib = (t >= T1 && t < T3) ? (1 - normU) * mergeU * 1.8 : 0;
+  const camX = Math.sin(t * 27) * vib;
+  const camY = Math.cos(t * 34) * vib * 0.7;
+
+  // Horizon & curve (curves right on exit ramp in Act 4)
+  const curve = exitU * 165;
+  const horizonY = lerp(292, 278, normU);
+  const vpX = W * 0.5 + curve + camX;
+  const vpY = horizonY + camY;
+
+  // Sky horizon glow (warm amber during thrilling merge -> cool calm slate during normalization)
+  const sky = ctx.createLinearGradient(0, 0, 0, vpY + 30);
+  sky.addColorStop(0, '#070a10');
+  sky.addColorStop(1, `rgba(${Math.round(lerp(245, 56, normU))}, ${Math.round(lerp(158, 120, normU))}, ${Math.round(lerp(11, 180, normU))}, ${lerp(0.22, 0.11, normU)})`);
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, vpY + 30);
+
+  // Asphalt plane
+  const roadGrad = ctx.createLinearGradient(0, vpY, 0, H);
+  roadGrad.addColorStop(0, '#101520');
+  roadGrad.addColorStop(1, '#090c12');
+  ctx.fillStyle = roadGrad;
+  ctx.fillRect(0, vpY, W, H - vpY);
+
+  // Road trapezoid & shoulder edges
+  const roadHalfBottom = 560;
+  const roadHalfTop = 26;
+  ctx.fillStyle = '#121824';
+  ctx.beginPath();
+  ctx.moveTo(vpX - roadHalfTop, vpY);
+  ctx.lineTo(vpX + roadHalfTop, vpY);
+  ctx.lineTo(W / 2 + roadHalfBottom + camX, H);
+  ctx.lineTo(W / 2 - roadHalfBottom + camX, H);
+  ctx.closePath();
+  ctx.fill();
+
+  // Outer glowing edge lines
+  ctx.strokeStyle = `rgba(243, 239, 230, ${lerp(0.55, 0.28, normU)})`;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(vpX - roadHalfTop, vpY); ctx.lineTo(W / 2 - roadHalfBottom + camX, H);
+  ctx.moveTo(vpX + roadHalfTop, vpY); ctx.lineTo(W / 2 + roadHalfBottom + camX, H);
+  ctx.stroke();
+
+  // Rushing perspective dashes & roadside light poles
+  const dist = roadDistanceAt(t);
+  const N_DASH = 14;
+  for (let i = 0; i < N_DASH; i++) {
+    // z in (0..1), 0 = horizon, 1 = bottom of screen
+    const zLinear = ((i / N_DASH) + (dist % 1)) % 1;
+    const z0 = Math.pow(zLinear, 2.35);
+    const z1 = Math.pow(Math.min(1, zLinear + 0.042), 2.35);
+    if (z0 < 0.008) continue;
+
+    const y0 = lerp(vpY, H, z0);
+    const y1 = lerp(vpY, H, z1);
+    const cx0 = lerp(vpX, W / 2 + camX, z0);
+    const cx1 = lerp(vpX, W / 2 + camX, z1);
+
+    // Center dashed line
+    const dashW0 = lerp(2, 16, z0);
+    const dashW1 = lerp(2, 16, z1);
+    ctx.fillStyle = `rgba(245, 198, 92, ${clamp(z0 * 1.4, 0.08, 0.92)})`;
+    ctx.beginPath();
+    ctx.moveTo(cx0 - dashW0 / 2, y0);
+    ctx.lineTo(cx0 + dashW0 / 2, y0);
+    ctx.lineTo(cx1 + dashW1 / 2, y1);
+    ctx.lineTo(cx1 - dashW1 / 2, y1);
+    ctx.closePath();
+    ctx.fill();
+
+    // Roadside light poles (every other dash)
+    if (i % 2 === 0) {
+      for (const side of [-1, 1]) {
+        const edgeX = cx0 + side * lerp(roadHalfTop + 10, roadHalfBottom + 70, z0);
+        const poleH = lerp(14, 210, z0);
+        const poleAlpha = clamp(z0 * 1.2, 0.05, 0.72);
+        ctx.strokeStyle = `rgba(180, 196, 220, ${poleAlpha * 0.45})`;
+        ctx.lineWidth = lerp(1, 5, z0);
+        ctx.beginPath();
+        ctx.moveTo(edgeX, y0);
+        ctx.lineTo(edgeX, y0 - poleH);
+        ctx.stroke();
+
+        // Warm sodium lamp glow
+        const lampR = lerp(2, 22, z0);
+        const lg = ctx.createRadialGradient(edgeX, y0 - poleH, 0, edgeX, y0 - poleH, lampR * 2.4);
+        lg.addColorStop(0, `rgba(255, 210, 120, ${poleAlpha})`);
+        lg.addColorStop(1, 'rgba(255, 210, 120, 0)');
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.arc(edgeX, y0 - poleH, lampR * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // Subtle peripheral speed streaks during Act 2 merge (fade away as brain normalizes in Act 3!)
+  const streakIntensity = mergeU * (1 - normU * 0.92) * (1 - exitU);
+  if (streakIntensity > 0.02) {
+    ctx.save();
+    for (let k = 0; k < 20; k++) {
+      const ang = (k / 20) * Math.PI * 2 + 0.15;
+      const p = ((dist * 1.7 + k * 0.37) % 1);
+      const r0 = lerp(180, 620, p * p);
+      const r1 = r0 + lerp(25, 130, p) * streakIntensity;
+      ctx.strokeStyle = `rgba(245, 180, 80, ${streakIntensity * (1 - p) * 0.28})`;
+      ctx.lineWidth = lerp(1, 2.5, p);
+      ctx.beginPath();
+      ctx.moveTo(vpX + Math.cos(ang) * r0, vpY + Math.sin(ang) * r0 * 0.6);
+      ctx.lineTo(vpX + Math.cos(ang) * r1, vpY + Math.sin(ang) * r1 * 0.6);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Overhead EXIT 50 highway gantry sign in Act 4
+  if (t >= T3 - 0.5 && t <= T3 + 5.2) {
+    const signP = clamp((t - (T3 - 0.2)) / 3.4);
+    const sz = Math.pow(signP, 2.2);
+    if (sz > 0.02 && sz < 1.15) {
+      const sy = lerp(vpY - 22, -90, sz);
+      const sw = lerp(60, 440, sz);
+      const sh = lerp(22, 130, sz);
+      const sx = lerp(vpX, W * 0.52, sz) - sw / 2;
+      ctx.save();
+      ctx.globalAlpha = alpha * clamp(sz * 4, 0, 1) * clamp((1.1 - sz) * 4, 0, 1);
+      ctx.fillStyle = '#14532d';
+      ctx.strokeStyle = '#f3efe6';
+      ctx.lineWidth = Math.max(1.5, sz * 4);
+      roundRect(sx, sy, sw, sh, Math.max(4, sz * 12));
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f3efe6';
+      ctx.font = `700 ${Math.round(lerp(11, 52, sz))}px Geist, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('EXIT ↗  50', sx + sw / 2, sy + sh / 2);
+      ctx.restore();
+    }
+  }
+
+  // --- HUD INSTRUMENT 1: ACTUAL vs PERCEIVED SPEED (Top-Left) ---
+  const hudX = 56, hudY = 92;
+  ctx.save();
+  ctx.fillStyle = 'rgba(12, 16, 24, 0.78)';
+  ctx.strokeStyle = 'rgba(243, 239, 230, 0.14)';
+  ctx.lineWidth = 1.5;
+  roundRect(hudX, hudY, 332, 128, 16);
+  ctx.fill(); ctx.stroke();
+
+  // Actual bar
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.58)';
+  ctx.font = '500 13px Geist Mono, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('ACTUAL SPEED', hudX + 20, hudY + 28);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#f3efe6';
+  ctx.fillText(`${Math.round(actualKmh)} km/h`, hudX + 312, hudY + 28);
+
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.12)';
+  roundRect(hudX + 20, hudY + 38, 292, 10, 5); ctx.fill();
+  ctx.fillStyle = '#f3efe6';
+  roundRect(hudX + 20, hudY + 38, 292 * (actualKmh / 150), 10, 5); ctx.fill();
+
+  // Perceived bar
+  const percLabel = perceived > 0.72 ? 'FAST' : perceived > 0.22 ? 'NORMAL' : 'CRAWLING';
+  const percColor = perceived > 0.72 ? '#f59e0b' : perceived > 0.22 ? '#38bdf8' : '#fb7185';
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.58)';
+  ctx.textAlign = 'left';
+  ctx.fillText('PERCEIVED SPEED', hudX + 20, hudY + 82);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = percColor;
+  ctx.fillText(percLabel, hudX + 312, hudY + 82);
+
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.12)';
+  roundRect(hudX + 20, hudY + 92, 292, 10, 5); ctx.fill();
+  ctx.fillStyle = percColor;
+  roundRect(hudX + 20, hudY + 92, Math.max(14, 292 * perceived), 10, 5); ctx.fill();
+  ctx.restore();
+
+  // Elapsed timer badge in Act 3 ("20 MINUTES LATER")
+  if (t >= T2 && t < T3 + 0.5) {
+    const mins = Math.round(lerp(1, 20, range(t, T2 + 0.5, T3 - 2.0)));
+    const badgeA = range(t, T2, T2 + 0.8) * (1 - range(t, T3 - 0.5, T3 + 0.4));
+    ctx.save();
+    ctx.globalAlpha = alpha * badgeA;
+    ctx.fillStyle = 'rgba(12, 16, 24, 0.78)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1.5;
+    roundRect(hudX, hudY + 142, 230, 42, 12);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '500 15px Geist Mono, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`HIGHWAY TIME · ${String(mins).padStart(2, '0')} MIN`, hudX + 18, hudY + 168);
+    ctx.restore();
+  }
+
+  // --- HUD INSTRUMENT 2: CIRCULAR SPEEDOMETER DIAL (Lower-Right) ---
+  const dx = W - 185, dy = H - 205, dr = 104;
+  ctx.save();
+  // Dial backing
+  ctx.fillStyle = 'rgba(10, 14, 22, 0.86)';
+  ctx.strokeStyle = 'rgba(243, 239, 230, 0.16)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(dx, dy, dr + 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  const aStart = Math.PI * 0.78, aEnd = Math.PI * 2.22;
+  // Base arc
+  ctx.strokeStyle = 'rgba(243, 239, 230, 0.14)';
+  ctx.lineWidth = 10;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(dx, dy, dr - 8, aStart, aEnd); ctx.stroke();
+
+  // Active speed arc
+  const spdFrac = clamp(actualKmh / 160);
+  const aCur = lerp(aStart, aEnd, spdFrac);
+  const dialPulse = (t >= T3 + 4.5 && t <= T4) ? 0.5 + 0.5 * Math.sin((t - T3) * 7) : 0;
+  ctx.strokeStyle = actualKmh > 90 ? (t >= T2 ? '#38bdf8' : '#f59e0b') : '#fb7185';
+  ctx.lineWidth = 10 + dialPulse * 3;
+  ctx.beginPath(); ctx.arc(dx, dy, dr - 8, aStart, aCur); ctx.stroke();
+
+  // Tick marks
+  for (let km = 0; km <= 160; km += 20) {
+    const a = lerp(aStart, aEnd, km / 160);
+    ctx.strokeStyle = km === 50 || km === 130 ? 'rgba(243, 239, 230, 0.8)' : 'rgba(243, 239, 230, 0.25)';
+    ctx.lineWidth = km === 50 || km === 130 ? 2.5 : 1.5;
+    ctx.beginPath();
+    ctx.moveTo(dx + Math.cos(a) * (dr - 22), dy + Math.sin(a) * (dr - 22));
+    ctx.lineTo(dx + Math.cos(a) * (dr - 15), dy + Math.sin(a) * (dr - 15));
+    ctx.stroke();
+  }
+
+  // Needle
+  ctx.strokeStyle = '#f3efe6';
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(dx, dy);
+  ctx.lineTo(dx + Math.cos(aCur) * (dr - 28), dy + Math.sin(aCur) * (dr - 28));
+  ctx.stroke();
+  ctx.fillStyle = '#f3efe6';
+  ctx.beginPath(); ctx.arc(dx, dy, 6, 0, Math.PI * 2); ctx.fill();
+
+  // Digital km/h readout
+  ctx.fillStyle = '#f3efe6';
+  ctx.font = '700 42px Geist, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`${Math.round(actualKmh)}`, dx, dy + 46);
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.55)';
+  ctx.font = '500 13px Geist Mono, monospace';
+  ctx.fillText('KM/H', dx, dy + 66);
+  ctx.restore();
+
+  ctx.restore();
+}
+
+// --- ACTS 5 & 6: AI WORKFLOW STREAM -> MANUAL FRICTION -> PAYOFF ---
+const AI_TASKS = [
+  'DRAFT PROPOSAL', 'SYNTHESIZE NOTES', 'WRITE TESTS', 'TRANSLATE COPY',
+  'ANALYZE DATA', 'REFACTOR MODULE', 'GENERATE BRIEF', 'REVIEW CONTRACT',
+];
+
+function drawAiAndPayoff(t, alpha) {
+  if (alpha <= 0.001) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  const aiNormU = range(t, T4 + 5.8, T5 - 1.2); // Electric -> Normalized
+  const frictionU = range(t, T5, T5 + 1.5);      // Manual task drops in
+  const payoffU = range(t, T5 + 6.4, T5 + 7.6);  // Clear to closing thought
+
+  const streamA = alpha * (1 - payoffU);
+  if (streamA > 0.005) {
+    ctx.save();
+    ctx.globalAlpha = streamA;
+
+    // Header badge
+    const modeTitle = t < T5
+      ? (aiNormU < 0.5 ? 'AI WORKFLOW · WEEK 1' : 'AI WORKFLOW · MONTH 3')
+      : 'NON-AI WORKFLOW · FRICTION';
+    const modeSub = t < T5
+      ? (aiNormU < 0.5 ? 'FEELS ELECTRIC' : 'COMPLETELY NORMALIZED')
+      : 'FEELS ANCIENT & INEFFICIENT';
+    const modeCol = t < T5 ? lerpColor([56, 189, 248], [148, 163, 184], aiNormU) : '#fb7185';
+
+    ctx.fillStyle = modeCol;
+    ctx.font = '600 16px Geist Mono, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(modeTitle, 76, 118);
+    ctx.fillStyle = '#f3efe6';
+    ctx.font = '600 34px Geist, sans-serif';
+    ctx.fillText(modeSub, 76, 160);
+
+    // Three sleek horizontal tracks
+    const lanesY = [255, 355, 455];
+    for (let li = 0; li < 3; li++) {
+      const ly = lanesY[li];
+      ctx.strokeStyle = li === 1 && frictionU > 0.2
+        ? 'rgba(251, 113, 133, 0.35)'
+        : 'rgba(243, 239, 230, 0.10)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(76, ly); ctx.lineTo(W - 76, ly); ctx.stroke();
+
+      // Zipping AI task pills on top & bottom lanes (and center lane before friction)
+      const speedPx = lerp(420, 310, aiNormU);
+      const count = 4;
+      for (let j = 0; j < count; j++) {
+        if (li === 1 && frictionU > 0.45) continue;
+        const phase = ((t - T4) * speedPx + j * 360 + li * 145) % (W + 320);
+        const x = phase - 180;
+        const label = AI_TASKS[(li * 3 + j) % AI_TASKS.length];
+        const cardW = 210, cardH = 48;
+        const trailLen = lerp(110, 26, aiNormU);
+
+        // Motion trail (bright cyan in week 1, subtle slate when normalized)
+        const tg = ctx.createLinearGradient(x - trailLen, ly, x, ly);
+        tg.addColorStop(0, 'rgba(56, 189, 248, 0)');
+        tg.addColorStop(1, `rgba(56, 189, 248, ${lerp(0.45, 0.10, aiNormU)})`);
+        ctx.fillStyle = tg;
+        ctx.fillRect(x - trailLen, ly - 10, trailLen, 20);
+
+        // Task pill
+        ctx.fillStyle = `rgba(${Math.round(lerp(18, 22, aiNormU))}, ${Math.round(lerp(32, 28, aiNormU))}, ${Math.round(lerp(46, 36, aiNormU))}, 0.95)`;
+        ctx.strokeStyle = `rgba(56, 189, 248, ${lerp(0.85, 0.26, aiNormU)})`;
+        ctx.lineWidth = 1.8;
+        roundRect(x, ly - cardH / 2, cardW, cardH, 12);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(x + 20, ly, 4.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#f3efe6';
+        ctx.font = '500 13px Geist Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, x + 36, ly + 5);
+      }
+    }
+
+    // Act 6: Clunky manual non-AI task creeping across the center lane at 50 km/h pace!
+    if (frictionU > 0.01) {
+      const mElapsed = Math.max(0, t - T5);
+      const mx = lerp(240, 355, clamp(mElapsed / 7.0));
+      const my = lanesY[1];
+      const mw = 540, mh = 96;
+      ctx.save();
+      ctx.globalAlpha = streamA * frictionU;
+      ctx.fillStyle = '#1c1816';
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 2.5;
+      roundRect(mx, my - mh / 2, mw, mh, 10);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#fb7185';
+      ctx.font = '600 13px Geist Mono, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('NON-AI PROCESS · MANUAL APPROVAL QUEUE', mx + 22, my - 16);
+
+      const mpct = 11 + Math.floor(mElapsed * 0.9);
+      ctx.fillStyle = 'rgba(243, 239, 230, 0.12)';
+      roundRect(mx + 22, my + 4, mw - 44, 14, 5); ctx.fill();
+      ctx.fillStyle = '#fb7185';
+      roundRect(mx + 22, my + 4, (mw - 44) * (mpct / 100), 14, 5); ctx.fill();
+
+      ctx.fillStyle = 'rgba(243, 239, 230, 0.65)';
+      ctx.font = '500 13px Geist Mono, monospace';
+      ctx.fillText('WAITING FOR MANUAL STEP...', mx + 22, my + 36);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#fb7185';
+      ctx.fillText(`${mpct}%`, mx + mw - 22, my + 36);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  // Final clean editorial payoff (zero branding)
+  if (payoffU > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = alpha * payoffU;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(243, 239, 230, 0.68)';
+    ctx.font = '500 36px Geist, -apple-system, sans-serif';
+    ctx.fillText("The old world didn't slow down.", W / 2, H / 2 - 26);
+
+    const line2U = range(t, T5 + 7.4, T5 + 8.5);
+    ctx.globalAlpha = alpha * line2U;
+    ctx.fillStyle = '#f3efe6';
+    ctx.font = '700 58px Geist, -apple-system, sans-serif';
+    ctx.fillText('Your baseline moved.', W / 2, H / 2 + 44);
+
+    // Minimalist glowing horizon accent line underneath
+    const lw = lerp(0, 220, line2U);
+    ctx.fillStyle = '#38bdf8';
+    roundRect(W / 2 - lw / 2, H / 2 + 78, lw, 4, 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+function lerpColor(a, b, u) {
+  return `rgb(${Math.round(lerp(a[0], b[0], u))},${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))})`;
+}
+
+// --- GLOBAL CHROME: TOP ACT PROGRESS RAIL & OPEN CAPTIONS ---
+function drawChrome(t) {
+  // Top thin progress rail
+  const pad = 56, y = 40, totalW = W - pad * 2;
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.12)';
+  ctx.fillRect(pad, y, totalW, 2);
+  ctx.fillStyle = t >= T4 ? '#38bdf8' : '#f59e0b';
+  ctx.fillRect(pad, y, totalW * clamp(t / T_END), 2);
+
+  // Chapter label
+  let chapter = CHAPTERS[0][2];
+  for (const [s, e, label] of CHAPTERS) {
+    if (t >= s && t <= e) { chapter = label; break; }
+  }
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.56)';
+  ctx.font = '500 13px Geist Mono, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText(chapter, pad, y - 12);
+  ctx.textAlign = 'right';
+  const mm = String(Math.floor(t / 60)).padStart(2, '0');
+  const ss = String(Math.floor(t % 60)).padStart(2, '0');
+  ctx.fillText(`${mm}:${ss}`, W - pad, y - 12);
+
+  // Open captions at bottom
+  for (const [s, e, line] of CAPTIONS) {
+    if (t >= s && t <= e) {
+      const a = Math.min(range(t, s, s + 0.18), 1 - range(t, e - 0.18, e));
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.font = '500 22px Geist, -apple-system, sans-serif';
+      const tw = ctx.measureText(line).width;
+      const bw = Math.min(W - 96, tw + 44);
+      ctx.fillStyle = 'rgba(8, 11, 16, 0.80)';
+      roundRect((W - bw) / 2, H - 72, bw, 46, 12);
+      ctx.fill();
+      ctx.fillStyle = '#f3efe6';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(line, W / 2, H - 49);
+      ctx.restore();
+      break;
+    }
+  }
+
+  // Subtle tactile film grain + soft edge vignette
+  ctx.fillStyle = grainPattern;
+  ctx.fillRect(0, 0, W, H);
+}
+
+window.seek = function seek(t) {
+  const act1A = 1 - range(t, T1 - 0.8, T1 + 0.3);
+  const hwIn = range(t, T1 - 0.8, T1 + 0.4);
+  const hwOut = 1 - range(t, T4 - 0.5, T4 + 0.6);
+  const hwA = hwIn * hwOut;
+  const aiA = range(t, T4 - 0.4, T4 + 0.6);
+
+  drawBackground(hwA * (1 - range(t, T2, T3)), aiA);
+  drawHighway(t, hwA);
+  drawAct1(t, act1A);
+  drawAiAndPayoff(t, aiA);
+  drawChrome(t);
+};
+
+window.seek(0);
+window.__motionReady = true;
+</script>
+</html>

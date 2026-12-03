@@ -33,6 +33,7 @@ Pick the renderer from what the visuals need to do, not from habit:
 
 | Need in the scenario | Recommended engine / path | Why | Trade-off to flag |
 | :--- | :--- | :--- | :--- |
+| Visual allegory, physical metaphor, continuous camera/world, illustrated editorial essay | Bespoke `clip.html` Canvas/SVG rendered via `renderClip` (see `a25-agency-afterimage`, `a26-agency-baseline`) | Shows the metaphor directly instead of forcing text into slide cards; full sub-frame motion blur and custom physics-driven audio | Custom HTML/Canvas authoring; longer single-clip render time |
 | Fluid kinetic typography, animated bars/charts, morphing cards, logo lockups, smooth motion blur | `motion` (`styles/recipes/motion-*.json`) | Sub-frame Chrome capture with real motion and spring easing | Requires Chrome; scenes must use `motion-*` recipes |
 | High-density structured cards, product/retail grids, Cyrillic-heavy layouts, fast deterministic iteration | `hyperframes` (`styles/recipes/*.json`) | Fast SVG-to-FFmpeg pipeline, full recipe catalog, instant `mgvideo check --quick` | Card-based motion rather than continuous camera choreography |
 | Real software screens, cursor flows, UI highlights | `magnifito-product-demo` (`saas-interface-tour` + captured UI) | Grounds every feature claim in real interface state | Needs real verified screenshots or screen captures |
