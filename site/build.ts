@@ -73,7 +73,7 @@ const programmes: Programme[] = [
   { title: 'Client commissions', description: 'Independent visual identities for editorial, product and cultural briefs.', projects: ['s03', 's01', 's06', 's08', 's13', 's17'] },
   { title: 'Material studies', description: 'Paper, light and dye become the subjects of the film.', projects: ['a25', 'a18', 'a06', 'a08', 'a14'] },
   { title: 'Optical play', description: 'Watch surfaces fold, change and slip into register.', projects: ['a17', 'a16', 'a18', 'a01', 'a08', 'a13'] },
-  { title: 'Sound in motion', description: 'Compare how attacks, space and silence shape the picture.', projects: ['a19', 'a20', 'a21', 'a07', '08'] },
+  { title: 'Sound in motion', description: 'Compare how attacks, space and silence shape the picture.', projects: ['a26', 'a19', 'a20', 'a21', 'a07', '08'] },
   { title: 'Invented worlds', description: 'Follow a clue, a gesture or a choice through a constructed scene.', projects: ['a22', 'a23', 'a24', 'a05', 'a11', 'a12'] },
   { title: 'Moth studies', description: 'One motif takes three jobs: museum specimen, radio signal and literary clue.', projects: ['a16', 'a21', 'a22'] },
 ];
@@ -95,7 +95,7 @@ function page(metas: ShowcaseMeta[]): string {
     }),
   }));
   const feature = screenings[0].films[0];
-  const companionFilms = ['a25-agency-afterimage', 'a19-agency-pulp-kit'].map(id => {
+  const companionFilms = ['a26-agency-baseline', 'a25-agency-afterimage'].map(id => {
     const film = metas.find(meta => meta.id === id);
     if (!film) throw new Error(`Missing cover selection: ${id}`);
     return film;
