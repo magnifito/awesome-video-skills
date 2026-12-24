@@ -39,7 +39,7 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@puralex/docs-notary": "^1.5.2",
+    "@puralex/docs-notary": "^1.7.0",
     "@types/node": "^22.13.9",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
